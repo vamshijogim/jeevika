@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arc">
+<meta name="theme-color" content="#0b0c10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Arc</title>
+<style>
+:root{--bg:#0b0c10;--s1:#14161c;--s2:#1c1f27;--s3:#252935;--ln:#2a2e39;--tx:#eef0f5;--mu:#9aa1b2;--ac:#8b7bff;--acs:rgba(139,123,255,.16);--ok:#34d399;--oks:rgba(52,211,153,.14);--bad:#f87171;--bads:rgba(248,113,113,.14);--warn:#fbbf24;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,Roboto,sans-serif;min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--ac);text-decoration:none}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:5;background:rgba(11,12,16,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:10px}
+.top h1{flex:1;margin:0;font-size:22px;font-weight:750;letter-spacing:-.02em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mana{color:var(--mu);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:2px;margin-right:2px}
+.stat{display:inline-flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--ln);border-radius:999px;padding:5px 11px;font-weight:650;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat svg.i{width:15px;height:15px}
+main{max-width:760px;margin:0 auto;padding:4px 18px 24px}
+h2{font-size:13px;margin:26px 0 10px;color:var(--mu);font-weight:650;text-transform:uppercase;letter-spacing:.08em}
+h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.mu{color:var(--mu);font-size:13.5px}p{margin:6px 0}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.card.tap{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--tx)}
+.card.tap:active{background:var(--s2)}
+.list{display:grid;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--acs);color:var(--ac)}
+.ico.m{background:rgba(251,191,36,.14);color:#fbbf24}.ico.g{background:rgba(96,165,250,.14);color:#60a5fa}.ico.e{background:rgba(244,114,182,.14);color:#f472b6}.ico.s{background:var(--oks);color:var(--ok)}
+.bar{height:6px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.btn{border:0;border-radius:12px;background:var(--ac);color:#0b0c10;font-weight:700;padding:0 18px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.s{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}.btn.ok{background:var(--ok)}
+.btn:active{opacity:.85}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);background:var(--s1);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;min-height:38px;color:var(--tx)}
+.chip[aria-pressed=true]{background:var(--acs);border-color:var(--ac);color:var(--tx)}
+.chip.bad[aria-pressed=true]{background:var(--bads);border-color:var(--bad)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(11,12,16,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:52px;border-radius:12px}
+nav button[aria-current=page]{color:var(--tx)}nav button[aria-current=page] svg.i{color:var(--ac)}
+.hero{background:linear-gradient(140deg,#1d1a3a,#14161c 70%);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.rank{display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--s3) 0);display:grid;place-items:center;flex:none}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font-size:18px;font-weight:750}
+.track{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:6px 0 4px}
+.track i{height:10px;border-radius:4px;background:var(--s3);transition:background .25s,transform .25s}
+.track i.on{background:var(--ok)}.track i.no{background:var(--bad)}.track i.cur{background:var(--ac);transform:scaleY(1.4)}
+.q{font-size:21px;font-weight:700;margin:18px 0 6px;line-height:1.35;letter-spacing:-.01em}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ans button{min-height:56px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);font-size:17px;font-weight:650;color:var(--tx);padding:6px 8px}
+.ans button.ok{background:var(--oks);border-color:var(--ok)}.ans button.no{background:var(--bads);border-color:var(--bad)}
+input.in{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--ln);background:var(--s1);padding:0 16px;font-size:19px;font-weight:650;margin-top:14px}
+.teach{border:1px solid var(--ln);background:var(--s1);border-radius:14px;padding:14px;margin-top:14px}
+.teach .t{display:block;color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.teach ol{margin:6px 0 0;padding-left:20px}.teach li{margin:4px 0}
+svg.pic{width:100%;max-height:190px;display:block;margin:10px 0;background:#f6f7fb;border-radius:12px}
+.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);color:var(--tx);font-weight:600;padding:10px 16px;border-radius:12px;z-index:9;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px;color:var(--mu)}
+textarea,select,input.t{width:100%;border:1px solid var(--ln);background:var(--s2);border-radius:12px;padding:10px 12px;min-height:46px}
+.tl{border-left:2px solid var(--ln);margin-left:6px;padding-left:18px}
+.tl .st{position:relative;margin:0 0 16px}.tl .st:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--s3);border:2px solid var(--bg)}
+.tl .st.now:before{background:var(--ac)}.tl .st.done:before{background:var(--ok)}
+dialog{border:1px solid var(--ln);border-radius:20px;background:var(--s1);color:var(--tx);padding:20px;width:min(94vw,480px);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.skill{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.skill:last-child{border-bottom:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln)}.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--s3);color:var(--mu)}
+.tag.due{background:var(--bads);color:var(--bad)}.tag.soon{background:rgba(251,191,36,.14);color:var(--warn)}
+.timer{font-size:44px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln)}
+@media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav button{flex:none}.grid4{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="mana" id="mana" hidden>‹ Mana Illu</a><h1 id="ttl">Arc</h1><span class="stat" title="Day streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/></svg><span id="streak">0</span></span><span class="stat" title="XP"><span id="xp">0</span> XP</span></div>
+<main id="main"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+const APP = {"key": "arc1", "name": "Arc", "grade": 9, "interests": ["Roblox", "Medicine"], "tagline": "Your study HQ. Plan it, practice it, level up.", "links": [["Khan Academy · Algebra", "https://www.khanacademy.org/math/algebra"], ["Khan Academy · Geometry", "https://www.khanacademy.org/math/geometry"], ["Khan Academy · Biology", "https://www.khanacademy.org/science/biology"], ["Desmos graphing calculator", "https://www.desmos.com/calculator"], ["Roblox Studio for learning", "https://create.roblox.com/docs/education"], ["Code.org", "https://code.org/"], ["HOSA (future health pros)", "https://www.hosa.org/"], ["BigFuture careers", "https://bigfuture.collegeboard.org/careers"]]};
+/* ===== storage ===== */
+const KEY = APP.key;
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fresh = () => ({ name: "", grade: APP.grade, coins: 0, xp: 0, days: [], interests: APP.interests.slice(), hard: [], styles: ["picture", "steps"], notes: "", sk: {}, modes: { hint: [1, 2], steps: [1, 2], picture: [1, 2], story: [1, 2] }, accent: "#8b7bff", log: [], mood: "", tasks: [], grades: [], focus: 0 });
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} paintTop(); };
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname); return v && ok.test(v) ? "https://script.google.com/macros/s/" + v + "/exec" : ""; })();
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n) : n + "/" + d; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nz = v => v < 0 ? "(" + v + ")" : String(v);
+function el(t, a, ...k) { const e = document.createElement(t); if (a) for (const x in a) { if (x === "on") for (const ev in a.on) e.addEventListener(ev, a.on[ev]); else if (x === "html") e.innerHTML = a.html; else if (x in e && x !== "style") e[x] = a[x]; else e.setAttribute(x, a[x]); } for (const c of k.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); return e; }
+function toast(t) { const d = el("div", { className: "toast", role: "status" }, t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
+function closeChoices(right, n) { const s = new Set([String(right)]); let g = 0; while (s.size < n && g++ < 60) { const v = typeof right === "number" ? right + pick([-3, -2, -1, 1, 2, 3, 10, -10, 5]) * (Math.abs(right) > 40 ? R(1, 3) : 1) : null; if (v !== null) s.add(String(v)); } return shuf([...s]); }
+
+/* ===== themes from her interests ===== */
+const THEMES = {
+  Roblox: { who: "your Roblox avatar", item: "Robux", thing: "obby levels", place: "your tycoon" },
+  Medicine: { who: "a nurse", item: "pills", thing: "patients", place: "the clinic" },
+  Music: { who: "a DJ", item: "songs", thing: "playlists", place: "the concert" },
+  Art: { who: "an artist", item: "paint tubes", thing: "drawings", place: "the studio" },
+  Sports: { who: "the coach", item: "balls", thing: "games", place: "the stadium" },
+  Food: { who: "a baker", item: "cupcakes", thing: "trays", place: "the bakery" },
+  Animals: { who: "a vet", item: "treats", thing: "puppies", place: "the shelter" },
+  Coding: { who: "a game coder", item: "lines of code", thing: "bugs", place: "the server" }
+};
+const theme = () => { const k = S.interests.filter(x => THEMES[x]); return THEMES[k.length ? pick(k) : "Roblox"]; };
+
+/* ===== pictures ===== */
+const svg = (w, h, body) => `<svg class="pic" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">${body}</svg>`;
+function numberLine(a, b) {
+  const lo = Math.min(0, a, a + b) - 1, hi = Math.max(0, a, a + b) + 1, W = 340, x = v => 15 + (v - lo) * (W - 30) / (hi - lo);
+  let t = `<line x1="10" y1="60" x2="${W - 10}" y2="60" stroke="#333" stroke-width="2"/>`;
+  for (let v = lo; v <= hi; v++) t += `<line x1="${x(v)}" y1="54" x2="${x(v)}" y2="66" stroke="#333"/>` + ((hi - lo) <= 24 || v % 5 === 0 ? `<text x="${x(v)}" y="84" font-size="11" text-anchor="middle" fill="#333">${v}</text>` : "");
+  t += `<circle cx="${x(a)}" cy="60" r="6" fill="#4c6ef5"/><path d="M${x(a)} 50 Q${(x(a) + x(a + b)) / 2} ${b >= 0 ? 8 : 8} ${x(a + b)} 50" fill="none" stroke="${b >= 0 ? "#2f9e44" : "#e03131"}" stroke-width="3"/><text x="${(x(a) + x(a + b)) / 2}" y="18" font-size="13" text-anchor="middle" fill="#333">${b >= 0 ? "+" + b + " → right" : b + " → left"}</text>`;
+  return svg(W, 96, t);
+}
+function fracBars(fs) {
+  let t = "", y = 8;
+  fs.forEach(([n, d], i) => { const w = 300 / d; for (let k = 0; k < d; k++) t += `<rect x="${20 + k * w}" y="${y}" width="${w}" height="26" fill="${k < n ? ["#ffcf33", "#4cc3ff", "#3ee0a1"][i % 3] : "#eee"}" stroke="#333"/>`; t += `<text x="330" y="${y + 18}" font-size="13" fill="#333">${n}/${d}</text>`; y += 36; });
+  return svg(370, y + 4, t);
+}
+function rectPic(w, h, label) { const s = Math.min(200 / w, 110 / h); return svg(300, 150, `<rect x="40" y="15" width="${w * s}" height="${h * s}" fill="#ffe9a8" stroke="#333" stroke-width="2"/><text x="${40 + w * s / 2}" y="${15 + h * s + 18}" font-size="13" text-anchor="middle">${w}</text><text x="${46 + w * s}" y="${15 + h * s / 2}" font-size="13">${h}</text>${label ? `<text x="${40 + w * s / 2}" y="${15 + h * s / 2 + 5}" font-size="14" text-anchor="middle">${label}</text>` : ""}`); }
+function triPic(A, B, Cq) { return svg(300, 160, `<polygon points="30,140 270,140 120,20" fill="#c9f2e3" stroke="#333" stroke-width="2"/><text x="52" y="132" font-size="14">${A}°</text><text x="222" y="132" font-size="14">${B}°</text><text x="112" y="50" font-size="14">${Cq}</text>`); }
+function rightTri(a, b, c) { return svg(300, 170, `<polygon points="40,150 240,150 40,30" fill="#d6e4ff" stroke="#333" stroke-width="2"/><rect x="40" y="136" width="14" height="14" fill="none" stroke="#333"/><text x="140" y="166" font-size="14" text-anchor="middle">${a}</text><text x="22" y="95" font-size="14">${b}</text><text x="150" y="82" font-size="14">${c}</text>`); }
+function circlePic(r, what) { return svg(260, 160, `<circle cx="120" cy="80" r="62" fill="#ffd8f0" stroke="#333" stroke-width="2"/><line x1="120" y1="80" x2="182" y2="80" stroke="#333" stroke-width="2"/><circle cx="120" cy="80" r="3"/><text x="150" y="72" font-size="14" text-anchor="middle">r = ${r}</text><text x="120" y="155" font-size="12" text-anchor="middle">${what}</text>`); }
+function anglePic(a, label) { const r = a * Math.PI / 180; return svg(260, 140, `<line x1="30" y1="120" x2="230" y2="120" stroke="#333" stroke-width="2"/><line x1="130" y1="120" x2="${130 + 90 * Math.cos(Math.PI - r)}" y2="${120 - 90 * Math.sin(Math.PI - r)}" stroke="#333" stroke-width="2"/><text x="${130 - 40}" y="110" font-size="14">${label}</text><text x="${150}" y="110" font-size="14">${a}°</text>`); }
+function gridPts(p, q) { const W = 220, c = v => 110 + v * 10, cy = v => 110 - v * 10; let t = ""; for (let i = -10; i <= 10; i++) t += `<line x1="${c(i)}" y1="10" x2="${c(i)}" y2="210" stroke="#eee"/><line x1="10" y1="${cy(i)}" x2="210" y2="${cy(i)}" stroke="#eee"/>`; t += `<line x1="10" y1="110" x2="210" y2="110" stroke="#999"/><line x1="110" y1="10" x2="110" y2="210" stroke="#999"/><line x1="${c(p[0])}" y1="${cy(p[1])}" x2="${c(q[0])}" y2="${cy(q[1])}" stroke="#4c6ef5" stroke-width="2"/><circle cx="${c(p[0])}" cy="${cy(p[1])}" r="4" fill="#e03131"/><circle cx="${c(q[0])}" cy="${cy(q[1])}" r="4" fill="#e03131"/><line x1="${c(p[0])}" y1="${cy(p[1])}" x2="${c(q[0])}" y2="${cy(p[1])}" stroke="#2f9e44" stroke-dasharray="4"/><line x1="${c(q[0])}" y1="${cy(p[1])}" x2="${c(q[0])}" y2="${cy(q[1])}" stroke="#e8590c" stroke-dasharray="4"/>`; return svg(W, W, t); }
+
+/* ===== math skills: each gen(level) -> {q, a, ch?, hint, steps, pic?, story} ===== */
+const MATH = [
+  { id: "int", n: "Positive & negative numbers", w: "math", pre: [], learn: "Adding a negative = moving LEFT on the number line. Subtracting a negative = moving RIGHT. Two minus signs side by side become a plus.", gen(l) { const a = R(-6 * l, 6 * l), b = R(-6 * l, 6 * l) || 3, sub = l > 1 && Math.random() < .5, ans = sub ? a - b : a + b; return { q: `${a} ${sub ? "−" : "+"} ${nz(b)} = ?`, a: ans, hint: sub ? "Subtracting a number is the same as adding its opposite." : "Start at the first number, then move by the second.", steps: [sub ? `Change "− ${nz(b)}" into "+ ${nz(-b)}".` : `Start at ${a}.`, `Move ${Math.abs(sub ? -b : b)} steps ${((sub ? -b : b) >= 0) ? "right" : "left"}.`, `You land on ${ans}.`], pic: numberLine(a, sub ? -b : b), story: `Think of ${theme().item}: having ${a} is like ${a < 0 ? "owing " + (-a) : "holding " + a}. Then ${sub ? "taking away " + nz(b) : "getting " + nz(b)}…` }; } },
+  { id: "mul", n: "Multiply & divide signs", w: "math", pre: ["int"], learn: "Same signs → positive. Different signs → negative. That rule works for × and ÷.", gen(l) { const a = R(2, 4 + 3 * l) * pick([-1, 1]), b = R(2, 9) * pick([-1, 1]), div = Math.random() < .5; const ans = div ? a : a * b; return { q: div ? `${a * b} ÷ ${nz(b)} = ?` : `${a} × ${nz(b)} = ?`, a: ans, hint: "First ignore the signs and do the numbers. Then decide the sign: same = +, different = −.", steps: [div ? `${Math.abs(a * b)} ÷ ${Math.abs(b)} = ${Math.abs(a)}` : `${Math.abs(a)} × ${Math.abs(b)} = ${Math.abs(a * b)}`, `Signs: ${div ? (a * b < 0 ? "−" : "+") : (a < 0 ? "−" : "+")} and ${b < 0 ? "−" : "+"} are ${(div ? (a * b < 0) === (b < 0) : (a < 0) === (b < 0)) ? "the same → +" : "different → −"}.`, `Answer: ${ans}`], story: "Two negatives make a positive: undoing a loss is a gain!" }; } },
+  { id: "ops", n: "Order of operations", w: "math", pre: ["int"], learn: "PEMDAS: Parentheses, Exponents, Multiply/Divide (left to right), Add/Subtract (left to right).", gen(l) { const a = R(2, 9), b = R(2, 6), c = R(2, 9), d = R(1, 5); const forms = [[`${a} + ${b} × ${c}`, a + b * c, [`Multiply first: ${b} × ${c} = ${b * c}`, `Then add: ${a} + ${b * c} = ${a + b * c}`]], [`(${a} + ${b}) × ${c}`, (a + b) * c, [`Parentheses first: ${a} + ${b} = ${a + b}`, `Then ${a + b} × ${c} = ${(a + b) * c}`]], [`${c * b} ÷ ${b} + ${a}`, c + a, [`Divide: ${c * b} ÷ ${b} = ${c}`, `Add: ${c} + ${a} = ${c + a}`]], [`${a} + ${d}² × ${b}`, a + d * d * b, [`Exponent: ${d}² = ${d * d}`, `Multiply: ${d * d} × ${b} = ${d * d * b}`, `Add: ${a} + ${d * d * b} = ${a + d * d * b}`]]]; const f = forms[Math.min(forms.length - 1, R(0, l + 1))]; return { q: f[0] + " = ?", a: f[1], hint: "Which part does PEMDAS say to do first?", steps: f[2], story: "Like an obby: you must clear the checkpoints in the right order or you respawn!" }; } },
+  { id: "frac", n: "Fractions", w: "math", pre: [], learn: "To add fractions, the bottoms (denominators) must match. Find a common bottom, change the tops, then add the tops.", gen(l) { const d1 = pick(l === 1 ? [4, 6, 8] : [2, 3, 4, 5, 6]), d2 = l === 1 ? d1 : pick([2, 3, 4, 5, 6].filter(x => x !== d1)), n1 = R(1, d1 - 1), n2 = R(1, d2 - 1), D = d1 * d2 / gcd(d1, d2), N = n1 * D / d1 + n2 * D / d2, ans = fr(N, D); const ch = shuf([...new Set([ans, fr(n1 + n2, d1 + d2), fr(N + 1, D), fr(N, D * 2), fr(Math.max(1, N - 1), D)])]).slice(0, 4); if (!ch.includes(ans)) ch[0] = ans; return { q: `${n1}/${d1} + ${n2}/${d2} = ?`, a: ans, ch: shuf(ch), hint: d1 === d2 ? "Bottoms already match — just add the tops." : `Find a number both ${d1} and ${d2} go into.`, steps: d1 === d2 ? [`Same bottom ${d1}: add tops ${n1} + ${n2} = ${n1 + n2}`, `${n1 + n2}/${d1} simplifies to ${ans}`] : [`Common bottom: ${D}`, `${n1}/${d1} = ${n1 * D / d1}/${D} and ${n2}/${d2} = ${n2 * D / d2}/${D}`, `Add tops: ${N}/${D} = ${ans}`], pic: fracBars([[n1, d1], [n2, d2]]), story: `If ${theme().who} cuts one pizza into ${d1} and another into ${d2}, the slices are different sizes — you must re-cut them the same size before counting.` }; } },
+  { id: "pct", n: "Percents", w: "math", pre: ["frac"], learn: "Percent means 'out of 100'. 25% = 25/100 = 0.25. To find 25% of 80: 0.25 × 80 = 20. Trick: 10% = move the decimal one place left.", gen(l) { const p = pick(l === 1 ? [10, 50, 25] : [5, 15, 20, 30, 75, 40]), y = R(2, 20) * (l === 1 ? 10 : 20), ans = p * y / 100; const t = theme(); return { q: `${t.place.replace(/^./, c => c.toUpperCase())} has ${y} ${t.item}. ${p}% of them are gold. How many are gold?`, a: ans, hint: `First find 10% of ${y} (move the decimal one place).`, steps: [`10% of ${y} = ${y / 10}`, `${p}% = ${p / 10} × 10%`, `${p / 10} × ${y / 10} = ${ans}`], pic: fracBars([[p / 5, 20]]), story: `Percent is just "how many out of 100". ${p}% means ${p} out of every 100.` }; } },
+  { id: "ratio", n: "Ratios & rates", w: "math", pre: ["frac"], learn: "A rate is 'per one'. If 6 cost $18, one costs 18 ÷ 6 = $3. Then multiply for any amount.", gen(l) { const u = R(2, 9), n = R(2, 6), m = R(3, 12); const t = theme(); return { q: `${n} ${t.item} cost ${n * u} coins. How much do ${m} ${t.item} cost?`, a: u * m, hint: "Find the price of ONE first.", steps: [`One costs ${n * u} ÷ ${n} = ${u}`, `${m} cost ${m} × ${u} = ${u * m}`], story: "Always shrink to ONE, then grow to what you need." }; } },
+  { id: "exp", n: "Exponents", w: "math", pre: ["mul"], learn: "2⁴ means 2 × 2 × 2 × 2 = 16. When you multiply same bases, ADD the powers: x² · x³ = x⁵.", gen(l) { if (l === 1 || Math.random() < .5) { const b = R(2, 5), e = R(2, l === 1 ? 3 : 4); return { q: `${b}^${e} = ?`, a: b ** e, hint: `Write ${b} down ${e} times and multiply.`, steps: [Array(e).fill(b).join(" × "), `= ${b ** e}`], story: "Exponents are like power-ups stacking: each one multiplies again." }; } const a = R(2, 6), b = R(2, 6); return { q: `x^${a} · x^${b} = x^?`, a: a + b, hint: "Same base, multiplying → add the powers.", steps: [`${a} + ${b} = ${a + b}`, `So x^${a + b}`], story: "Count the x's: " + a + " of them, then " + b + " more." }; } },
+  { id: "eq1", n: "One-step equations", w: "math", pre: ["int"], learn: "An equation is a balance. Whatever you do to one side, do to the other. Undo + with −, undo × with ÷.", gen(l) { const x = R(-5 * l, 9 + 3 * l) || 4, k = R(2, 9); const f = pick([[`x + ${k} = ${x + k}`, `Subtract ${k} from both sides`], [`x − ${k} = ${x - k}`, `Add ${k} to both sides`], [`${k}x = ${k * x}`, `Divide both sides by ${k}`]]); return { q: `Solve: ${f[0]}`, a: x, hint: "What is being done to x? Do the opposite.", steps: [f[1] + ".", `x = ${x}`, `Check: put ${x} back in — both sides match.`], story: "Equations are a see-saw. Keep both sides level and x is left alone." }; } },
+  { id: "eq2", n: "Two-step equations", w: "math", pre: ["eq1", "mul"], learn: "Undo in reverse order: first undo the + or −, then undo the × or ÷.", gen(l) { const x = R(-6, 10) || 2, a = R(2, 6), b = R(-12, 15) || 5, c = a * x + b; return { q: `Solve: ${a}x ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${c}`, a: x, hint: `First get rid of the ${b < 0 ? "− " + -b : "+ " + b}.`, steps: [`${b < 0 ? "Add " + -b : "Subtract " + b} on both sides: ${a}x = ${c - b}`, `Divide by ${a}: x = ${x}`], mistake: [`${a}x = ${c + b}`, `x = ${(c + b) / a}`], story: "Getting dressed in reverse: take off the jacket (the + or −) before the shirt (the ×)." }; } },
+  { id: "ineq", n: "Inequalities", w: "math", pre: ["eq1"], learn: "Solve like an equation. One special rule: if you multiply or divide by a NEGATIVE, flip the sign (< becomes >).", gen(l) { const x = R(-5, 9), k = R(2, 6), neg = l > 1 && Math.random() < .5; const q = neg ? `−${k}x < ${-k * x}` : `x + ${k} > ${x + k}`; const ans = neg ? `x > ${x}` : `x > ${x}`; return { q: `Solve: ${q}`, a: ans, ch: shuf([`x > ${x}`, `x < ${x}`, `x > ${-x}`, `x < ${-x}`].filter((v, i, a) => a.indexOf(v) === i)), hint: neg ? "You divide by a negative here — what happens to the sign?" : "Undo the + like normal.", steps: neg ? [`Divide both sides by −${k}`, "Dividing by a negative flips < into >", `x > ${x}`] : [`Subtract ${k}: x > ${x}`], story: "The arrow points at the smaller side, like a hungry mouth eating the bigger one." }; } },
+  { id: "slope", n: "Slope & lines", w: "math", pre: ["eq2"], learn: "Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). Positive slope climbs, negative slope slides down.", gen(l) { let x1 = R(-5, 3), y1 = R(-5, 5), dx = R(1, 4), m = pick([-3, -2, -1, 1, 2, 3]), x2 = x1 + dx, y2 = y1 + m * dx; if (Math.abs(y2) > 9) { y1 = 0; y2 = m * dx; } return { q: `What is the slope between (${x1}, ${y1}) and (${x2}, ${y2})?`, a: m, hint: "Rise (up/down change) over run (left/right change).", steps: [`Rise: ${y2} − ${nz(y1)} = ${y2 - y1}`, `Run: ${x2} − ${nz(x1)} = ${dx}`, `Slope = ${y2 - y1} ÷ ${dx} = ${m}`], pic: gridPts([x1, y1], [x2, y2]), story: "Slope is how steep a ramp in your obby is: how many blocks UP for each block ACROSS." }; } },
+  { id: "ang", n: "Angles & triangles", w: "geo", pre: [], learn: "A straight line is 180°. A right angle is 90°. The three angles inside any triangle add to 180°.", gen(l) { if (l === 1 || Math.random() < .4) { const a = R(20, 160), sup = Math.random() < .6; if (!sup) { const b = R(10, 80); return { q: `Two angles make a right angle (90°). One is ${b}°. What is the other?`, a: 90 - b, hint: "Complementary angles add to 90°.", steps: [`90 − ${b} = ${90 - b}`], story: "A right angle is the corner of a Roblox block." }; } return { q: `Two angles sit on a straight line. One is ${a}°. What is the other (x)?`, a: 180 - a, hint: "A straight line is 180°.", steps: [`180 − ${a} = ${180 - a}`], pic: anglePic(a, "x"), story: "A straight line is half a full turn: 180°." }; } const A = R(30, 80), B = R(30, 80); return { q: "Find the missing angle x in the triangle.", a: 180 - A - B, hint: "All three angles add up to 180°.", steps: [`${A} + ${B} = ${A + B}`, `180 − ${A + B} = ${180 - A - B}`], pic: triPic(A, B, "x"), story: "Tear off the 3 corners of a paper triangle and they always make a straight line." }; } },
+  { id: "area", n: "Area & perimeter", w: "geo", pre: [], learn: "Perimeter = distance AROUND (add the sides). Area = space INSIDE: rectangle = length × width, triangle = ½ × base × height.", gen(l) { const w = R(3, 12), h = R(2, 9); const k = l === 1 ? pick(["P", "A"]) : pick(["P", "A", "T"]); if (k === "P") return { q: `A rectangle is ${w} by ${h}. What is its perimeter?`, a: 2 * (w + h), hint: "Go all the way around: 4 sides.", steps: [`${w} + ${h} + ${w} + ${h} = ${2 * (w + h)}`], pic: rectPic(w, h), story: "Perimeter is the fence around your tycoon base." }; if (k === "A") return { q: `A rectangle is ${w} by ${h}. What is its area?`, a: w * h, hint: "How many 1×1 blocks fit inside?", steps: [`${w} × ${h} = ${w * h}`], pic: rectPic(w, h, "?"), story: "Area is how many floor blocks you need to fill your base." }; const b = R(2, 10) * 2; return { q: `A triangle has base ${b} and height ${h}. What is its area?`, a: b * h / 2, hint: "A triangle is half of a rectangle.", steps: [`Rectangle: ${b} × ${h} = ${b * h}`, `Half: ${b * h / 2}`], story: "Cut a rectangle corner to corner — each half is a triangle." }; } },
+  { id: "circ", n: "Circles", w: "geo", pre: ["area"], learn: "Use π ≈ 3.14. Circumference (around) = 2πr. Area (inside) = πr².", gen(l) { const r = R(1, 10), A = Math.random() < .5; const ans = +(A ? 3.14 * r * r : 2 * 3.14 * r).toFixed(2); return { q: `A circle has radius ${r}. Use π = 3.14. What is its ${A ? "area" : "circumference"}?`, a: ans, hint: A ? "Area = π × r × r" : "Circumference = 2 × π × r", steps: A ? [`r × r = ${r * r}`, `3.14 × ${r * r} = ${ans}`] : [`2 × ${r} = ${2 * r}`, `3.14 × ${2 * r} = ${ans}`], pic: circlePic(r, A ? "area = inside" : "circumference = around"), story: "π is just how many diameters fit around a circle: a bit more than 3." }; } },
+  { id: "pyth", n: "Pythagorean theorem", w: "geo", pre: ["exp", "ang"], learn: "In a right triangle: a² + b² = c², where c is the longest side (opposite the right angle).", gen(l) { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25]]); const findLeg = l > 1 && Math.random() < .5; return findLeg ? { q: `A right triangle has longest side ${c} and one leg ${a}. Find the other leg.`, a: b, hint: "c² − a² = b²", steps: [`${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}`, `√${b * b} = ${b}`], pic: rightTri(a, "?", c), story: "Builders use 3-4-5 to check that walls are square." } : { q: `The legs of a right triangle are ${a} and ${b}. How long is the longest side?`, a: c, hint: "a² + b² = c². Square, add, then square-root.", steps: [`${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}`, `√${c * c} = ${c}`], pic: rightTri(a, b, "?"), story: "The diagonal shortcut across a field is always shorter than going around." }; } },
+  { id: "vol", n: "Volume", w: "geo", pre: ["area"], learn: "Volume = space inside a 3D shape. Box = length × width × height. It is counted in cubes.", gen(l) { const a = R(2, 8), b = R(2, 6), c = R(2, 5); return { q: `A box is ${a} long, ${b} wide and ${c} tall. How many 1×1×1 blocks fill it?`, a: a * b * c, hint: "Floor blocks × number of layers.", steps: [`One layer: ${a} × ${b} = ${a * b}`, `${c} layers: ${a * b} × ${c} = ${a * b * c}`], story: "Exactly like stacking layers of Roblox parts." }; } },
+  { id: "prob", n: "Probability", w: "math", pre: ["frac"], learn: "Probability = (ways to win) ÷ (all possible outcomes). It is always between 0 and 1.", gen(l) { const g = R(1, 6), r = R(1, 6), b = R(1, 6), tot = g + r + b; return { q: `A bag has ${g} gold, ${r} red and ${b} blue blocks. You grab one without looking. Chance it is gold?`, a: fr(g, tot), ch: shuf([...new Set([fr(g, tot), fr(r, tot), fr(g, r + b), fr(b, tot), fr(1, 3), fr(g + 1, tot)])].slice(0, 4)), hint: "Gold blocks ÷ all blocks.", steps: [`All blocks: ${g} + ${r} + ${b} = ${tot}`, `Gold: ${g}`, `${g}/${tot} = ${fr(g, tot)}`], story: "Like a loot box: rare items have a small chance because there are fewer of them." }; } }
+];
+/* ===== English & science banks: [prompt, right, wrong1, wrong2, wrong3, why] ===== */
+const VOCAB = [["abundant","plentiful","rare","angry","tiny","Abundant = more than enough."],["ambiguous","unclear, has two meanings","very loud","certain","friendly","Ambiguous = could mean more than one thing."],["benevolent","kind and generous","evil","lazy","noisy","Bene = good (like 'benefit')."],["candid","honest and direct","sweet","hidden","shy","Candid = telling it straight."],["diligent","hard-working","careless","sleepy","rude","Diligent students do the work every day."],["empathy","feeling what others feel","anger","boredom","pride","Doctors need empathy for patients."],["fragile","easy to break","strong","heavy","sticky","Glass is fragile."],["hypothesis","a testable guess","a final answer","a story","a rule","Scientists test a hypothesis."],["inevitable","certain to happen","impossible","rare","optional","Sunset is inevitable."],["meticulous","very careful about details","messy","fast","lucky","A meticulous builder checks every block."],["novice","a beginner","an expert","a teacher","a judge","Everyone starts as a novice."],["obsolete","out of date","brand new","popular","hidden","Old phones become obsolete."],["persevere","keep going despite difficulty","give up","complain","rest","Persevere when math is hard!"],["resilient","bounces back","weak","quiet","stubborn","Resilient people recover from setbacks."],["skeptical","doubtful","excited","certain","sleepy","Be skeptical of 'free Robux' sites."],["tedious","boring and long","exciting","quick","funny","Copying notes can be tedious."],["vivid","bright and clear","dull","faint","silent","A vivid dream feels real."],["contradict","say the opposite","agree","repeat","whisper","Facts can contradict a rumor."],["infer","figure out from clues","forget","guess randomly","copy","Readers infer feelings from actions."],["concise","short and clear","long-winded","wrong","loud","Good answers are concise."],["analyze","examine closely","ignore","decorate","erase","Analyze the data before deciding."],["innovative","new and creative","old-fashioned","boring","copied","Roblox lets innovative creators build games."],["collaborate","work together","compete","argue","hide","Teams collaborate on big builds."],["diagnose","identify an illness or problem","cure","ignore","cause","Doctors diagnose before treating."],["accurate","correct and exact","nearly right","fast","colorful","Accurate measurements matter in labs."]];
+const GRAMMAR = [["Pick the correct sentence.","Their team won the game.","There team won the game.","They're team won the game.","Thier team won the game.","Their = belongs to them."],["Pick the correct sentence.","It's raining, so the game is off.","Its raining, so the game is off.","Its' raining, so the game is off.","It is' raining, so the game is off.","It's = it is."],["Pick the correct sentence.","She and I built the map.","Her and me built the map.","Me and her built the map.","Her and I built the map.","Test it alone: 'I built' (not 'me built')."],["Pick the correct sentence.","Each of the players has a sword.","Each of the players have a sword.","Each of the player have a sword.","Each of the players having a sword.","'Each' is singular → 'has'."],["Which is a complete sentence?","The server crashed during the event.","Because the server crashed.","During the event yesterday.","The server that crashed.","A sentence needs a subject and a verb and a complete thought."],["Pick the correct sentence.","You're going to love this level.","Your going to love this level.","Youre going to love this level.","You'r going to love this level.","You're = you are."],["Pick the correct sentence.","I have fewer coins than you.","I have less coins than you.","I have lesser coins than you.","I have more less coins than you.","Fewer for things you can count."],["Pick the best punctuation.","I like math, science, and art.","I like math science and art.","I like, math science, and art.","I like math; science, and art.","Use commas in a list."],["Pick the correct sentence.","The dog wagged its tail.","The dog wagged it's tail.","The dog wagged its' tail.","The dog wagged their tail.","Its = belongs to it (no apostrophe)."],["Pick the correct sentence.","Then we went to the clinic.","Than we went to the clinic.","Thenn we went to the clinic.","Then we goed to the clinic.","Then = time; than = comparing."]];
+const FIG = [["'The classroom was a zoo.' This is a…","metaphor","simile","onomatopoeia","alliteration","Metaphor says something IS something else."],["'Brave as a lion.' This is a…","simile","metaphor","hyperbole","personification","Simile uses 'like' or 'as'."],["'I've told you a million times!' This is…","hyperbole","simile","metaphor","irony","Hyperbole = huge exaggeration."],["'The wind whispered through the trees.' This is…","personification","simile","hyperbole","alliteration","Giving human actions to non-human things."],["'Buzz, crash, boom!' This is…","onomatopoeia","metaphor","simile","irony","Words that sound like the noise."],["'Silly snakes slither slowly.' This is…","alliteration","onomatopoeia","hyperbole","simile","Same starting sound repeated."],["A fire station burns down. This is…","irony","simile","alliteration","metaphor","Irony = the opposite of what you'd expect."],["The main message of a story is its…","theme","plot","setting","character","Theme = the big lesson."]];
+const SCI = [["The 'powerhouse' of the cell that makes energy is the…","mitochondria","nucleus","cell wall","ribosome","Mitochondria turn food into usable energy (ATP)."],["DNA is stored mainly in the…","nucleus","cytoplasm","membrane","vacuole","The nucleus is the cell's control center."],["Which organ pumps blood around the body?","heart","lungs","liver","kidneys","The heart has 4 chambers."],["Red blood cells mainly carry…","oxygen","sugar only","germs","hormones only","Hemoglobin grabs oxygen in the lungs."],["Plants make food using…","photosynthesis","digestion","respiration only","fermentation","Light + CO₂ + water → sugar + oxygen."],["The smallest unit of life is the…","cell","atom","organ","tissue","All living things are made of cells."],["Which body system fights germs?","immune system","skeletal system","digestive system","endocrine system","White blood cells are the defenders."],["Insulin, which controls blood sugar, is made in the…","pancreas","stomach","heart","brain","Diabetes is about insulin and blood sugar."],["Water's chemical formula is…","H₂O","CO₂","O₂","NaCl","2 hydrogens + 1 oxygen."],["The center of an atom is the…","nucleus","electron","shell","molecule","Protons and neutrons live in the nucleus."],["A pH of 2 is…","acidic","basic","neutral","salty","Below 7 = acid, 7 = neutral, above 7 = base."],["Speed = …","distance ÷ time","time ÷ distance","distance × time","mass × time","km per hour = distance ÷ time."],["Newton's 3rd law: every action has…","an equal and opposite reaction","no reaction","a bigger reaction","a delayed reaction","Rockets push gas down, gas pushes rocket up."],["Which is a renewable energy source?","solar","coal","oil","natural gas","The sun keeps shining."],["Antibiotics work against…","bacteria","viruses","allergies","broken bones","They do not cure colds (viruses)."],["Vaccines train the…","immune system","muscles","bones","skin color","They teach the body to recognize a germ."],["The body's largest organ is the…","skin","liver","brain","heart","Skin protects everything inside."],["A scientist changes ONE thing on purpose in an experiment. That is the…","independent variable","control","constant","conclusion","You change it; you measure the dependent variable."],["Which gas do humans breathe out more of?","carbon dioxide","oxygen","helium","hydrogen","Cells make CO₂ as waste."],["Neurons are cells of the…","nervous system","digestive system","skeleton","blood","They send electrical signals."],["Genes are passed from parents to children through…","DNA","sweat","blood type only","food","Half from each parent."],["A balanced diet's main energy source is…","carbohydrates","vitamins","water","minerals","Carbs are fuel; proteins build."],["The force pulling things toward Earth is…","gravity","friction","magnetism","tension","It is 9.8 m/s² near Earth's surface."],["An element that is shiny and conducts electricity is a…","metal","noble gas","non-metal","liquid","Copper wires are metal."]];
+const WORLDS = { math: { n: "Number World", c: "w-math", e: "🔢" }, geo: { n: "Geometry Build", c: "w-geo", e: "📐" }, eng: { n: "Word World", c: "w-eng", e: "📚" }, sci: { n: "Science Lab", c: "w-sci", e: "🧪" } };
+const BANKS = [{ id: "vocab", n: "Vocabulary", w: "eng", bank: VOCAB, fmt: r => `What does "${r[0]}" mean?`, learn: "Read the word, guess from parts (bene = good, bio = life), then check the example." }, { id: "gram", n: "Grammar", w: "eng", bank: GRAMMAR, fmt: r => r[0], learn: "Read each choice out loud. Test the tricky word alone (e.g. 'I built' vs 'me built')." }, { id: "fig", n: "Figurative language", w: "eng", bank: FIG, fmt: r => r[0], learn: "Simile uses like/as. Metaphor says it IS. Hyperbole exaggerates. Personification makes things human." }, { id: "bio", n: "Body & cells", w: "sci", bank: SCI.slice(0, 8).concat(SCI.slice(14, 17), SCI.slice(19, 21)), fmt: r => r[0], learn: "Life is built from cells → tissues → organs → systems. Each part has one main job." }, { id: "chem", n: "Chemistry & physics", w: "sci", bank: SCI.slice(8, 14).concat(SCI.slice(17, 19), SCI.slice(21)), fmt: r => r[0], learn: "Everything is made of atoms. Forces and energy explain how things move." }];
+BANKS.forEach(b => { b.pre = []; b.gen = () => { const r = pick(b.bank); return { q: b.fmt(r), a: r[1], ch: shuf(r.slice(1, 5)), hint: "Cross out the answers you KNOW are wrong first.", steps: [r[5]], story: r[5] }; }; });
+const SKILLS = MATH.concat(BANKS);
+const SK = id => SKILLS.find(s => s.id === id);
+
+/* ===== adaptive state ===== */
+const st = id => (S.sk[id] = S.sk[id] || { m: 0, l: 1, r: 0, w: 0, run: 0, miss: 0, last: "" });
+const unlocked = s => s.pre.every(p => st(p).m >= .5 || (S.sk[p] && S.sk[p].r >= 6));
+function flagged(s) { return S.hard.some(h => h === s.id || h === s.w); }
+function nextSkill(world) {
+  const pool = SKILLS.filter(s => (!world || s.w === world) && unlocked(s));
+  const days = s => { const t = st(s).last; return t ? (Date.now() - Date.parse(t)) / 864e5 : 9; };
+  let best = null, bw = -1;
+  for (const s of pool) { const k = st(s.id); let w = (1.15 - k.m) + (flagged(s) ? .5 : 0) + Math.min(days(s.id), 7) * .05 + Math.random() * .35; if (k.m > .85 && days(s.id) < 2) w -= .6; if (w > bw) { bw = w; best = s; } }
+  return best || pool[0] || SKILLS[0];
+}
+function bestMode() {
+  const order = ["picture", "steps", "story", "hint"].map(m => [m, (S.modes[m][0] / S.modes[m][1]) + (S.styles.includes(m === "steps" ? "steps" : m) ? .15 : 0)]);
+  order.sort((a, b) => b[1] - a[1]); return order[0][0];
+}
+
+
+/* ===== icons ===== */
+const IC = { today: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', play: '<rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M17.5 14.5h.01"/>', plan: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>', path: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', math: '<path d="M5 12h6M8 9v6M14 10h5M14 14h5M5 5l14 14" opacity=".0"/><path d="M4 7h7M7.5 3.5v7M13 7h7M5 15l5 5M10 15l-5 5M13 16h7M13 19h7"/>', geo: '<path d="M12 3l9 16H3z"/><path d="M12 9v10"/>', eng: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>', sci: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>', timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', check: '<path d="M5 12l5 5L20 7"/>', plus: '<path d="M12 5v14M5 12h14"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>', arrow: '<path d="M9 6l6 6-6 6"/>' };
+const ico = (n, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "i" + (cls ? " " + cls : "")); s.innerHTML = IC[n]; return s; };
+const WICO = { math: ["math", "m"], geo: ["geo", "g"], eng: ["eng", "e"], sci: ["sci", "s"] };
+const wIcon = w => el("span", { className: "ico " + WICO[w][1] }, ico(WICO[w][0]));
+/* ===== rank ===== */
+const TIERS = ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Master"];
+function rank() { const step = 150, n = Math.floor(S.xp / step), t = Math.min(TIERS.length - 1, Math.floor(n / 3)), d = t === TIERS.length - 1 ? "" : " " + ["III", "II", "I"][n % 3]; return { name: TIERS[t] + d, pct: Math.round((S.xp % step) / step * 100), next: step - S.xp % step }; }
+const ACCENTS = [["#8b7bff", 0], ["#22d3ee", 0], ["#f472b6", 300], ["#34d399", 600], ["#fbbf24", 1000], ["#f97316", 1500]];
+function applyAccent() { document.documentElement.style.setProperty("--ac", S.accent); document.documentElement.style.setProperty("--acs", S.accent + "29"); }
+
+/* ===== the quest ===== */
+const LEN = 8;
+let G = null;
+function startQuest(world, skillId) {
+  const s = skillId ? SK(skillId) : nextSkill(world);
+  G = { world: s.w, i: 0, ok: 0, xp: 0, s, cur: null, tries: 0, mode: null, startM: st(s.id).m, hist: [] };
+  if (!st(s.id).r && !st(s.id).w) return lessonFirst(s);
+  drawQuest();
+}
+function lessonFirst(s) {
+  const p = s.gen(1);
+  show(s.n, [el("div", { className: "card" }, el("span", { className: "teach-t mu", style: "font-weight:700;letter-spacing:.06em;font-size:12px;color:var(--ac)" }, "NEW CONCEPT · 60-SECOND BRIEF"), el("p", { style: "font-size:16px" }, s.learn), el("div", { className: "teach" }, el("span", { className: "t" }, "Worked example"), el("p", null, p.q), p.pic ? el("div", { html: p.pic }) : null, el("ol", null, p.steps.map(x => el("li", null, x)))), el("div", { className: "row", style: "margin-top:14px" }, el("button", { className: "btn", on: { click: drawQuest } }, "Start the run", ico("arrow")))) ]);
+}
+function track() { return el("div", { className: "track", "aria-label": `Question ${G.i + 1} of ${LEN}` }, Array.from({ length: LEN }, (_, k) => el("i", { className: k < G.i ? (G.hist[k] ? "on" : "no") : k === G.i ? "cur" : "" }))); }
+function drawQuest() {
+  if (G.i >= LEN) return finish();
+  const boss = G.i === LEN - 1;
+  const s = boss && Math.random() < .5 ? nextSkill(G.world) : G.s;
+  G.curSkill = s; G.cur = s.gen(st(s.id).l); G.tries = 0; G.mode = null;
+  const kids = [track(), el("div", { className: "row", style: "justify-content:space-between" }, el("span", { className: "mu" }, `${s.n} · L${st(s.id).l}${boss ? " · final block ×2 XP" : ""}`), el("span", { className: "mu" }, `${G.i + 1}/${LEN}`)), el("div", { className: "q", id: "qq" }, G.cur.q)];
+  if (G.cur.pic && st(s.id).l === 1 && S.styles.includes("picture")) kids.push(el("div", { html: G.cur.pic }));
+  const box = el("div", { id: "abox" });
+  kids.push(box, el("div", { id: "teach" }), el("div", { className: "row", style: "margin-top:14px" }, el("button", { className: "btn s", on: { click: () => teach(true) } }, ico("bulb"), "Explain it"), el("button", { className: "btn s", on: { click: () => { G = null; go("practice"); } } }, "End run")));
+  show(WORLDS[s.w].n, kids);
+  answerUI(box);
+}
+function answerUI(box) {
+  const c = G.cur;
+  if (c.ch || typeof c.a !== "number") box.append(el("div", { className: "ans" }, (c.ch || closeChoices(c.a, 4)).map(v => el("button", { on: { click: e => check(String(v), e.currentTarget) } }, String(v)))));
+  else { const inp = el("input", { className: "in", inputMode: "decimal", placeholder: "Your answer", autocomplete: "off", "aria-label": "Your answer" }); const sub = () => inp.value.trim() && check(inp.value.trim(), null); inp.addEventListener("keydown", e => { if (e.key === "Enter") sub(); }); box.append(inp, el("div", { className: "row", style: "margin-top:10px" }, el("button", { className: "btn", on: { click: sub } }, ico("check"), "Check"))); setTimeout(() => inp.focus(), 60); }
+}
+const same = (v, a) => { const n = s => String(s).replace(/\s/g, "").replace(/−/g, "-").toLowerCase(); if (n(v) === n(a)) return true; const f = x => { const m = /^(-?\d+)\/(\d+)$/.exec(n(x)); return m ? +m[1] / +m[2] : parseFloat(n(x)); }; return typeof a === "number" && Math.abs(f(v) - a) < .011; };
+function check(v, btn) {
+  const c = G.cur, ok = same(v, c.a), s = G.curSkill, k = st(s.id), boss = G.i === LEN - 1;
+  if (G.mode) { const m = S.modes[G.mode]; m[1]++; if (ok) m[0]++; }
+  if (btn) { btn.classList.add(ok ? "ok" : "no"); if (!ok) document.querySelectorAll(".ans button").forEach(b => { if (same(b.textContent, c.a) && G.tries >= 1) b.classList.add("ok"); }); }
+  if (ok) {
+    const first = G.tries === 0;
+    k.r++; k.run = Math.max(1, k.run + 1); k.last = new Date().toISOString();
+    k.m = Math.min(1, k.m + (first ? .12 : .05) * (k.l === 3 ? 1.2 : 1));
+    if (k.run >= 3 && k.l < 3 && k.m > .45) { k.l++; k.run = 0; toast("Level up — harder questions unlocked"); }
+    const gain = (first ? 10 : 4) * (boss ? 2 : 1); G.xp += gain; S.xp += gain;
+    G.hist[G.i] = first; G.ok += first ? 1 : 0; G.i++; save();
+    setTimeout(drawQuest, btn ? 650 : 350);
+  } else {
+    G.tries++; k.w++; k.run = Math.min(0, k.run - 1); k.miss++; k.m = Math.max(0, k.m - .06);
+    if (k.run <= -2 && k.l > 1) { k.l--; k.run = 0; toast("Dropping a level to lock the basics in"); }
+    save();
+    const q = $("#qq"); if (q) { q.classList.remove("shake"); void q.offsetWidth; q.classList.add("shake"); }
+    if (G.tries >= 2) { G.hist[G.i] = false; G.i++; teach(false, true); } else teach(false);
+  }
+}
+const MODE_NAME = { hint: "a quick hint", steps: "step by step", picture: "a visual", story: "a real-world example" };
+function teach(asked, reveal) {
+  const c = G.cur, t = $("#teach"); if (!t) return;
+  let mode = asked ? (G.mode ? nextOf(G.mode) : (G.tries ? bestMode() : "hint")) : (G.tries === 1 ? bestMode() : "steps");
+  if (mode === "picture" && !c.pic) mode = "steps";
+  G.mode = mode;
+  const body = [];
+  if (mode === "hint") body.push(el("p", null, c.hint));
+  if (mode === "story") body.push(el("p", null, c.story || c.hint));
+  if (mode === "picture") body.push(el("div", { html: c.pic }), el("p", null, c.hint));
+  if (mode === "steps" || reveal) body.push(el("ol", null, c.steps.map(x => el("li", null, x))));
+  if (c.mistake && G.tries === 1 && !asked) body.push(el("p", { className: "mu" }, "Common trap: " + c.mistake.join(" → ") + " ✗"));
+  t.replaceChildren(el("div", { className: "teach" }, el("span", { className: "t" }, reveal ? "Here's the full solution" : "Mentor · " + MODE_NAME[mode]), body, reveal ? el("div", { className: "row", style: "margin-top:10px" }, el("button", { className: "btn", on: { click: drawQuest } }, "Next", ico("arrow"))) : null));
+  S.log.push({ d: today(), s: G.curSkill.id, mode, asked: !!asked }); if (S.log.length > 300) S.log.splice(0, 100); save();
+}
+const nextOf = m => { const o = ["hint", "picture", "steps", "story"]; return o[(o.indexOf(m) + 1) % o.length]; };
+function finish() {
+  const s = G.s, k = st(s.id), stars = G.ok >= 7 ? 3 : G.ok >= 5 ? 2 : 1, bonus = stars * 10;
+  S.xp += bonus; if (!S.days.includes(today())) S.days.push(today()); save();
+  const grew = Math.round((k.m - G.startM) * 100), r = rank();
+  show("Run complete", [el("div", { className: "hero", style: "text-align:center" }, el("div", { className: "track", style: "max-width:320px;margin:0 auto 14px" }, G.hist.map(h => el("i", { className: h ? "on" : "no" }))), el("h3", { style: "font-size:22px" }, `${G.ok}/${LEN} first try`), el("p", { className: "mu" }, `${s.n} · mastery ${Math.round(k.m * 100)}% (${grew >= 0 ? "+" : ""}${grew}) · +${G.xp + bonus} XP · ${r.name}`), el("p", null, mentorLine()), el("div", { className: "row", style: "justify-content:center;margin-top:14px" }, el("button", { className: "btn", on: { click: () => startQuest(G.world) } }, "Next run", ico("arrow")), el("button", { className: "btn s", on: { click: () => { G = null; go("today"); } } }, "Done")))]);
+}
+
+/* ===== mentor ===== */
+const SUBJ = { Math: ["math", "geo"], Algebra: ["math"], Geometry: ["geo"], English: ["eng"], Science: ["sci"], Biology: ["sci"], Chemistry: ["sci"], Physics: ["sci"] };
+function weakSubjectWorlds() { const g = S.grades.filter(x => SUBJ[x.s]).sort((a, b) => a.v - b.v)[0]; return g && g.v < 85 ? SUBJ[g.s] : []; }
+const _flag = flagged; flagged = s => _flag(s) || weakSubjectWorlds().includes(s.w) || S.tasks.some(t => !t.done && t.type === "Test" && SUBJ[t.s] && SUBJ[t.s].includes(s.w) && daysTo(t.d) <= 7);
+function mentorLine() {
+  const weak = SKILLS.filter(s => unlocked(s) && st(s.id).r + st(s.id).w > 3).sort((a, b) => st(a.id).m - st(b.id).m)[0];
+  const test = S.tasks.filter(t => !t.done && t.type === "Test" && daysTo(t.d) >= 0).sort((a, b) => a.d.localeCompare(b.d))[0];
+  const tot = Object.values(S.modes).reduce((a, m) => a + m[1], 0), lines = [];
+  if (test) lines.push(`${test.s} test ${daysTo(test.d) === 0 ? "today" : "in " + daysTo(test.d) + " day" + (daysTo(test.d) > 1 ? "s" : "")}. Today's plan leans on it.`);
+  if (S.mood === "tired") lines.push("Low energy today — two short runs, then rest.");
+  if (S.mood === "stressed") lines.push("Stressed? Clear one small task first. Momentum beats motivation.");
+  const wg = S.grades.filter(x => SUBJ[x.s]).sort((a, b) => a.v - b.v)[0];
+  if (wg && wg.v < 85) lines.push(`${wg.s} is your lowest grade (${wg.v}%), so it gets extra practice.`);
+  if (tot > 12) lines.push(`Data says you learn fastest with ${MODE_NAME[bestMode()]}. I'll lead with that.`);
+  if (weak && st(weak.id).m < .5 && lines.length < 3) lines.push(`Next unlock: ${weak.n}.`);
+  if (!lines.length) lines.push("15 focused minutes a day compounds. Start a run.");
+  return lines.slice(0, 3).join(" ");
+}
+function plan() { const seen = new Set(), out = [], tw = S.tasks.filter(t => !t.done && t.type === "Test" && SUBJ[t.s] && daysTo(t.d) >= 0 && daysTo(t.d) <= 7).flatMap(t => SUBJ[t.s]); for (const w of [...tw, null, "eng", "sci", "math", "geo"]) { const s = nextSkill(w); if (s && !seen.has(s.id)) { seen.add(s.id); out.push(s); } if (out.length === 3) break; } return out; }
+function streakN() { let n = 0; const d = new Date(); for (let g = 0; g < 1000; g++) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (S.days.includes(k)) n++; else if (k !== today()) break; d.setDate(d.getDate() - 1); } return n; }
+const daysTo = d => Math.round((Date.parse(d + "T12:00") - Date.parse(today() + "T12:00")) / 864e5);
+const dueTag = d => { const n = daysTo(d); return el("span", { className: "tag " + (n < 0 ? "due" : n <= 2 ? "soon" : "") }, n < 0 ? "overdue" : n === 0 ? "today" : n === 1 ? "tomorrow" : new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })); };
+/* ===== careers & path ===== */
+const CAREERS = [
+  { n: "Doctor (physician)", t: ["Medicine", "Science", "Helping people"], s: ["bio", "chem", "eq2", "pct"], path: "4 yrs college (pre-med) → 4 yrs medical school → 3–7 yrs residency", tip: "Volunteer at a hospital; join HOSA; strong biology and chemistry." },
+  { n: "Nurse (RN / nurse practitioner)", t: ["Medicine", "Helping people"], s: ["bio", "ratio", "pct"], path: "2–4 yrs nursing degree → license exam (NCLEX) → optional master's for NP", tip: "Dose math is ratios and percents — exactly what you're practising." },
+  { n: "Pharmacist", t: ["Medicine", "Science"], s: ["chem", "ratio", "frac"], path: "2–4 yrs college → 4 yrs PharmD", tip: "Chemistry + careful fraction math." },
+  { n: "Physical therapist", t: ["Medicine", "Sports", "Helping people"], s: ["bio", "ang"], path: "4 yrs college → 3 yrs Doctor of Physical Therapy", tip: "Angles and anatomy — how joints move." },
+  { n: "Biomedical engineer", t: ["Medicine", "Coding", "Science"], s: ["slope", "pyth", "chem"], path: "4 yrs engineering degree → job or master's", tip: "Designs medical devices; math + biology together." },
+  { n: "Game developer", t: ["Roblox", "Coding", "Art"], s: ["slope", "ang", "pyth", "ops"], path: "Start NOW in Roblox Studio (free) → computer science degree or portfolio → studio job", tip: "Game physics is slope, angles and the Pythagorean theorem. You already play — now build!" },
+  { n: "3D artist / animator", t: ["Roblox", "Art"], s: ["area", "vol", "ang"], path: "Art portfolio → animation/design degree or bootcamp", tip: "Blender is free; Roblox UGC creators sell avatar items." },
+  { n: "Data scientist", t: ["Coding", "Science"], s: ["prob", "pct", "slope"], path: "4 yrs college (math, CS or stats) → job", tip: "Probability and graphs — the core of AI." },
+  { n: "Veterinarian", t: ["Animals", "Medicine", "Science"], s: ["bio", "chem", "ratio"], path: "4 yrs college → 4 yrs vet school (DVM)", tip: "Volunteer at an animal shelter." },
+  { n: "Architect", t: ["Art", "Roblox"], s: ["area", "vol", "ang", "pyth"], path: "5-yr architecture degree → license", tip: "Building in Roblox is real practice for space and shape." },
+  { n: "Chef / food scientist", t: ["Food", "Science"], s: ["frac", "ratio", "chem"], path: "Culinary school or food-science degree", tip: "Recipes are fractions and ratios." },
+  { n: "Music producer", t: ["Music", "Coding"], s: ["frac", "ratio"], path: "Portfolio + audio engineering courses", tip: "Beats and rhythm are fractions of a measure." }
+];
+function pathSteps(g) {
+  const all = [[9, "Grade 9", "Strong habits: homework daily, ask teachers questions, join 1–2 clubs (HOSA, robotics, art). Try Roblox Studio."], [10, "Grade 10", "PSAT practice. Volunteer. Pick harder classes in your best subjects."], [11, "Grade 11", "PSAT/NMSQT (Oct) and SAT. AP classes. Summer program or job shadowing."], [12, "Grade 12", "College applications (fall), scholarships, FAFSA/aid, choose a college."], [13, "College", "Major that fits your career; internships every summer; research or clinical hours."], [17, "First job / grad school", "Internship → offer, or medical/grad school for careers that need it."]];
+  return all.map(s => ({ g: s[0], n: s[1], t: s[2], state: s[0] < g ? "done" : s[0] === g || (g >= 13 && s[0] === 13) ? "now" : "" }));
+}
+
+
+
+/* ===== focus timer ===== */
+let FT = null;
+function timerCard() {
+  const show2 = el("div", { className: "timer" }, "25:00"), b = el("button", { className: "btn" }, "Start focus");
+  const paint = () => { const s = FT ? Math.max(0, Math.round((FT.end - Date.now()) / 1000)) : 1500; show2.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); b.textContent = FT ? "Stop" : "Start focus"; };
+  b.onclick = () => { if (FT) { clearInterval(FT.t); FT = null; paint(); return; } FT = { end: Date.now() + 1500e3 }; FT.t = setInterval(() => { if (!document.body.contains(show2)) return; paint(); if (Date.now() >= FT.end) { clearInterval(FT.t); FT = null; S.focus++; S.xp += 25; if (!S.days.includes(today())) S.days.push(today()); save(); toast("Focus block done · +25 XP"); paint(); } }, 1000); paint(); };
+  if (FT) paint();
+  return el("div", { className: "card" }, el("div", { className: "row", style: "justify-content:space-between" }, el("div", null, el("h3", null, "Focus timer"), el("p", { className: "mu", style: "margin:2px 0 0" }, `25 min, phone face down · ${S.focus} done`)), show2), el("div", { className: "row", style: "margin-top:10px" }, b));
+}
+
+/* ===== screens ===== */
+const NAV = [["today", "today", "Today"], ["practice", "play", "Practice"], ["planner", "plan", "Planner"], ["path", "path", "Path"], ["me", "me", "Me"]];
+let view = "today";
+function show(title, kids) { $("#ttl").textContent = title; $("#main").replaceChildren(...kids.filter(Boolean)); scrollTo(0, 0); paintTop(); }
+function go(v, back) { if (G) G = null; if (!back && v !== view && v !== "today") try { history.pushState({ v }, ""); } catch (e) {} view = v; document.querySelectorAll("nav button").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); (V[v] || V.today)(); }
+addEventListener("popstate", () => { const d = $("#dlg"); if (d.open) d.close(); go("today", 1); });
+function paintTop() { $("#xp").textContent = S.xp; $("#streak").textContent = streakN(); }
+function worldCard(w) { const ids = SKILLS.filter(s => s.w === w), m = ids.reduce((a, s) => a + st(s.id).m, 0) / ids.length; return el("button", { className: "card", style: "text-align:left;color:var(--tx)", on: { click: () => startQuest(w) } }, wIcon(w), el("h3", { style: "margin-top:10px" }, WORLDS[w].n), el("span", { className: "mu" }, `${ids.filter(s => st(s.id).m >= .8).length} of ${ids.length} mastered`), el("div", { className: "bar" }, el("i", { style: `width:${Math.round(m * 100)}%` }))); }
+function taskRow(t) { const cb = el("input", { type: "checkbox", checked: !!t.done, "aria-label": "Done" }); cb.onchange = () => { t.done = cb.checked; if (t.done) { S.xp += 15; toast("+15 XP"); if (!S.days.includes(today())) S.days.push(today()); } save(); (V[view] || V.today)(); }; return el("div", { className: "item", style: t.done ? "opacity:.5" : "" }, cb, el("div", { style: "flex:1;min-width:0" }, el("b", { style: "display:block;text-decoration:" + (t.done ? "line-through" : "none") }, t.t), el("div", { className: "row", style: "margin-top:4px" }, el("span", { className: "tag" }, t.type), el("span", { className: "tag" }, t.s), dueTag(t.d))), t.type === "Test" && SUBJ[t.s] && !t.done ? el("button", { className: "chip", on: { click: () => startQuest(SUBJ[t.s][0]) } }, "Practice") : null); }
+const V = {
+  today() {
+    if (!S.name) return setup();
+    const r = rank(), due = S.tasks.filter(t => !t.done && daysTo(t.d) <= 3).sort((a, b) => a.d.localeCompare(b.d));
+    show("Hey " + S.name, [
+      el("div", { className: "hero" }, el("div", { className: "rank" }, el("div", { className: "ring", style: `--p:${r.pct}` }, el("b", null, r.name[0])), el("div", { style: "flex:1;min-width:0" }, el("h3", null, r.name), el("p", { className: "mu", style: "margin:2px 0 0" }, `${r.next} XP to next rank · ${streakN()}-day streak`))), el("p", { style: "margin-top:12px" }, mentorLine())),
+      el("h2", null, "Due soon"), el("div", { className: "card" }, due.length ? due.map(taskRow) : el("p", { className: "mu", style: "margin:0" }, "Nothing due in the next 3 days."), el("div", { className: "row", style: "margin-top:10px" }, el("button", { className: "btn s", on: { click: addTask } }, ico("plus"), "Add homework or test"))),
+      el("h2", null, "Today's 15-minute plan"), el("div", { className: "list" }, plan().map((s, i) => el("button", { className: "card tap", on: { click: () => startQuest(s.w, s.id) } }, wIcon(s.w), el("span", { style: "flex:1;min-width:0" }, el("b", { style: "display:block" }, s.n), el("span", { className: "mu" }, `${["6", "5", "4"][i]} min · ${Math.round(st(s.id).m * 100)}% mastered${flagged(s) ? " · priority" : ""}`)), ico("arrow")))),
+      el("h2", null, "Focus"), timerCard(),
+      el("h2", null, "Check-in"), moodCard()
+    ]);
+  },
+  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .45), disabled: !unlocked(s), on: { click: () => startQuest(s.w, s.id) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
+  planner() {
+    const open = S.tasks.filter(t => !t.done).sort((a, b) => a.d.localeCompare(b.d)), done = S.tasks.filter(t => t.done).slice(-8).reverse();
+    show("Planner", [el("div", { className: "row" }, el("button", { className: "btn", on: { click: addTask } }, ico("plus"), "Add homework or test"), el("button", { className: "btn s", on: { click: addGrade } }, ico("plus"), "Add a grade")),
+      el("h2", null, "To do"), el("div", { className: "card" }, open.length ? open.map(taskRow) : el("p", { className: "mu", style: "margin:0" }, "All clear.")),
+      el("h2", null, "Grades"), el("div", { className: "card" }, S.grades.length ? S.grades.slice().sort((a, b) => a.v - b.v).map(g => el("div", { className: "skill" }, el("span", null, el("b", null, g.s), el("span", { className: "mu" }, " · " + g.v + "%")), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${g.v}%;background:${g.v < 70 ? "var(--bad)" : g.v < 85 ? "var(--warn)" : "var(--ok)"}` })))) : el("p", { className: "mu", style: "margin:0" }, "Add your current grade per subject. The mentor gives your lowest subject extra practice.")),
+      done.length ? el("h2", null, "Recently done") : null, done.length ? el("div", { className: "card" }, done.map(taskRow)) : null]);
+  },
+  path() {
+    const mine = CAREERS.map(c => [c, c.t.filter(t => S.interests.includes(t)).length]).sort((a, b) => b[1] - a[1]);
+    show("Path", [el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, pathSteps(S.grade).map(s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
+      el("h2", null, "Careers that fit you"), el("div", { className: "list" }, mine.slice(0, 6).map(([c]) => el("div", { className: "card" }, el("h3", null, c.n), el("p", { className: "mu" }, c.path), el("p", null, c.tip), el("div", { className: "row", style: "margin-top:6px" }, c.s.filter(SK).map(id => el("button", { className: "chip", on: { click: () => startQuest(SK(id).w, id) } }, SK(id).n + " · " + Math.round(st(id).m * 100) + "%")))))),
+      el("h2", null, "Go deeper (free)"), el("div", { className: "card" }, APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
+  },
+  me() {
+    const ints = Object.keys(THEMES).concat(["Math", "Science", "Writing", "Helping people"]);
+    const chipSet = (arr, opts, cls) => el("div", { className: "row" }, opts.map(o => { const v = o[0] || o, b = el("button", { className: "chip " + (cls || ""), "aria-pressed": String(arr.includes(v)) }, o[1] || o); b.onclick = () => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); b.setAttribute("aria-pressed", String(i < 0)); save(); }; return b; }));
+    const custom = el("input", { className: "t", placeholder: "Add your own…", style: "flex:1;min-width:0" });
+    show("Me", [
+      el("div", { className: "card" }, el("h3", null, "Interests"), el("p", { className: "mu" }, "Shapes your word problems and career matches."), chipSet(S.interests, ints.concat(S.interests.filter(x => !ints.includes(x)))), el("div", { className: "row", style: "margin-top:10px;flex-wrap:nowrap" }, custom, el("button", { className: "btn s", on: { click: () => { const v = custom.value.trim(); if (v && !S.interests.includes(v)) { S.interests.push(v); save(); V.me(); } } } }, "Add"))),
+      el("h2", null, "What feels hard"), el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "Flagged topics get more practice, an easier start and slower explanations."), chipSet(S.hard, [["math", "Math overall"], ["geo", "Geometry"], ["eng", "English"], ["sci", "Science"]].concat(MATH.map(s => [s.id, s.n])), "bad"), el("label", null, "Anything else (stays on this phone)"), el("textarea", { rows: 2, value: S.notes, on: { change: e => { S.notes = e.target.value; save(); } } })),
+      el("h2", null, "How I learn best"), el("div", { className: "card" }, chipSet(S.styles, [["picture", "Visuals"], ["steps", "Step by step"], ["story", "Real-world examples"], ["hint", "Just a hint"]]), el("p", { className: "mu" }, "The mentor also tracks which explanation actually works for you and adapts on its own.")),
+      el("h2", null, "Progress"), el("div", { className: "card" }, SKILLS.filter(s => st(s.id).r + st(s.id).w).length ? SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => el("div", { className: "skill" }, el("span", null, s.n + " · L" + st(s.id).l), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))) : el("p", { className: "mu", style: "margin:0" }, "Finish a run to see progress."), el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: shareProgress } }, ico("share"), "Share with parent"), el("button", { className: "btn s", on: { click: backup } }, "Backup"))),
+      el("h2", null, "Accent color"), el("div", { className: "card row" }, ACCENTS.map(([c, need]) => { const ok = S.xp >= need; return el("button", { className: "sw", title: ok ? c : `Unlocks at ${need} XP`, style: `background:${c};opacity:${ok ? 1 : .25};outline:${S.accent === c ? "2px solid #fff" : "0"}`, on: { click: () => { if (!ok) return toast(`Unlocks at ${need} XP`); S.accent = c; applyAccent(); save(); V.me(); } } }); }), el("span", { className: "mu" }, "More unlock as you rank up")),
+      el("h2", null, "Profile"), el("div", { className: "card" }, el("label", { style: "margin-top:0" }, "Name"), el("input", { className: "t", value: S.name, on: { change: e => { S.name = e.target.value.trim().slice(0, 20); save(); } } }), el("label", null, "Grade"), el("select", { on: { change: e => { S.grade = +e.target.value; save(); } } }, [8, 9, 10, 11, 12, 13].map(g => el("option", { value: g, selected: S.grade === g }, g === 13 ? "College" : "Grade " + g))))
+    ]);
+  }
+};
+function moodCard() { const opts = [["great", "Great"], ["ok", "Okay"], ["tired", "Tired"], ["stressed", "Stressed"]]; return el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "How's today? The plan adjusts."), el("div", { className: "row" }, opts.map(o => el("button", { className: "chip", "aria-pressed": String(S.mood === o[0]), on: { click: () => { S.mood = o[0]; save(); V.today(); } } }, o[1])))); }
+const SUBJECTS = ["Math", "Algebra", "Geometry", "English", "Science", "Biology", "Chemistry", "Physics", "History", "Spanish", "Other"];
+function addTask() {
+  const d = $("#dlg"), t = el("input", { className: "t", placeholder: "e.g. Algebra worksheet 4.2" }), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test", "Project", "Other"].map(x => el("option", null, x))), dt = el("input", { className: "t", type: "date", value: today() });
+  d.replaceChildren(el("h3", null, "Add to planner"), el("label", null, "What"), t, el("label", null, "Subject"), s, el("label", null, "Type"), ty, el("label", null, "Due"), dt, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { if (!t.value.trim()) return toast("Add a title"); S.tasks.push({ id: Date.now(), t: t.value.trim().slice(0, 80), s: s.value, type: ty.value, d: dt.value || today(), done: false }); save(); d.close(); (V[view] || V.today)(); } } }, "Save"), el("button", { className: "btn s", on: { click: () => d.close() } }, "Cancel")));
+  d.showModal(); setTimeout(() => t.focus(), 50);
+}
+function addGrade() {
+  const d = $("#dlg"), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), v = el("input", { className: "t", type: "number", min: 0, max: 100, inputMode: "numeric", placeholder: "e.g. 78" });
+  d.replaceChildren(el("h3", null, "Current grade"), el("label", null, "Subject"), s, el("label", null, "Grade %"), v, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { const n = Math.max(0, Math.min(100, Math.round(+v.value))); if (!v.value) return toast("Enter a number"); S.grades = S.grades.filter(g => g.s !== s.value); S.grades.push({ s: s.value, v: n, d: today() }); save(); d.close(); V.planner(); } } }, "Save"), el("button", { className: "btn s", on: { click: () => d.close() } }, "Cancel")));
+  d.showModal();
+}
+function setup() {
+  const n = el("input", { className: "t", placeholder: "Your name", maxLength: 20 }), g = el("select", null, [8, 9, 10, 11, 12, 13].map(x => el("option", { value: x, selected: x === APP.grade }, x === 13 ? "College" : "Grade " + x)));
+  show(APP.name, [el("div", { className: "hero" }, el("h3", { style: "font-size:22px" }, APP.tagline), el("p", { className: "mu" }, "Planner, focus timer, adaptive practice that learns how you learn, and a path from now to your first job. Everything stays on this phone."), el("label", null, "Name"), n, el("label", null, "Grade"), g, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { S.name = (n.value.trim() || "there").slice(0, 20); S.grade = +g.value; save(); go("me"); toast("Pick your interests and anything that feels hard"); } } }, "Get started", ico("arrow"))))]);
+}
+function shareProgress() {
+  const done = SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => `• ${s.n}: ${Math.round(st(s.id).m * 100)}% (L${st(s.id).l})`);
+  const open = S.tasks.filter(t => !t.done).map(t => `• ${t.type}: ${t.t} (${t.s}) due ${t.d}`);
+  const txt = `${APP.name} — ${S.name}\nRank ${rank().name} · ${S.xp} XP · ${streakN()}-day streak · ${S.focus} focus blocks\nLearns best with: ${MODE_NAME[bestMode()]}\n\nSkills\n${done.join("\n") || "• none yet"}\n\nComing up\n${open.join("\n") || "• nothing"}`;
+  if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast("Copied — paste it in a message"), () => toast("Could not copy"));
+}
+function backup() {
+  const d = $("#dlg"), ta = el("textarea", { rows: 5, value: btoa(unescape(encodeURIComponent(JSON.stringify(S)))) });
+  d.replaceChildren(el("h3", null, "Backup or move phones"), el("p", { className: "mu" }, "Copy this code somewhere safe. On a new phone, paste it here and tap Restore."), ta, el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: () => { navigator.clipboard && navigator.clipboard.writeText(ta.value); toast("Copied"); } } }, "Copy"), el("button", { className: "btn s", on: { click: () => { try { S = Object.assign(fresh(), JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))))); save(); applyAccent(); d.close(); go("today"); toast("Restored"); } catch (e) { toast("That code didn't work"); } } } }, "Restore"), el("button", { className: "btn", on: { click: () => d.close() } }, "Close")));
+  d.showModal();
+}
+$("#dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+NAV.forEach(([v, i, t]) => $("#nav").append(el("button", { "data-v": v, on: { click: () => go(v) } }, ico(i), t)));
+if (MANA) { const a = $("#mana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
+applyAccent();
+window.BQ = { S: () => S, SKILLS, cur: () => G && G.cur };
+go("today", 1);
+</script>
+</body>
+</html>
