@@ -116,7 +116,7 @@ function fix(o) { const f = fresh(); if (!o || typeof o !== "object" || Array.is
   return r; }
 try { S = fix(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = fresh(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} paintTop(); };
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname); return v && ok.test(v) ? "https://script.google.com/macros/s/" + v + "/exec" : ""; })();
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname); return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s);
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
