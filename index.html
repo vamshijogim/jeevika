@@ -670,6 +670,9 @@ go("today", 1);
 const CFG = {
  name: "Jeevika", ai: false, pick: ["Algebra 1", "Geometry"],
  allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org","vamshijogim.github.io"],
+ top() { let s = {}; try { s = JSON.parse(localStorage.getItem("bq.v1")) || {}; } catch (e) {}
+  const lv = ["Warm-up Beach", "Plus & Minus Cove", "Times Tower", "Divide Dunes", "Two-Step Jungle", "Both-Sides Volcano", "Boss: Kraken Bridge"][Math.min(s.unlocked || 0, 6)];
+  return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,#1e1b4b,#0c4a6e)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a>`; },
  week(wk, iso, pk) {
   const n = Math.max(0, Math.floor((wk - new Date(2026, 7, 10)) / 6048e5));
   const K = t => "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(t);
@@ -776,7 +779,7 @@ function tutor(id) { const a = M.asks.find(x => x.id === id); if (a && typeof as
 function mount() {
   const box = document.getElementById("mw"); if (!box) return;
   const w = weekItems();
-  let h = `<div class="card"><div class="mw-h"><b>This week from your mentor</b><span class="mw-s">${fmt(WK)} to ${fmt(WKE)}</span></div>`;
+  let h = (CFG.top ? CFG.top() : "") + `<div class="card"><div class="mw-h"><b>This week from your mentor</b><span class="mw-s">${fmt(WK)} to ${fmt(WKE)}</span></div>`;
   if (CFG.pick) h += `<div class="mw-chips">${CFG.pick.map(o => `<button class="mw-chip" aria-pressed="${(M.pick || CFG.pick[0]) === o}" onclick="MW.pick('${o}')">${o}</button>`).join("")}</div>`;
   h += w.map((x, i) => `<label class="mw-row"><input type="checkbox" ${M.done[WKS + ":" + i] ? "checked" : ""} onchange="MW.tick('w',${i})"><span style="flex:1;min-width:0"><b style="display:block;${M.done[WKS + ":" + i] ? "opacity:.5;text-decoration:line-through" : ""}">${esc(x.t)}</b>${x.sub ? `<span class="mw-s">${esc(x.sub)}</span>` : ""}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label>`).join("");
   h += `<div class="mw-ask"><b>Ask your mentor</b><div class="mw-s">Want to learn something or curious about anything? Ask, and your plan starts right away.</div>

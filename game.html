@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<title>Block Quest</title>
+<style>
+:root{--bg:#0b0c10;--s1:#14161c;--s2:#1c1f27;--s3:#252935;--ln:#2a2e39;--tx:#eef0f5;--mu:#9aa1b2;--ac:#8b7bff;--acs:rgba(139,123,255,.16);--ok:#4ade80;--bad:#f87171;--gold:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 48px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.top a,.top button.link{color:var(--mu);text-decoration:none;font:inherit;font-size:14px;background:none;border:0;padding:6px 0;cursor:pointer}
+.top h1{font-size:18px;margin:0;flex:1;min-width:120px}
+.pill{background:var(--s2);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+.mu{color:var(--mu);font-size:13.5px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:18px 0 8px}
+.btn{border:0;border-radius:12px;background:var(--ac);color:#0b0c10;font:inherit;font-weight:800;padding:12px 16px;min-height:46px;cursor:pointer}
+.btn.s{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}
+.btn.glow{box-shadow:0 0 0 3px var(--acs);border-color:var(--ac)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.lv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.lv[disabled]{opacity:.45;cursor:default}
+.lv .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--s2);flex:none}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.scene{width:100%;border-radius:16px;display:block;background:#7dd3fc}
+.eq{font-size:34px;font-weight:800;text-align:center;letter-spacing:.02em;margin:4px 0 2px}
+.ans{font-size:28px;font-weight:800;text-align:center;background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:6px;min-height:52px;margin:8px 0}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pad button{min-height:52px;font-size:22px;font-weight:800;border-radius:12px;border:1px solid var(--ln);background:var(--s2);color:var(--tx);cursor:pointer;font-family:inherit}
+.pad button.go{background:var(--ac);color:#0b0c10;grid-column:span 2}
+.fb{min-height:22px;margin-top:10px;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.no{color:#fca5a5}
+.hint{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:10px}
+.hint ol{margin:6px 0 0;padding-left:22px}.hint li{margin:4px 0}
+.tag{display:inline-block;background:var(--acs);color:var(--ac);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#0f2a3a;padding:6px;border-radius:12px}
+.cell{aspect-ratio:1;border-radius:4px;border:0;background:rgba(255,255,255,.06);cursor:pointer;padding:0}
+.sw{width:38px;height:38px;border-radius:10px;border:3px solid transparent;cursor:pointer}
+.sw[aria-pressed=true]{border-color:#fff}
+.big{font-size:44px;text-align:center;margin:6px 0}
+.center{text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--s3);border:1px solid var(--ln);border-radius:12px;padding:10px 16px;font-weight:700;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* Block Quest: solve the equation to build the bridge. Original game for Arc. No chat, no ads, no links out. */
+const KEY = "bq.v1", CAP = 25 * 60;
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S = Object.assign({ coins: 0, blocks: 0, skin: 0, owned: [0], stars: {}, unlocked: 0, m: {}, world: {}, day: "", sec: 0, days: [], seen: {} }, S);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const pad2 = n => String(n).padStart(2, "0");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+if (S.day !== today()) { S.day = today(); S.sec = 0; save(); }
+const $ = s => document.querySelector(s), app = $("#app");
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 1800); }
+const tween = (ms, f) => new Promise(r => { const t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / ms); f(k); k < 1 ? requestAnimationFrame(st) : r(); }; requestAnimationFrame(st); });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const SKINS = [{ n: "Classic", c: "#f59e0b", p: 0 }, { n: "Mint", c: "#34d399", p: 30 }, { n: "Sky", c: "#60a5fa", p: 30 }, { n: "Berry", c: "#f472b6", p: 40 }, { n: "Night", c: "#a78bfa", p: 60 }, { n: "Gold", c: "#fde047", p: 120 }];
+const BLOCKC = ["#a16207", "#16a34a", "#2563eb", "#dc2626", "#f5f5f4", "#facc15"];
+const LEVELS = [
+  { n: "Warm-up Beach", i: "🏖️", t: ["add"], idea: "An equation is a balance. Whatever you do to one side, do to the other side.", ex: ["x + 3 = 7", "Take 3 from both sides", "x = 4"] },
+  { n: "Plus & Minus Cove", i: "🐚", t: ["add", "sub"], idea: "Plus undoes minus, and minus undoes plus.", ex: ["x − 2 = 5", "Add 2 to both sides", "x = 7"] },
+  { n: "Times Tower", i: "🗼", t: ["mul"], idea: "3x means 3 times x. Divide undoes times.", ex: ["4x = 12", "Divide both sides by 4", "x = 3"] },
+  { n: "Divide Dunes", i: "🏜️", t: ["div"], idea: "Times undoes divide.", ex: ["x ÷ 3 = 4", "Multiply both sides by 3", "x = 12"] },
+  { n: "Two-Step Jungle", i: "🌴", t: ["two"], idea: "Two layers, like an onion: undo the + or − first, then the times.", ex: ["2x + 3 = 11", "Take 3 from both sides: 2x = 8", "Divide by 2: x = 4"] },
+  { n: "Both-Sides Volcano", i: "🌋", t: ["both"], idea: "x on both sides? Move all the x's to one side first, then solve like before.", ex: ["5x + 2 = 3x + 10", "Take 3x from both sides: 2x + 2 = 10", "Take 2: 2x = 8", "Divide by 2: x = 4"] },
+  { n: "Boss: Kraken Bridge", i: "🐙", t: ["sub", "mul", "div", "two", "both"], boss: true, idea: "Everything you learned, mixed. You have 3 hearts. Beat the Kraken!", ex: [] }];
+
+/* ---------- problems ---------- */
+function gen(type, d) {
+  if (type === "pm") type = Math.random() < .5 ? "add" : "sub";
+  const p = { type };
+  if (type === "add") { const x = R(1, 5 + 3 * d), a = R(1, 4 + 4 * d); Object.assign(p, { x, a, b: x + a, text: `x + ${a} = ${x + a}` }); }
+  else if (type === "sub") { const a = R(1, 4 + 3 * d), b = R(1, 5 + 3 * d); Object.assign(p, { x: a + b, a, b, text: `x − ${a} = ${b}` }); }
+  else if (type === "mul") { const a = R(2, 3 + 2 * d), x = R(1, 5 + 2 * d); Object.assign(p, { x, a, b: a * x, text: `${a}x = ${a * x}` }); }
+  else if (type === "div") { const a = R(2, 3 + d), b = R(1, 3 + 2 * d); Object.assign(p, { x: a * b, a, b, text: `x ÷ ${a} = ${b}` }); }
+  else if (type === "two") { const a = R(2, 3 + d), x = R(1, 5 + d), b = R(1, 6 + 3 * d), neg = d > 0 && Math.random() < .4 && b < a * x, c = neg ? a * x - b : a * x + b; Object.assign(p, { x, a, b, c, neg, text: `${a}x ${neg ? "−" : "+"} ${b} = ${c}` }); }
+  else { const c = R(1, 2 + d), a = c + R(1, 2 + d), x = R(1, 4 + d), b = R(0, 5 + 2 * d), dd = (a - c) * x + b; Object.assign(p, { x, a, b, c, d: dd, text: `${a}x${b ? " + " + b : ""} = ${c === 1 ? "" : c}x + ${dd}` }); }
+  return p;
+}
+function sides(p, n) {
+  switch (p.type) {
+    case "add": return [n + p.a, p.b]; case "sub": return [n - p.a, p.b]; case "mul": return [p.a * n, p.b];
+    case "div": return [n / p.a, p.b]; case "two": return [p.neg ? p.a * n - p.b : p.a * n + p.b, p.c];
+    default: return [p.a * n + p.b, p.c * n + p.d];
+  }
+}
+const num = v => Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+function steps(p) {
+  const { a, b, c, d, x } = p;
+  switch (p.type) {
+    case "add": return [`x + ${a} = ${b}`, `Take ${a} away from both sides`, `x = ${b} − ${a} = ${x}`];
+    case "sub": return [`x − ${a} = ${b}`, `Add ${a} to both sides`, `x = ${b} + ${a} = ${x}`];
+    case "mul": return [`${a}x = ${b}`, `Divide both sides by ${a}`, `x = ${b} ÷ ${a} = ${x}`];
+    case "div": return [`x ÷ ${a} = ${b}`, `Multiply both sides by ${a}`, `x = ${b} × ${a} = ${x}`];
+    case "two": return p.neg ? [`${a}x − ${b} = ${c}`, `Undo the − ${b} first: add ${b} to both sides → ${a}x = ${c + b}`, `Divide both sides by ${a} → x = ${c + b} ÷ ${a} = ${x}`]
+      : [`${a}x + ${b} = ${c}`, `Undo the + ${b} first: take ${b} from both sides → ${a}x = ${c - b}`, `Divide both sides by ${a} → x = ${c - b} ÷ ${a} = ${x}`];
+    default: { const k = a - c, kx = (k === 1 ? "" : k) + "x"; const out = [p.text, `Take ${c === 1 ? "" : c}x from both sides → ${kx}${b ? " + " + b : ""} = ${d}`];
+      if (b) out.push(`Take ${b} from both sides → ${kx} = ${d - b}`);
+      out.push(k > 1 ? `Divide both sides by ${k} → x = ${d - b} ÷ ${k} = ${x}` : `So x = ${x}`); return out; }
+  }
+}
+const NUDGE = {
+  add: p => `x has + ${p.a} stuck to it. What undoes adding ${p.a}?`,
+  sub: p => `x had ${p.a} taken away. What undoes taking away?`,
+  mul: p => `x is multiplied by ${p.a}. What undoes multiplying?`,
+  div: p => `x was split into ${p.a} equal parts. What undoes splitting (dividing)?`,
+  two: p => `Peel it like an onion: first undo the ${p.neg ? "−" : "+"} ${p.b}, then undo the × ${p.a}.`,
+  both: p => `Get all the x's on one side first: take ${p.c === 1 ? "" : p.c}x off both sides.`
+};
+/* picture: balance scale or bar model */
+function pan(cx, xs, ones) {
+  const items = []; for (let k = 0; k < xs; k++) items.push("x");
+  if (ones > 0 && ones <= 8) for (let k = 0; k < ones; k++) items.push("1"); else if (ones > 8) items.push("N");
+  const stp = Math.min(22, 150 / Math.max(1, items.length)), x0 = cx - (items.length * stp) / 2; let s = "";
+  items.forEach((it, j) => { const X = x0 + j * stp;
+    if (it === "x") s += `<rect x="${X}" y="52" width="${stp - 2}" height="20" rx="3" fill="#8b7bff"/><text x="${X + (stp - 2) / 2}" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#0b0c10">x</text>`;
+    else if (it === "1") s += `<rect x="${X + 2}" y="60" width="${Math.min(12, stp - 4)}" height="12" rx="2" fill="#fbbf24"/>`;
+    else s += `<rect x="${X + 2}" y="56" width="16" height="16" rx="2" fill="#fbbf24"/><text x="${X + 24}" y="69" font-size="13" font-weight="800" fill="#fbbf24">×${ones}</text>`; });
+  return s;
+}
+function picture(p) {
+  let L, Rr;
+  if (p.type === "add") { L = [1, p.a]; Rr = [0, p.b]; }
+  else if (p.type === "mul") { L = [p.a, 0]; Rr = [0, p.b]; }
+  else if (p.type === "two" && !p.neg) { L = [p.a, p.b]; Rr = [0, p.c]; }
+  else if (p.type === "both") { L = [p.a, p.b]; Rr = [p.c, p.d]; }
+  if (L) return `<svg viewBox="0 40 340 80" style="width:100%;margin-top:6px"><line x1="20" y1="76" x2="320" y2="76" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/><path d="M170 78 L156 112 L184 112 Z" fill="#cbd5e1"/>${pan(90, L[0], L[1])}${pan(250, Rr[0], Rr[1])}<text x="90" y="98" text-anchor="middle" fill="#9aa1b2" font-size="11">left side</text><text x="250" y="98" text-anchor="middle" fill="#9aa1b2" font-size="11">right side</text></svg><div class="mu">Purple box = x. Yellow cube = 1. The scale is level, so both sides weigh the same. Do the same thing to both sides and it stays level.</div>`;
+  const bar = (top, parts) => { const W = 300, tot = parts.reduce((s, q) => s + q[1], 0); let x = 20, s = `<rect x="20" y="14" width="${W}" height="28" rx="6" fill="#8b7bff"/><text x="170" y="33" text-anchor="middle" font-weight="800" fill="#0b0c10" font-size="14">${top}</text>`;
+    parts.forEach((q, i) => { const w = W * q[1] / tot; s += `<rect x="${x + 1}" y="50" width="${w - 2}" height="28" rx="6" fill="${i % 2 ? "#fbbf24" : "#60a5fa"}"/><text x="${x + w / 2}" y="69" text-anchor="middle" font-weight="800" fill="#0b0c10" font-size="13">${q[0]}</text>`; x += w; });
+    return `<svg viewBox="0 0 340 90" style="width:100%;margin-top:6px">${s}</svg>`; };
+  if (p.type === "sub") return bar("x", [[p.b, p.b], [p.a + " (taken away)", p.a]]) + `<div class="mu">x is made of ${p.b} and the ${p.a} that was taken away. Put them back together.</div>`;
+  if (p.type === "div") { const parts = []; for (let k = 0; k < p.a; k++) parts.push([p.b, 1]); return bar("x", parts) + `<div class="mu">x is split into ${p.a} equal parts of ${p.b}. All the parts together make x.</div>`; }
+  return bar(`${p.a}x`, [[p.c, p.c], [p.b + " (taken away)", p.b]]) + `<div class="mu">${p.a}x is ${p.c} plus the ${p.b} that was taken away. Then split it into ${p.a} equal parts.</div>`;
+}
+
+/* ---------- difficulty: starts easy, rises only when she is winning ---------- */
+const lvlOf = t => { const m = S.m[t] || 0; return m < .45 ? 0 : m < .8 ? 1 : 2; };
+const learn = (t, ok) => { const m = S.m[t] || 0; S.m[t] = ok ? m + (1 - m) * .3 : m * .7; };
+
+/* ---------- screens ---------- */
+let screen = "map", G = null, busy = false;
+const left = () => Math.max(0, Math.ceil((CAP - S.sec) / 60));
+function streak() { let n = 0; const d = new Date(); for (;;) { const k = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); if (S.days.includes(k)) { n++; d.setDate(d.getDate() - 1); } else break; } return n; }
+function header(title, back) {
+  return `<div class="top">${back ? `<button class="link" onclick="${back}">‹ Back</button>` : `<a href="./">‹ Arc</a>`}<h1>${title}</h1><span class="pill">🪙 ${S.coins}</span><span class="pill">🧱 ${S.blocks}</span><span class="pill">🔥 ${streak()}</span></div>`;
+}
+function hero(c) {
+  return `<rect x="-9" y="-13" width="7" height="13" fill="#334155"/><rect x="2" y="-13" width="7" height="13" fill="#334155"/><rect x="-12" y="-32" width="24" height="20" rx="3" fill="${c}"/><rect x="-10" y="-52" width="20" height="20" rx="4" fill="#fde68a"/><rect x="-10" y="-55" width="20" height="7" rx="2" fill="#3f2a1d"/><rect x="-5" y="-45" width="3" height="5" fill="#111"/><rect x="3" y="-45" width="3" height="5" fill="#111"/>`;
+}
+function rest() {
+  screen = "rest"; save();
+  app.innerHTML = header("Block Quest") + `<div class="card center"><div class="big">🌙</div><h3>Great run today!</h3><p class="mu">You played your ${CAP / 60} minutes. Your world, coins and progress are saved. Come back tomorrow to keep your 🔥 streak.</p><a class="btn" style="display:inline-block;text-decoration:none" href="./">Back to Arc</a></div>`;
+}
+function map() {
+  screen = "map"; if (S.sec >= CAP) return rest();
+  let h = header("Block Quest");
+  h += `<div class="card" style="display:flex;gap:14px;align-items:center"><svg viewBox="-20 -60 40 62" width="52" height="80">${hero(SKINS[S.skin].c)}</svg><div style="flex:1"><b>Solve it. Build the bridge. Cross.</b><div class="mu">The answer x is how many blocks your bridge needs. Today: ${left()} min of play left.</div></div></div>`;
+  h += `<h2>Equation Islands</h2>`;
+  LEVELS.forEach((L, i) => { const lock = i > S.unlocked, st = S.stars[i] || 0;
+    h += `<button class="card lv" ${lock ? "disabled" : ""} onclick="intro(${i})"><span class="ic">${lock ? "🔒" : L.i}</span><span style="flex:1;min-width:0"><b style="display:block">${L.n}</b><span class="mu">${lock ? "Finish the island before it" : L.boss ? "Mixed review · 3 hearts" : "5 bridges"}</span></span><span class="stars">${"★".repeat(st)}${"☆".repeat(3 - st)}</span></button>`; });
+  h += `<div class="row" style="margin-top:6px"><button class="btn s" onclick="build()">🧱 My World</button><button class="btn s" onclick="skins()">🎨 Skins</button></div>`;
+  h += `<p class="mu" style="margin-top:14px">Coming next: Slope Mountain (graphing lines), Angle Canyon (geometry), and more.</p>`;
+  app.innerHTML = h;
+}
+function intro(i) {
+  if (i > S.unlocked) return; const L = LEVELS[i];
+  app.innerHTML = header(L.n, "map()") + `<div class="card"><div class="big">${L.i}</div><p style="font-size:17px"><b>${L.idea}</b></p>${L.ex.length ? `<div class="hint"><span class="tag">Example</span><ol>${L.ex.map(s => `<li>${s}</li>`).join("")}</ol></div>` : ""}<p class="mu">Stuck at any time? Tap <b>Show me</b>. Nobody gets every bridge first try.</p><button class="btn" style="width:100%" onclick="start(${i})">Let's go</button></div>`;
+}
+function start(i) {
+  const L = LEVELS[i];
+  G = { li: i, island: 0, total: L.boss ? 6 : 5, misses: 0, hearts: 3, queue: [], cur: null, ans: "", fb: "", fbc: "", hint: 0 };
+  next();
+}
+function next() {
+  const L = LEVELS[G.li];
+  if (G.queue.length) G.cur = G.queue.shift();
+  else {
+    let t = pick(L.t), surprise = false;
+    if (!L.boss && G.li >= 2 && G.island === 2) { t = pick([].concat(...LEVELS.slice(0, G.li).map(x => x.t))); surprise = true; }
+    G.cur = Object.assign(gen(t, lvlOf(t)), { surprise });
+  }
+  G.cur.miss = G.cur.miss || 0; G.ans = ""; G.hint = 0; G.fb = ""; G.fbc = "";
+  play();
+}
+function scene(p) {
+  const c = SKINS[S.skin].c;
+  return `<svg class="scene" id="sc" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>
+  <rect width="360" height="200" fill="url(#sky)"/><circle cx="310" cy="34" r="16" fill="#fde047"/>
+  <rect x="0" y="150" width="360" height="50" fill="#0369a1"/><path d="M0 156 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#7dd3fc" stroke-width="2" fill="none"/>
+  ${LEVELS[G.li].boss ? `<g opacity=".9"><circle cx="180" cy="176" r="18" fill="#7e22ce"/><circle cx="173" cy="172" r="3" fill="#fff"/><circle cx="187" cy="172" r="3" fill="#fff"/></g>` : ""}
+  <rect x="0" y="120" width="110" height="34" fill="#a16207"/><rect x="0" y="116" width="110" height="8" fill="#22c55e"/>
+  <rect x="250" y="120" width="110" height="34" fill="#a16207"/><rect x="250" y="116" width="110" height="8" fill="#22c55e"/>
+  <text x="180" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">gap = x blocks</text>
+  <rect x="318" y="96" width="4" height="22" fill="#78350f"/><path d="M322 96 l16 6 l-16 6z" fill="#ef4444"/>
+  <g id="br"></g><g id="hero" transform="translate(70,118)">${hero(c)}</g><g id="fx"></g></svg>`;
+}
+function play() {
+  screen = "play"; if (S.sec >= CAP) return rest();
+  const L = LEVELS[G.li], p = G.cur;
+  let h = header(L.n, "map()");
+  h += `<div class="row" style="justify-content:space-between;margin:-4px 0 8px"><span class="mu">Bridge ${Math.min(G.island + 1, G.total)} of ${G.total}${p.easy ? " · warm-up try" : ""}</span>${L.boss ? `<span>${"❤️".repeat(G.hearts)}${"🤍".repeat(3 - G.hearts)}</span>` : ""}</div>`;
+  h += scene(p);
+  h += `<div class="card" style="margin-top:12px">${p.surprise ? `<span class="tag">Surprise review!</span>` : ""}<div class="mu center">How many blocks? Solve for x.</div><div class="eq">${p.text}</div>
+    <div class="ans" id="ans">${G.ans || "&nbsp;"}</div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button onclick="key('${n}')">${n}</button>`).join("")}<button onclick="key('0')">0</button><button onclick="key('⌫')" aria-label="Delete">⌫</button><button class="go" onclick="go()">Build 🧱</button></div>
+    <div class="fb ${G.fbc}" id="fb">${G.fb}</div>
+    <div class="row" style="margin-top:10px"><button class="btn s ${p.miss ? "glow" : ""}" onclick="showMe()">💡 Show me</button>${p.miss >= 2 && !p.easy && !p.eased ? `<button class="btn s" onclick="easier()">Try an easier one first</button>` : ""}</div>
+    <div id="hint">${hintHTML()}</div></div>`;
+  app.innerHTML = h;
+}
+function hintHTML() {
+  const p = G.cur; if (!G.hint) return "";
+  let h = `<div class="hint"><b>Hint:</b> ${NUDGE[p.type](p)}</div>`;
+  if (G.hint >= 2) h += `<div class="hint"><b>Picture it</b>${picture(p)}</div>`;
+  if (G.hint >= 3) h += `<div class="hint"><b>Step by step</b><ol>${steps(p).map(s => `<li>${s}</li>`).join("")}</ol><div class="mu">Now build it with that answer.</div></div>`;
+  return h;
+}
+function showMe() { if (G.hint < 3) G.hint++; $("#hint").innerHTML = hintHTML(); if (G.hint === 1) toast("No coins lost for hints"); }
+function easier() { const p = G.cur; p.eased = true; const e = Object.assign(gen(p.type, 0), { easy: true }); G.queue = [e, p]; next(); }
+function key(k) { if (busy) return; if (k === "⌫") G.ans = G.ans.slice(0, -1); else if (G.ans.length < 3) G.ans = (G.ans + k).replace(/^0+(?=\d)/, ""); $("#ans").innerHTML = G.ans || "&nbsp;"; }
+addEventListener("keydown", e => { if (screen !== "play") return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === "Backspace") key("⌫"); else if (e.key === "Enter") go(); });
+
+async function go() {
+  if (busy || G.ans === "") return; busy = true;
+  const p = G.cur, n = parseInt(G.ans, 10), br = $("#br"), heroEl = $("#hero"), bw = 140 / p.x, dly = Math.min(110, 900 / Math.max(1, n));
+  for (let k = 0; k < n; k++) { const x = 110 + k * bw, over = x + bw > 251;
+    br.insertAdjacentHTML("beforeend", `<rect x="${x.toFixed(1)}" y="118" width="${Math.max(1, bw - 1).toFixed(1)}" height="11" rx="1.5" fill="${over ? "#ef4444" : "#92400e"}" stroke="#451a03" stroke-width=".8"/>`); await wait(dly); }
+  if (n === p.x) {
+    await tween(900, k => heroEl.setAttribute("transform", `translate(${70 + 230 * k},${118 - Math.abs(Math.sin(k * 18)) * 3})`));
+    const first = !p.miss, coins = p.easy ? 2 : first ? 10 : 5;
+    S.coins += coins; if (!p.easy) { S.blocks += 3; learn(p.type, first); }
+    if (!S.days.includes(today())) S.days.push(today());
+    $("#fx").innerHTML = `<text x="300" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#fde047" stroke="#713f12" stroke-width="1">+${coins} 🪙</text>`;
+    G.fb = pick(["Perfect bridge!", "Nailed it!", "Clean build!", "You're on fire!", "Engineer level!"]) + (p.easy ? " Now the real one." : ""); G.fbc = "ok"; $("#fb").className = "fb ok"; $("#fb").textContent = G.fb;
+    save(); await wait(850); busy = false;
+    if (!p.easy) G.island++;
+    if (G.island >= G.total) return done();
+    return next();
+  }
+  p.miss++; G.misses++; if (!p.easy) learn(p.type, false);
+  const [l, r] = sides(p, n), short = n < p.x;
+  if (short) {
+    const edge = 110 + n * bw - 4;
+    await tween(500, k => heroEl.setAttribute("transform", `translate(${70 + (edge - 70) * k},118)`));
+    await tween(380, k => heroEl.setAttribute("transform", `translate(${edge},${118 + 75 * k * k}) rotate(${k * 40})`));
+    $("#fx").innerHTML = `<text x="${edge}" y="160" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">SPLASH!</text>`;
+  } else {
+    await tween(500, k => br.setAttribute("transform", `translate(0,${60 * k * k}) rotate(${8 * k},250,120)`));
+    $("#fx").innerHTML = `<text x="250" y="100" text-anchor="middle" font-size="14" font-weight="900" fill="#b91c1c">Too long! It doesn't fit.</text>`;
+  }
+  G.fb = `${short ? "So close! The bridge was too short." : "So close! The bridge was too long."} Check: with x = ${n}, the left side is ${num(l)} but the right side is ${num(r)}. They need to match.`;
+  G.fbc = "no";
+  if (LEVELS[G.li].boss && !p.easy) { G.hearts--; if (G.hearts <= 0) { save(); await wait(700); busy = false; return lose(); } }
+  save(); await wait(900); busy = false; G.ans = ""; play();
+}
+function done() {
+  const i = G.li, st = G.misses === 0 ? 3 : G.misses <= 2 ? 2 : 1, bonus = LEVELS[i].boss ? 50 : 15;
+  S.stars[i] = Math.max(S.stars[i] || 0, st); S.unlocked = Math.max(S.unlocked, Math.min(i + 1, LEVELS.length - 1)); S.coins += bonus; save();
+  const last = i === LEVELS.length - 1;
+  app.innerHTML = header(LEVELS[i].n, "map()") + `<div class="card center"><div class="big">${last ? "🏆" : "🎉"}</div><h3>${last ? "You beat the Kraken! Equation Islands complete." : "Island cleared!"}</h3><div class="stars" style="font-size:30px">${"★".repeat(st)}${"☆".repeat(3 - st)}</div><p class="mu">+${bonus} bonus coins · ${G.misses ? G.misses + " splashes along the way (that's how you learn)" : "no splashes at all!"}</p>
+    <div class="row" style="justify-content:center">${!last ? `<button class="btn" onclick="intro(${i + 1})">Next island</button>` : ""}<button class="btn s" onclick="build()">Build with my blocks</button><button class="btn s" onclick="map()">Map</button></div></div>`;
+}
+function lose() {
+  app.innerHTML = header(LEVELS[G.li].n, "map()") + `<div class="card center"><div class="big">🐙</div><h3>The Kraken won this round</h3><p class="mu">Your coins and blocks are safe. Tip: use 💡 Show me on the tricky ones, then try again.</p><div class="row" style="justify-content:center"><button class="btn" onclick="start(${G.li})">Try again</button><button class="btn s" onclick="map()">Map</button></div></div>`;
+}
+let brush = 0;
+function build() {
+  screen = "build"; if (S.sec >= CAP) return rest();
+  let cells = ""; for (let r = 0; r < 8; r++) for (let c = 0; c < 10; c++) { const k = r + "-" + c, v = S.world[k]; cells += `<button class="cell" aria-label="block" style="${v != null ? "background:" + BLOCKC[v] : ""}" onclick="place('${k}')"></button>`; }
+  app.innerHTML = header("My World", "map()") + `<div class="card"><div class="mu">Tap to place a block, tap again to pick it up. Every bridge you finish earns 3 blocks.</div><div class="row" style="margin:10px 0">${BLOCKC.map((c, i) => `<button class="sw" aria-pressed="${brush === i}" style="background:${c}" onclick="brush=${i};build()"></button>`).join("")}</div><div class="grid">${cells}</div></div>`;
+}
+function place(k) { if (S.world[k] != null) { delete S.world[k]; S.blocks++; } else { if (S.blocks < 1) return toast("Out of blocks. Cross more bridges!"); S.world[k] = brush; S.blocks--; } save(); build(); }
+function skins() {
+  app.innerHTML = header("Skins", "map()") + `<div class="card">${SKINS.map((s, i) => { const own = S.owned.includes(i); return `<div class="lv" style="padding:8px 0;border-bottom:1px solid var(--ln)"><svg viewBox="-20 -60 40 62" width="34" height="52">${hero(s.c)}</svg><span style="flex:1"><b>${s.n}</b><div class="mu">${own ? (S.skin === i ? "Wearing" : "Owned") : s.p + " coins"}</div></span>${S.skin === i ? "" : `<button class="btn s" onclick="skin(${i})">${own ? "Wear" : "Buy"}</button>`}</div>`; }).join("")}</div>`;
+}
+function skin(i) { if (!S.owned.includes(i)) { if (S.coins < SKINS[i].p) return toast("Need " + (SKINS[i].p - S.coins) + " more coins"); S.coins -= SKINS[i].p; S.owned.push(i); } S.skin = i; save(); skins(); }
+setInterval(() => { if (document.hidden || !["play", "build"].includes(screen) || busy) return; S.sec++; if (S.sec % 10 === 0) save(); if (S.sec >= CAP) rest(); }, 1000);
+map();
+</script>
+</body>
+</html>
