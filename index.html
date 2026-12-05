@@ -366,12 +366,12 @@ const V = {
     if (!S.name) return setup();
     const r = rank(), due = S.tasks.filter(t => !t.done && daysTo(t.d) <= 3).sort((a, b) => a.d.localeCompare(b.d));
     show("Hey " + S.name, [
-      el("div", { className: "hero" }, el("div", { className: "rank" }, el("div", { className: "ring", style: `--p:${r.pct}` }, el("b", null, r.name[0])), el("div", { style: "flex:1;min-width:0" }, el("h3", null, r.name), el("p", { className: "mu", style: "margin:2px 0 0" }, `${r.next} XP to next rank · ${streakN()}-day streak`))), el("p", { style: "margin-top:12px" }, mentorLine())),
+      el("div", { className: "hero" }, el("div", { className: "rank" }, el("div", { className: "ring", style: `--p:${r.pct}` }, el("b", null, r.name[0])), el("div", { style: "flex:1;min-width:0" }, el("h3", null, r.name), el("p", { className: "mu", style: "margin:2px 0 0" }, `${r.next} XP to next rank · ${streakN()}-day streak`))), el("p", { style: "margin-top:12px" }, mentorLine())), el("div", { id: "mw" }),
       el("h2", null, "Due soon"), el("div", { className: "card" }, due.length ? due.map(taskRow) : el("p", { className: "mu", style: "margin:0" }, "Nothing due in the next 3 days."), el("div", { className: "row", style: "margin-top:10px" }, el("button", { className: "btn s", on: { click: addTask } }, ico("plus"), "Add homework or test"))),
       el("h2", null, "Today's 15-minute plan"), el("div", { className: "list" }, plan().map((s, i) => el("button", { className: "card tap", on: { click: () => startQuest(s.w, s.id) } }, wIcon(s.w), el("span", { style: "flex:1;min-width:0" }, el("b", { style: "display:block" }, s.n), el("span", { className: "mu" }, `${["6", "5", "4"][i]} min · ${Math.round(st(s.id).m * 100)}% mastered${flagged(s) ? " · priority" : ""}`)), ico("arrow")))),
       el("h2", null, "Focus"), timerCard(),
       el("h2", null, "Check-in"), moodCard()
-    ]);
+    ]); if (window.MW) MW.mount();
   },
   practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .45), disabled: !unlocked(s), on: { click: () => startQuest(s.w, s.id) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
   planner() {
@@ -647,5 +647,153 @@ applyAccent();
 window.BQ = { S: () => S, SKILLS, cur: () => G && G.cur };
 go("today", 1);
 </script>
+<style>
+#mw{margin:14px 0}.mw-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
+.mw-h b{font-size:15px}.mw-s{color:var(--mu);font-size:13px}
+.mw-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln)}
+.mw-row:last-child{border-bottom:0}.mw-row input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.mw-row a{color:var(--ac);font-size:13px;text-decoration:none}
+.mw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.mw-chip{border:1px solid var(--ln);background:var(--s2);color:var(--tx);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.mw-chip[aria-pressed=true]{background:var(--acs);border-color:var(--ac)}
+.mw-in{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:inherit;font-size:16px;padding:12px;margin:4px 0 10px}
+.mw-btn{border:0;border-radius:12px;background:var(--ac);color:#0b0c10;font:inherit;font-weight:700;padding:11px 16px;cursor:pointer;min-height:44px}
+.mw-btn.s{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}
+.mw-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mw-ask{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}
+.mw-note{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.45}
+.mw-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s3);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;z-index:99;max-width:90vw;font-size:14px}
+</style>
+<script>
+/* Mentor card, Ask your mentor, and parent rules (safe sites only). Same code in Vibha and Arc. */
+(() => {
+const CFG = {
+ name: "Jeevika", ai: false, pick: ["Algebra 1", "Geometry"],
+ allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org","vamshijogim.github.io"],
+ week(wk, iso, pk) {
+  const n = Math.max(0, Math.floor((wk - new Date(2026, 7, 10)) / 6048e5));
+  const K = t => "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(t);
+  const G = ["Points, lines and angles", "Parallel lines and transversals", "Triangle congruence", "Similar triangles", "Pythagorean theorem", "Right-triangle trigonometry", "Quadrilaterals", "Circles", "Area and perimeter", "Volume and surface area"];
+  const A = ["Linear equations", "Slope and graphing lines", "Functions", "Systems of equations", "Inequalities", "Exponent rules", "Polynomials", "Factoring", "Quadratic equations", "Exponential growth"];
+  const B = ["Cells and organelles", "Cell membrane and transport", "Photosynthesis", "Cellular respiration", "DNA and proteins", "Mitosis", "Genetics and Punnett squares", "Natural selection", "Ecosystems and food webs", "Human body systems"];
+  const H = ["Sunday: put every homework and test for the week in Planner", "Sleep by 10 PM on school nights", "Read 20 minutes a day, any book you like", "Pack your bag the night before", "Phone face down during homework", "Review class notes for 10 minutes the same day", "Ask one question in your hardest class", "Move for 20 minutes a day"];
+  const C = ["How do rockets reach space?", "How does a video game get made?", "Why is the ocean salty?", "How do vaccines train the body?", "What makes music sound happy or sad?", "How does a phone camera work?", "How do bridges stay up?", "What causes the seasons?", "How do bees make honey?", "How does AI learn from examples?"];
+  const M = pk === "Geometry" ? G : A, m = M[n % M.length], b = B[n % B.length], q = C[n % C.length];
+  return [
+   { t: (pk || "Math") + ": " + m, sub: "One Khan Academy lesson + practice", u: K(m) },
+   { t: "Biology: " + b, sub: "Watch one lesson, then explain it in 3 sentences", u: K(b) },
+   { t: H[n % H.length], sub: "Habit of the week" },
+   { t: "Curious: " + q, sub: "15 minutes on safe sites", u: "https://www.google.com/search?safe=active&q="+encodeURIComponent(q+" (site:khanacademy.org OR site:britannica.com OR site:nasa.gov OR site:si.edu OR site:nationalgeographic.com)") }];
+ }
+};
+const LS = "mw.v1." + CFG.name;
+let M; try { M = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { M = {}; }
+M.done = M.done || {}; M.asks = M.asks || []; M.kind = M.kind || "learn";
+const saveM = () => { try { localStorage.setItem(LS, JSON.stringify(M)); } catch (e) {} };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function toast(t) { const d = document.createElement("div"); d.className = "mw-toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); }
+
+/* ---------- parent rules ---------- */
+const SAFE_SITES = ["khanacademy.org", "britannica.com", "ck12.org", "pbslearningmedia.org", "nasa.gov", "si.edu", "nationalgeographic.com"];
+const ALLOW = CFG.allow.concat(SAFE_SITES);
+const okHost = h => ALLOW.some(a => h === a || h.endsWith("." + a));
+const BAD = /\b(porn\w*|sex|sexy|sexting|nudes?|naked|nsfw|xxx|onlyfans|hentai|erotic\w*|fetish\w*|strippers?|escorts?|hook ?ups?|dating apps?|tinder|bumble|grindr|weed|marijuana|cannabis|thc|vap(e|es|ing)|juul|cocaine|meth|heroin|fentanyl|lsd|shrooms|drunk|beer|vodka|liquor|gambl\w*|casinos?|betting|sports ?bets?|slots?|guns?|firearms?|ammo|bombs?|explosives?|fake ids?|hack(ing)? (into|someone|an? account))\b/i;
+const HURT = /\b(suicid\w*|kill(ing)? myself|self[ -]?harm|cut(ting)? myself|want to die|end my life|hurt(ing)? myself)\b/i;
+function check(q) { return HURT.test(q) ? "hurt" : BAD.test(q) ? "bad" : ""; }
+function safeUrl(u) {
+  let x; try { x = new URL(u, location.href); } catch (e) { return null; }
+  if (/^(mailto|tel|sms):$/.test(x.protocol)) return x.href;
+  if (!/^https?:$/.test(x.protocol)) return null;
+  if (x.origin === location.origin) return x.href;
+  const h = x.hostname.replace(/^www\./, "");
+  if (h === "youtube.com" && x.pathname === "/results") return safeSearch(x.searchParams.get("search_query") || "", "youtube.com");
+  if (h === "google.com" && x.pathname === "/search") { x.searchParams.set("safe", "active"); return x.href; }
+  return okHost(h) ? x.href : null;
+}
+function safeSearch(q, only) {
+  const sites = only ? "site:" + only : "(" + SAFE_SITES.map(s => "site:" + s).join(" OR ") + ")";
+  return "https://www.google.com/search?safe=active&q=" + encodeURIComponent(q + " " + sites);
+}
+function blocked() { toast("That site isn't on your safe list. Ask Dad if you need it."); }
+const rawOpen = window.open.bind(window);
+window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return null; } return rawOpen(s, t || "_blank", f); };
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const raw = a.getAttribute("href") || ""; if (!raw || raw[0] === "#" || /^javascript:/i.test(raw)) return;
+  const s = safeUrl(a.href); if (s === a.href) return;
+  e.preventDefault(); if (s) rawOpen(s, "_blank", "noopener"); else blocked();
+}, true);
+
+/* ---------- this week ---------- */
+const pad = n => String(n).padStart(2, "0"), iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+const WK = monday(new Date()), WKS = iso(WK), WKE = new Date(WK); WKE.setDate(WKE.getDate() + 6);
+const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function weekItems() { try { return CFG.week(WK, iso, M.pick || (CFG.pick || [])[0]).slice(0, 4); } catch (e) { return []; } }
+
+/* ---------- ask your mentor ---------- */
+const KINDS = { learn: "Teach me a subject", curious: "I'm curious about", help: "Help with homework" };
+function steps(kind, q) {
+  const k = "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(q);
+  if (kind === "learn") return [
+    { t: "Week 1: the big picture. Watch one intro lesson.", u: k },
+    { t: "Week 2: the core ideas. Read one article and write 5 key words.", u: safeSearch(q) },
+    { t: "Week 3: practice. Do one Khan Academy exercise set.", u: k },
+    { t: "Week 4: teach it. Explain it to the family in 2 minutes at dinner." }];
+  if (kind === "curious") return [
+    { t: "Explore for 15 minutes on safe sites.", u: safeSearch(q) },
+    { t: "Write down one question you still have." },
+    { t: "Tell Dad or Mom one surprising thing you found." }];
+  return [
+    { t: "Find the matching lesson and watch it.", u: k },
+    { t: "Try one problem. Write the exact step where you get stuck." },
+    { t: CFG.ai ? "Ask the AI tutor about that one step." : "Show that step to Dad or your teacher tomorrow." }];
+}
+function ask() {
+  const i = document.getElementById("mwQ"), q = (i && i.value || "").trim(); if (!q) return;
+  const c = check(q);
+  if (c === "hurt") { M.note = "hurt"; saveM(); mount(); return; }
+  if (c === "bad") { M.note = "bad"; saveM(); mount(); return; }
+  M.note = ""; M.asks.unshift({ id: Date.now().toString(36), kind: M.kind, q: q.slice(0, 120), at: iso(new Date()), s: steps(M.kind, q.slice(0, 120)).map(x => Object.assign(x, { d: 0 })) });
+  M.asks = M.asks.slice(0, 6); saveM(); mount(); toast("Started. Your plan is below.");
+}
+async function share(id) {
+  const a = M.asks.find(x => x.id === id); if (!a) return;
+  const text = CFG.name + " asks the mentor (" + KINDS[a.kind] + "): " + a.q;
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Dad in a message."); } catch (e) { toast(text); }
+}
+function tick(kind, id, n) {
+  if (kind === "w") { M.done[WKS + ":" + id] = !M.done[WKS + ":" + id]; }
+  else { const a = M.asks.find(x => x.id === id); if (a) a.s[n].d = a.s[n].d ? 0 : 1; }
+  saveM(); mount();
+}
+function drop(id) { M.asks = M.asks.filter(x => x.id !== id); saveM(); mount(); }
+function pick(v) { M.pick = v; saveM(); mount(); }
+function kind(k) { M.kind = k; saveM(); mount(); }
+function tutor(id) { const a = M.asks.find(x => x.id === id); if (a && typeof askMentor === "function") askMentor((a.kind === "help" ? "Help me with: " : "Teach me about: ") + a.q); }
+
+function mount() {
+  const box = document.getElementById("mw"); if (!box) return;
+  const w = weekItems();
+  let h = `<div class="card"><div class="mw-h"><b>This week from your mentor</b><span class="mw-s">${fmt(WK)} to ${fmt(WKE)}</span></div>`;
+  if (CFG.pick) h += `<div class="mw-chips">${CFG.pick.map(o => `<button class="mw-chip" aria-pressed="${(M.pick || CFG.pick[0]) === o}" onclick="MW.pick('${o}')">${o}</button>`).join("")}</div>`;
+  h += w.map((x, i) => `<label class="mw-row"><input type="checkbox" ${M.done[WKS + ":" + i] ? "checked" : ""} onchange="MW.tick('w',${i})"><span style="flex:1;min-width:0"><b style="display:block;${M.done[WKS + ":" + i] ? "opacity:.5;text-decoration:line-through" : ""}">${esc(x.t)}</b>${x.sub ? `<span class="mw-s">${esc(x.sub)}</span>` : ""}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label>`).join("");
+  h += `<div class="mw-ask"><b>Ask your mentor</b><div class="mw-s">Want to learn something or curious about anything? Ask, and your plan starts right away.</div>
+    <div class="mw-chips">${Object.entries(KINDS).map(([k, t]) => `<button class="mw-chip" aria-pressed="${M.kind === k}" onclick="MW.kind('${k}')">${t}</button>`).join("")}</div>
+    <input class="mw-in" id="mwQ" maxlength="120" placeholder="${M.kind === "help" ? "e.g. solving systems of equations" : M.kind === "curious" ? "e.g. how black holes form" : "e.g. coding in Python"}" onkeydown="if(event.key==='Enter')MW.ask()">
+    <button class="mw-btn" onclick="MW.ask()">Ask</button>`;
+  if (M.note === "hurt") h += `<div class="mw-note"><b>You matter, and you don't have to handle this alone.</b><br>Please talk to Dad or Mom right now. You can also call or text <a href="tel:988">988</a> any time, day or night, to talk to someone who helps.</div>`;
+  if (M.note === "bad") h += `<div class="mw-note">That one is a talk with Dad or Mom, so I can't build it here. Try a school subject or something you're curious about.</div>`;
+  h += M.asks.map(a => `<div class="mw-note"><div class="mw-h"><b>${esc(a.q)}</b><span class="mw-s">${esc(KINDS[a.kind])}</span></div>${a.s.map((s, n) => `<label class="mw-row"><input type="checkbox" ${s.d ? "checked" : ""} onchange="MW.tick('a','${a.id}',${n})"><span style="flex:1;min-width:0;${s.d ? "opacity:.5" : ""}">${esc(s.t)}${s.u ? ` <a href="${esc(s.u)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label>`).join("")}
+    <div class="mw-btns"><button class="mw-btn s" onclick="MW.share('${a.id}')">Send to Dad to build more</button>${CFG.ai ? `<button class="mw-btn s" onclick="MW.tutor('${a.id}')">Ask the AI tutor</button>` : ""}<button class="mw-btn s" onclick="MW.drop('${a.id}')">Remove</button></div></div>`).join("");
+  h += `</div></div>`;
+  box.innerHTML = h;
+}
+window.MW = { pick, mount, check, safeUrl, ask, share, tick, drop, kind, tutor };
+mount();
+})();
+</script>
+
 </body>
 </html>
