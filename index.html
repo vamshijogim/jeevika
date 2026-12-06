@@ -672,7 +672,7 @@ const CFG = {
  allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org","vamshijogim.github.io"],
  top() { let s = {}; try { s = JSON.parse(localStorage.getItem("bq.v1")) || {}; } catch (e) {}
   const lv = ["Warm-up Beach", "Plus & Minus Cove", "Times Tower", "Divide Dunes", "Two-Step Jungle", "Both-Sides Volcano", "Boss: Kraken Bridge"][Math.min(s.unlocked || 0, 6)];
-  return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,#1e1b4b,#0c4a6e)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a>`; },
+  return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,#1e1b4b,#0c4a6e)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a><div class="cxslot" data-track="g9"></div>`; },
  week(wk, iso, pk) {
   const n = Math.max(0, Math.floor((wk - new Date(2026, 7, 10)) / 6048e5));
   const K = t => "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(t);
@@ -798,5 +798,6 @@ mount();
 })();
 </script>
 
+<script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script>
 </body>
 </html>
