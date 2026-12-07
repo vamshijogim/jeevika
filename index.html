@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arc">
-<meta name="theme-color" content="#0b0c10">
+<meta name="theme-color" content="#150a22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -85,6 +85,102 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav button{flex:none}.grid4{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 svg.play{display:block;width:100%;max-width:420px;margin:10px auto;background:#f6f7fb;border-radius:14px;touch-action:manipulation}textarea{width:100%;box-sizing:border-box;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px;font:inherit}.gcard{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:12px}.gcard .ico{grid-row:span 2}.gcard .gt{min-width:0}.gcard .gt b{display:block;font-size:14px;line-height:1.2}.gcard .gt .mu{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gcard .bar{grid-column:1/-1;margin:6px 0 0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Sparkle theme (demo) ===== */
+:root{--bg:#150a22;--s1:rgba(255,255,255,.07);--s2:#2a1642;--s3:#3a2059;--ln:rgba(255,170,220,.2);--tx:#fff4fa;--mu:#d9bde9;--ac:#ff5fa2;--acs:rgba(255,95,162,.18);--ok:#5ff2c8;--oks:rgba(95,242,200,.15);--warn:#ffd36b;--r:22px;--pk:#ff5fa2;--lv:#b98cff;--mint:#5ff2c8;--gold:#ffd36b}
+body{font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 600px at 10% -10%,rgba(255,95,162,.28),transparent 60%),radial-gradient(900px 600px at 100% 0%,rgba(185,140,255,.3),transparent 60%),radial-gradient(900px 700px at 50% 120%,rgba(95,242,200,.14),transparent 60%),#150a22;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#ffd6ef 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 35% 80%,#e9d5ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 55% 50%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 10% 65%,#ffd6ef 50%,transparent 51%);animation:sptw 5s ease-in-out infinite alternate;opacity:.7}
+@keyframes sptw{to{opacity:.25}}
+main,.top{position:relative;z-index:1}
+h1,h2,h3,.sp-kick,.sp-lvh b{font-family:"Fredoka","Nunito",sans-serif}
+.top h1{font-weight:600;letter-spacing:.01em}
+h2{font-size:19px;text-transform:none;letter-spacing:0;font-weight:600;color:#fff;margin:26px 0 10px;background:linear-gradient(90deg,#ffd6ef,#e0c8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid var(--ln);border-radius:var(--r);box-shadow:0 10px 30px rgba(10,0,30,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn{background:linear-gradient(135deg,#ff5fa2,#b98cff);color:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(255,95,162,.35);font-family:"Fredoka",sans-serif;font-weight:600}
+.btn.s{background:rgba(255,255,255,.1);color:#ffe3f2;box-shadow:none;border:1px solid var(--ln)}
+nav{background:rgba(26,10,40,.86);border-color:var(--ln)}
+nav button[aria-current]{color:#ff8fc8}
+.hero{background:linear-gradient(140deg,rgba(255,95,162,.25),rgba(185,140,255,.18));border-color:var(--ln)}
+input.t,select,textarea{background:rgba(255,255,255,.08)!important;color:#fff;border:1px solid var(--ln)!important;border-radius:14px!important}
+dialog{background:#24103a;color:#fff;border:1px solid var(--ln);border-radius:22px}
+.mw-chip[aria-pressed=true]{background:rgba(255,95,162,.25)!important;border-color:#ff8fc8!important}
+/* hero */
+.sp-hero{display:flex;gap:16px;align-items:center;padding:20px;border-radius:26px;background:linear-gradient(135deg,#ff5fa2 0%,#c26bff 55%,#7c6bff 100%);box-shadow:0 14px 40px rgba(255,95,162,.35);position:relative;overflow:hidden}
+.sp-hero:after{content:"✦  ✧   ✦";position:absolute;right:14px;top:8px;color:rgba(255,255,255,.7);font-size:18px;letter-spacing:6px;animation:sptw 2.4s ease-in-out infinite alternate}
+.sp-gem{flex:none;width:64px;height:64px;border-radius:22px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#ffd6ef);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 8px 20px rgba(80,0,60,.35)}
+.sp-gem b{transform:rotate(-45deg);font:600 28px "Fredoka",sans-serif;color:#c2187a}
+.sp-kick{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff3fa;opacity:.95}
+.sp-hero h3{margin:2px 0 8px;font-size:24px;color:#fff}
+.sp-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}.sp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fff,#ffe58a);box-shadow:0 0 12px #fff}
+.sp-mu{color:var(--mu);font-size:13.5px}.sp-hero .sp-mu{color:#fff3fa;margin:6px 0 0}
+/* coach card */
+.sp-coach{margin-top:14px;padding:18px;border-radius:24px;background:linear-gradient(150deg,rgba(95,242,200,.16),rgba(185,140,255,.14));border:1px solid rgba(95,242,200,.35)}
+.sp-ch{display:flex;gap:12px;align-items:center}.sp-ch b{font:600 18px "Fredoka",sans-serif}.sp-big{font-size:34px}
+.sp-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sp-btn{border:0;border-radius:16px;min-height:46px;padding:0 16px;font:600 15px "Fredoka",sans-serif;color:#fff;background:linear-gradient(135deg,#ff5fa2,#b98cff);box-shadow:0 6px 16px rgba(255,95,162,.3);cursor:pointer}
+.sp-btn.alt{background:rgba(255,255,255,.1);border:1px solid var(--ln);box-shadow:none}.sp-btn.sm{min-height:38px;font-size:14px;padding:0 12px}
+.sp-test{display:block;width:100%;text-align:left;margin-top:12px;border:1px dashed #ffd36b;background:rgba(255,211,107,.1);color:#ffe9b0;border-radius:14px;padding:10px 12px;font:600 14px "Nunito",sans-serif;cursor:pointer}
+/* path */
+.sp-sec{margin-top:8px}.sp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.sp-h h2{margin-bottom:4px}
+.sp-lv{position:relative;margin:12px 0;padding:14px 14px 14px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--lc) 45%,transparent)}
+.sp-lv:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--lc);box-shadow:0 0 12px var(--lc)}
+.sp-lv.lock{opacity:.55;filter:saturate(.6)}
+.sp-lvh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.sp-lvh b{font-size:16.5px;font-weight:600;color:var(--lc)}.sp-lvh span{font-size:13px;color:var(--mu)}
+.sp-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.sp-nodes{grid-template-columns:1fr}}
+.sp-node{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;border-radius:16px;padding:10px 12px;font:700 14.5px "Nunito",sans-serif;cursor:pointer;min-height:52px;transition:transform .2s,background .2s}
+.sp-node:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.sp-dot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px "Fredoka",sans-serif;background:color-mix(in srgb,var(--lc) 30%,transparent);color:#fff;border:2px solid var(--lc)}
+.sp-node.done .sp-dot{background:var(--lc);color:#2a0a33}
+.sp-lv.now .sp-node:not(.done) .sp-dot{animation:sppulse 1.8s ease-in-out infinite}
+@keyframes sppulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 25%,transparent)}}
+/* coach session */
+.sp-back{border:0;background:none;color:#ff8fc8;font:700 14px "Nunito",sans-serif;padding:6px 0;cursor:pointer}
+.sp-prob{padding:16px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--ln)}
+.sp-eq{font:600 24px "Fredoka",sans-serif;color:#fff;letter-spacing:.02em}
+.sp-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sp-thumbs img{height:96px;border-radius:12px;border:1px solid var(--ln);cursor:zoom-in}
+.sp-chat{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.sp-msg{max-width:88%;padding:11px 14px;border-radius:18px;line-height:1.45;font-size:15.5px;white-space:pre-wrap}
+.sp-msg.c{align-self:flex-start;background:rgba(185,140,255,.2);border:1px solid rgba(185,140,255,.35);border-bottom-left-radius:6px}
+.sp-msg.c:before{content:"✨ Coach";display:block;font:600 11.5px "Fredoka",sans-serif;color:#e0c8ff;letter-spacing:.05em;margin-bottom:2px}
+.sp-msg.me{align-self:flex-end;background:linear-gradient(135deg,#ff5fa2,#e05cff);color:#fff;border-bottom-right-radius:6px}
+.sp-msg.win{background:linear-gradient(135deg,rgba(95,242,200,.3),rgba(255,211,107,.25));border-color:#5ff2c8}
+.sp-msg .sp-row{margin-top:8px}
+.sp-hints{display:flex;gap:8px;flex-wrap:wrap}
+.sp-hints button{border:1px solid var(--ln);background:rgba(255,255,255,.07);color:#ffe3f2;border-radius:99px;padding:8px 14px;font:700 14px "Nunito",sans-serif;cursor:pointer;min-height:40px}
+.sp-send{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end;margin-top:12px;padding:10px;border-radius:20px;background:rgba(30,12,48,.92);border:1px solid var(--ln);backdrop-filter:blur(10px)}
+@media(min-width:900px){.sp-send{bottom:10px}}
+.sp-send textarea{flex:1;min-height:46px;resize:none}
+.sp-mic{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}.sp-mic.on{background:#ff5fa2;animation:sppulse 1.2s infinite}
+.sp-item{display:flex;gap:10px;align-items:center}
+/* prep + quiz */
+.sp-day{margin:10px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--ln)}
+.sp-day b{font:600 15px "Fredoka",sans-serif;color:#ffd6ef}
+.sp-task{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.sp-task:first-of-type{border-top:0}
+.sp-task input{width:22px;height:22px;accent-color:#ff5fa2}
+.sp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sp-chip{border:1px solid var(--ln);background:rgba(255,255,255,.06);color:#fff;border-radius:99px;padding:6px 12px;font:700 13px "Nunito",sans-serif;cursor:pointer}.sp-chip.on{background:linear-gradient(135deg,#ff5fa2,#b98cff);border-color:transparent}
+.sp-qz{padding:18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--ln)}
+.sp-qz .sp-q{font:600 19px "Fredoka",sans-serif;margin:8px 0 12px}
+.sp-qz button.o{display:block;width:100%;text-align:left;margin:8px 0;border:1.5px solid var(--ln);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:12px 14px;font:700 15px "Nunito",sans-serif;cursor:pointer}
+.sp-qz button.o.ok{border-color:#5ff2c8;background:rgba(95,242,200,.18)}.sp-qz button.o.no{border-color:#ff8fc8;background:rgba(255,95,162,.15)}
+.sp-timer{float:right;font:600 15px "Fredoka",sans-serif;color:#ffd36b}
+.sp-burst{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.sp-burst i{position:absolute;top:-20px;font-style:normal;animation:spfall 1.6s ease-in forwards}
+@keyframes spfall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+/* lessons (See it move) in Sparkle colours */
+.cx-ov{background:radial-gradient(900px 500px at 0% 0%,rgba(255,95,162,.25),transparent 60%),#1a0b2b!important;color:#fff4fa!important}
+.cx-hook{color:#ffb3da!important}.cx-x{background:rgba(255,255,255,.12)!important;color:#fff}
+.cx-cap{background:#24103a!important;border-top-color:#ff8fc8!important;color:#fff}.cx-say b{color:#ff8fc8!important}
+.cx-b{background:linear-gradient(135deg,#ff5fa2,#b98cff)!important}.cx-b.alt{background:rgba(255,255,255,.12)!important;color:#ffe3f2!important}
+.cx-v2 .cx-sc{background:rgba(255,255,255,.08)!important;color:#ffe3f2!important;border-color:rgba(255,170,220,.35)!important}.cx-v2 .cx-sc i{background:rgba(255,255,255,.15)!important}
+.cx-v2 .cx-sc.on{background:linear-gradient(135deg,#ff5fa2,#b98cff)!important;color:#fff!important;border-color:transparent!important}.cx-v2 .cx-sc.done i{background:#5ff2c8!important;color:#1a0b2b!important}
+.cx-v2 .cx-wd.on{background:#ff5fa2!important}.cx-v2 .cx-wd.past{color:#bfa3cf!important}
+.cx-tl li{color:#fff}.cx-tl:before{background:rgba(255,170,220,.3)!important}
+.cx-q{background:rgba(255,255,255,.06)!important;border-color:var(--ln)!important;color:#fff}.cx-q button{background:rgba(255,255,255,.06)!important;color:#fff!important;border-color:var(--ln)!important}.cx-why{color:#e9d5ff!important}
+
+.teach.ex-ok{border-color:#3ddc97;background:linear-gradient(135deg,rgba(61,220,151,.14),rgba(124,107,255,.08))}.teach.ex-ok>.t{color:#3ddc97}.teach.ex-no{border-color:#ff7aa8;background:linear-gradient(135deg,rgba(255,95,162,.16),rgba(185,140,255,.08));margin-bottom:10px}.teach.ex-no>.t{color:#ff8fc0}.ex-ck{margin:8px 0 0;font-weight:700;color:#3ddc97}.ex-oth{margin-top:10px}.ex-oth summary{cursor:pointer;font-weight:800;color:#ffb3d9;min-height:32px}.ex-oth ul{margin:6px 0 0;padding-left:18px}.ex-oth li{margin:6px 0;line-height:1.45}.sp-ex .teach{margin-top:10px}#abox button:disabled{opacity:.6;cursor:default}
+</style>
 </head>
 <body>
 <div class="top"><a class="mana" id="mana" hidden>‹ Mana Illu</a><h1 id="ttl">Arc</h1><span class="stat" title="Day streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/></svg><span id="streak">0</span></span><span class="stat" title="XP"><span id="xp">0</span> XP</span></div>
@@ -266,13 +362,13 @@ function check(v, btn) {
     if (k.run >= 3 && k.l < 3 && k.m > .45) { k.l++; k.run = 0; toast("Level up — harder questions unlocked"); }
     const gain = (first ? 10 : 4) * (boss ? 2 : 1); G.xp += gain; S.xp += gain;
     G.hist[G.i] = first; G.ok += first ? 1 : 0; G.i++; save();
-    setTimeout(drawQuest, btn ? 650 : 350);
+    window.EXPL ? EXPL.right(v) : setTimeout(drawQuest, btn ? 650 : 350);
   } else {
     G.tries++; k.w++; k.run = Math.min(0, k.run - 1); k.miss++; k.m = Math.max(0, k.m - .06);
     if (k.run <= -2 && k.l > 1) { k.l--; k.run = 0; toast("Dropping a level to lock the basics in"); }
     save();
     const q = $("#qq"); if (q) { q.classList.remove("shake"); void q.offsetWidth; q.classList.add("shake"); }
-    if (G.tries >= 2) { G.hist[G.i] = false; G.i++; teach(false, true); } else teach(false);
+    if (G.tries >= 2) { G.hist[G.i] = false; G.i++; teach(false, true); } else teach(false); window.EXPL && EXPL.wrong(v);
   }
 }
 const MODE_NAME = { hint: "a quick hint", steps: "step by step", picture: "a visual", story: "a real-world example" };
@@ -672,7 +768,7 @@ const CFG = {
  allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org","vamshijogim.github.io"],
  top() { let s = {}; try { s = JSON.parse(localStorage.getItem("bq.v1")) || {}; } catch (e) {}
   const lv = ["Warm-up Beach", "Plus & Minus Cove", "Times Tower", "Divide Dunes", "Two-Step Jungle", "Both-Sides Volcano", "Boss: Kraken Bridge"][Math.min(s.unlocked || 0, 6)];
-  return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,#1e1b4b,#0c4a6e)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a><div class="cxslot" data-track="g9"></div>`; },
+  return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,rgba(255,95,162,.35),rgba(124,107,255,.35));border-color:rgba(255,170,220,.35)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a>`; },
  week(wk, iso, pk) {
   const n = Math.max(0, Math.floor((wk - new Date(2026, 7, 10)) / 6048e5));
   const K = t => "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(t);
@@ -798,6 +894,287 @@ mount();
 })();
 </script>
 
-<script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script>
+<script>
+/* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
+(function () {
+const PREVIEW = /[?&]preview\b/.test(location.search);
+const CXB = "/learn-hub/concepts/";
+const LADDER = [
+ { n: "Level 1 · Sparkle Basics", c: "#ff8fc8", t: [["g9-solving-two-step-equations", "Two-step equations"], ["g9-angles-in-a-triangle-add-to-180", "Angles in a triangle"], ["g9-inequalities-on-a-number-line", "Inequalities"]] },
+ { n: "Level 2 · Rising Star", c: "#c99bff", t: [["g9-variables-on-both-sides", "x on both sides"], ["g9-slope-rise-over-run", "Slope: rise over run"], ["g9-the-pythagorean-theorem", "Pythagorean theorem"]] },
+ { n: "Level 3 · Moonlight", c: "#8fb8ff", t: [["g9-slope-intercept-form", "Graphing y = mx + b"], ["g9-exponent-rules", "Exponent rules"], ["g9-punnett-squares", "Punnett squares"]] },
+ { n: "Level 4 · Starlight", c: "#6ee7d8", t: [["g9-systems-two-lines-cross", "Systems of equations"], ["g9-multiplying-polynomials", "Multiplying polynomials"], ["g9-similar-triangles", "Similar triangles"]] },
+ { n: "Level 5 · Galaxy Queen", c: "#ffd36b", t: [["g9-factoring-quadratics", "Factoring quadratics"], ["g9-graphing-parabolas", "Parabolas"], ["g9-quadratic-formula", "Quadratic formula"]] }
+];
+const TITLES = ["Sparkle Rookie", "Rising Star", "Moonlight Scholar", "Starlight Pro", "Galaxy Queen"];
+const ALL = LADDER.flatMap(L => L.t);
+const title = id => (ALL.find(x => x[0] === id) || [id, id])[1];
+const prog = () => { try { return JSON.parse(localStorage.getItem("cx.v1")) || {}; } catch (e) { return {}; } };
+const doneIn = (L, p) => L.t.filter(x => p[x[0]] && p[x[0]].done).length;
+const unlocked = i => PREVIEW || i === 0 || doneIn(LADDER[i - 1], prog()) >= 2;
+const lvNow = () => { let lv = 0; LADDER.forEach((L, i) => { if (unlocked(i)) lv = i; }); return lv; };
+const burst = () => { const b = el("div", { className: "sp-burst" }); for (let i = 0; i < 26; i++) b.append(el("i", { style: `left:${Math.random() * 100}%;animation-delay:${Math.random() * .5}s;font-size:${14 + Math.random() * 14}px` }, ["✦", "✧", "★", "💖", "✨"][i % 5])); document.body.append(b); setTimeout(() => b.remove(), 2300); };
+const xp = (n, why) => { S.xp += n; if (!S.days.includes(today())) S.days.push(today()); save(); toast(`+${n} XP ${why || ""}`); };
+const openTopic = (id, then) => { if (!window.CX) return toast("Lessons are loading, try again"); CX.open(id, () => { then ? then() : (V[view] || V.today)(); }); };
+
+/* ---------- Home ---------- */
+function hero() { const p = prog(), tot = ALL.length, dn = ALL.filter(x => p[x[0]] && p[x[0]].done).length;
+  return el("div", { className: "sp-hero" }, el("div", { className: "sp-gem" }, el("b", null, (S.name || "J")[0].toUpperCase())),
+    el("div", { style: "flex:1;min-width:0" }, el("div", { className: "sp-kick" }, "✦ " + TITLES[lvNow()]), el("h3", null, "Hey " + S.name + " ✨"),
+      el("div", { className: "sp-bar" }, el("i", { style: `width:${Math.max(4, Math.round(dn / tot * 100))}%` })),
+      el("p", { className: "sp-mu" }, `${dn} of ${tot} topics glowing · ${streakN()}-day streak 🔥 · ${S.xp} XP`))); }
+function coachCard() { const test = S.tasks.filter(t => !t.done && t.type === "Test" && daysTo(t.d) >= 0).sort((a, b) => a.d.localeCompare(b.d))[0];
+  return el("section", { className: "sp-coach" }, el("div", { className: "sp-ch" }, el("span", { className: "sp-big" }, "📸"), el("div", { style: "flex:1;min-width:0" }, el("b", null, "Homework & Test Coach"), el("div", { className: "sp-mu" }, "Snap it or type it. I coach you one step at a time. You do the solving, so it actually sticks."))),
+    test ? el("button", { className: "sp-test", on: { click: () => prep(test.id) } }, `🗓️ ${test.s} test ${daysTo(test.d) === 0 ? "today" : "in " + daysTo(test.d) + " day" + (daysTo(test.d) === 1 ? "" : "s")}: open your prep plan`) : null,
+    el("div", { className: "sp-row" }, el("button", { className: "sp-btn", on: { click: () => addWork("Homework") } }, "📸 Snap homework"), el("button", { className: "sp-btn alt", on: { click: () => coach({ prob: "" }) } }, "⌨️ Type a problem"), el("button", { className: "sp-btn alt", on: { click: () => addWork("Test") } }, "🗓️ I have a test"))); }
+function path() { const p = prog(), now = lvNow();
+  return el("section", { className: "sp-sec" }, el("div", { className: "sp-h" }, el("h2", null, "Your Glow-Up Path"), el("span", { className: "sp-mu" }, "Each level is a step harder. Finish 2 to unlock the next.")),
+    LADDER.map((L, i) => { const open = unlocked(i), d = doneIn(L, p);
+      return el("div", { className: "sp-lv" + (open ? "" : " lock") + (i === now ? " now" : ""), style: `--lc:${L.c}` },
+        el("div", { className: "sp-lvh" }, el("b", null, L.n), el("span", null, open ? `${d} of ${L.t.length} glowing` : "🔒 Finish 2 in the level above")),
+        el("div", { className: "sp-nodes" }, L.t.map(([id, t], j) => { const dn = p[id] && p[id].done;
+          return el("button", { className: "sp-node" + (dn ? " done" : ""), on: { click: () => { if (!open) return toast("Finish 2 topics in " + LADDER[i - 1].n.split(" · ")[1] + " first ✨"); openTopic(id); } } }, el("span", { className: "sp-dot" }, dn ? "★" : open ? String(i * 3 + j + 1) : "🔒"), el("span", null, t)); }))); })); }
+const _today = V.today;
+V.today = function () { _today(); const m = $("#main"); if (!S.name || !m) return; const h = m.querySelector(".hero"), hh = hero(); if (h) h.replaceWith(hh); else m.prepend(hh); hh.after(coachCard(), path()); };
+
+/* ---------- Files stay on this phone (IndexedDB) ---------- */
+const IDB = { d: null, open() { return this.d || (this.d = new Promise((ok, no) => { const r = indexedDB.open("arc-coach", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })); },
+  async put(k, v) { const d = await this.open(); return new Promise(ok => { const t = d.transaction("f", "readwrite"); t.objectStore("f").put(v, k); t.oncomplete = () => ok(); t.onerror = () => ok(); }); },
+  async get(k) { const d = await this.open(); return new Promise(ok => { const q = d.transaction("f").objectStore("f").get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } };
+const shrink = f => new Promise(ok => { if (!/^image\//.test(f.type)) return ok(f); const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => ok(b || f), "image/jpeg", .85); }; im.onerror = () => ok(f); im.src = u; });
+
+function addWork(type) {
+  const d = $("#dlg"), t = el("input", { className: "t", placeholder: type === "Test" ? "e.g. Unit 4 test: linear equations" : "e.g. Worksheet 4.2 #1-10" }), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test"].map(x => el("option", { selected: x === type }, x))), dt = el("input", { className: "t", type: "date", value: today() }),
+    f = el("input", { type: "file", accept: "image/*,application/pdf", multiple: true, style: "display:none" }), fl = el("div", { className: "sp-mu" }, "No photo yet"), pr = el("textarea", { rows: 2, placeholder: "Or type a problem, e.g. 3x + 2 = x + 10" });
+  f.onchange = () => { fl.textContent = f.files.length ? "📎 " + [...f.files].map(x => x.name).join(", ") : "No photo yet"; };
+  d.replaceChildren(el("h3", null, type === "Test" ? "🗓️ Add a test" : "📸 Add homework"), el("label", null, "What"), t, el("label", null, "Subject"), s, el("label", null, "Type"), ty, el("label", null, type === "Test" ? "Test date" : "Due"), dt,
+    el("label", null, "Photo or PDF of it"), el("div", { className: "sp-row", style: "margin-top:4px;align-items:center" }, el("button", { className: "sp-btn alt sm", on: { click: () => f.click() } }, "📎 Attach / take photo"), fl), f,
+    el("label", null, "Type a problem (optional)"), pr,
+    el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: async () => {
+      const name = t.value.trim() || (pr.value.trim() ? pr.value.trim().slice(0, 60) : ""); if (!name && !f.files.length) return toast("Add a title, a photo or a problem");
+      const why = window.MW && MW.check ? MW.check(name + " " + pr.value) : ""; if (why === "bad") return toast("That one is a talk with Dad or Mom.");
+      const task = { id: Date.now(), t: (name || "Homework photo").slice(0, 80), s: s.value, type: ty.value, d: dt.value || today(), done: false, prob: pr.value.trim().slice(0, 300), att: f.files.length };
+      if (f.files.length) { const files = []; for (const x of [...f.files].slice(0, 4)) files.push({ name: x.name, type: x.type, blob: await shrink(x) }); await IDB.put("t" + task.id, files); }
+      S.tasks.push(task); save(); d.close(); xp(5, "for planning ahead"); task.type === "Test" ? prep(task.id) : coach(task); } } }, "Save"), el("button", { className: "btn s", on: { click: () => d.close() } }, "Cancel")));
+  d.showModal();
+}
+addTask = () => addWork("Homework");
+
+/* ---------- Coach brain ---------- */
+// Smart mode (reads photos, checks every step) runs on Gemini through Mana Illu's private server once Dad switches it on.
+// Until then (or when the free daily quota runs out) the on-device coach below runs: never stops, never gives the answer.
+const COACH_URL = "";
+const C = { cur: null, log: null, eq: null, mode: "", g: 0, nu: 0 };
+function lin(src) {
+  let s = String(src || "").toLowerCase().replace(/[−–]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/\s+/g, ""), i = 0, v = null;
+  const peek = () => s[i], eat = c => s[i] === c ? (i++, true) : false;
+  const num = () => { const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) return null; i += m[0].length; return +m[0]; };
+  const mul = (x, y) => { if (x.a && y.a) throw 0; return { a: x.a * y.b + y.a * x.b, b: x.b * y.b }; };
+  function atom() { if (eat("(")) { const e = expr(); if (!eat(")")) throw 0; return e; } const n = num(); if (n != null) return { a: 0, b: n }; const c = peek(); if (c && /[a-z]/.test(c)) { if (v && v !== c) throw 0; v = c; i++; return { a: 1, b: 0 }; } throw 0; }
+  function factor() { if (eat("-")) { const f = factor(); return { a: -f.a, b: -f.b }; } if (eat("+")) return factor(); return atom(); }
+  function term() { let x = factor(); for (;;) { if (eat("*")) x = mul(x, factor()); else if (eat("/")) { const y = factor(); if (y.a || !y.b) throw 0; x = { a: x.a / y.b, b: x.b / y.b }; } else if (peek() && /[a-z0-9(]/.test(peek())) x = mul(x, atom()); else return x; } }
+  function expr() { let x = term(); for (;;) { if (eat("+")) { const y = term(); x = { a: x.a + y.a, b: x.b + y.b }; } else if (eat("-")) { const y = term(); x = { a: x.a - y.a, b: x.b - y.b }; } else return x; } }
+  try { const p = s.split("="); if (p.length !== 2 || !p[0] || !p[1]) return null; s = p[0]; i = 0; const L = expr(); if (i !== s.length) return null; s = p[1]; i = 0; const R = expr(); if (i !== s.length) return null; if (!v) return null; return { L, R, v }; } catch (e) { return null; }
+}
+const sol = e => { const A = e.L.a - e.R.a, B = e.R.b - e.L.b; return Math.abs(A) < 1e-9 ? null : B / A; };
+const nf = n => Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+const isDone = e => (e.L.a === 1 && e.L.b === 0 && e.R.a === 0) || (e.R.a === 1 && e.R.b === 0 && e.L.a === 0);
+function shape(e) { if (e.L.a && e.R.a) return "both"; const X = e.L.a ? e.L : e.R; if (X.b) return "const"; if (X.a !== 1) return "coef"; return "done"; }
+function nudge(e) { const v = e.v, X = e.L.a ? e.L : e.R;
+  return { both: `${v} shows up on BOTH sides. What could you do to both sides so ${v} is only on one side? Type the new equation.`,
+    const: `Something is ${X.b > 0 ? "added to" : "taken away from"} the ${v}-part. What is the opposite move? Do it to both sides and type the new equation.`,
+    coef: `${v} is being multiplied by ${nf(X.a)}. What undoes multiplying? Do it to both sides and type ${v} = ...`,
+    done: `You got ${v} by itself! 🎉 Last step: put your number back into the ORIGINAL problem. Do both sides match?` }[shape(e)]; }
+function bigHint(e) { const v = e.v, X = e.L.a ? e.L : e.R;
+  return { both: `Try taking ${nf(Math.min(Math.abs(e.L.a), Math.abs(e.R.a)))}${v} away from both sides. What equation is left?`,
+    const: `Try ${X.b > 0 ? "subtracting" : "adding"} ${nf(Math.abs(X.b))} on both sides. What is left?`,
+    coef: `Divide both sides by ${nf(X.a)}. What is ${v}?`, done: "Plug it in: work out the left side, then the right side. Same number? Then you nailed it." }[shape(e)]; }
+function example(e) { const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), x0 = r(2, 6), sh = shape(e);
+  if (sh === "both") { const q = r(2, 4), p = q + r(2, 3), c1 = r(1, 9), c2 = (p - q) * x0 + c1; return `Here is a different one, worked out:\n${p}x + ${c1} = ${q}x + ${c2}\n→ take ${q}x off both sides: ${p - q}x + ${c1} = ${c2}\n→ take ${c1} off both sides: ${p - q}x = ${c2 - c1}\n→ divide by ${p - q}: x = ${x0}\nNow try the same moves on yours.`; }
+  const a = r(2, 5), b = r(1, 9), c = a * x0 + b; return `Here is a different one, worked out:\n${a}x + ${b} = ${c}\n→ take ${b} off both sides: ${a}x = ${c - b}\n→ divide both sides by ${a}: x = ${x0}\n→ check: ${a}(${x0}) + ${b} = ${c} ✓\nNow try the same moves on yours.`; }
+const KW = [[/linear/, "g9-solving-two-step-equations"], [/linear/, "g9-variables-on-both-sides"], [/linear/, "g9-slope-intercept-form"], [/inequal|<|>|≤|≥/, "g9-inequalities-on-a-number-line"], [/both sides/, "g9-variables-on-both-sides"], [/slope.?intercept|y\s*=\s*\d*\s*x|graph(ing)? (a )?line/, "g9-slope-intercept-form"], [/slope|rise|run/, "g9-slope-rise-over-run"], [/pythag|hypotenuse|right triangle/, "g9-the-pythagorean-theorem"], [/similar|scale factor/, "g9-similar-triangles"], [/angle|triangle/, "g9-angles-in-a-triangle-add-to-180"], [/exponent|power|\^|²|³/, "g9-exponent-rules"], [/punnett|allele|genotype|phenotype|dominant|recessive|genetic|heredit/, "g9-punnett-squares"], [/system|two equations|intersect/, "g9-systems-two-lines-cross"], [/polynomial|binomial|foil|expand/, "g9-multiplying-polynomials"], [/quadratic formula|discriminant/, "g9-quadratic-formula"], [/parabola|vertex/, "g9-graphing-parabolas"], [/factor/, "g9-factoring-quadratics"], [/equation|solve|algebra/, "g9-solving-two-step-equations"]];
+const guess = txt => { const t = String(txt || "").toLowerCase(), out = []; KW.forEach(([r, id]) => { if (r.test(t) && !out.includes(id)) out.push(id); }); return out.slice(0, 3); };
+const GEN = ["First: what is the question asking you to find or do? Say it in your own words. (Tip: it's usually the last sentence.)",
+  "Nice. What do you already know? List the numbers, facts or key words that matter.",
+  "Which idea from class fits these pieces? If one of these lessons matches, watch it (2 minutes), then come back.",
+  "Now try the very first step and type it here. A guess is fine, you can't break anything.",
+  "Look at your step: does it get you closer to what the question asks? If yes, type your next step. If you feel stuck, try a bigger hint or send it to Dad."];
+const GNUDGE = ["Underline the question part, then circle every number and what it measures.", "Ask yourself: have I seen a problem with the same pieces before? What did I do first that time?", "Try a smaller, easier version of the problem first (smaller numbers), then use the same moves.", "Draw it: a quick sketch, a table or a number line often shows the next step."];
+const say = (t, x) => C.log.push(Object.assign({ w: "c", t }, x || {}));
+
+function coach(task) { C.cur = task; C.log = null; go("coach"); }
+function start() { const t = C.cur; C.log = []; C.eq = lin(t.prob); C.g = 0; C.nu = 0;
+  if (C.eq) { C.mode = "lin"; C.eq0 = C.eq; say(`Let's crack ${t.prob} together. I won't hand you the answer, but I'll be right here for every step. 💪`); say(nudge(C.eq)); return; }
+  if (!t.prob && !t.att) { C.mode = "need"; say("What's the problem? Type it exactly as it's written, like 2x + 3 = 11, or go back and snap a photo of it."); return; }
+  C.mode = "gen"; if (t.att) say("Got your photo! 📸 Smart mode (where I read the photo and check every line) is switching on soon. Until then, let's work through it together step by step.");
+  if (t.prob && !t.att) say(`Let's work on: "${t.prob}"`); say(GEN[0]); }
+function win(v) { say(`🎉 YES! ${C.eq0.v} = ${nf(v)} is right, and YOU solved it. Proof: put ${nf(v)} back in, and both sides of ${C.cur.prob} come out the same. That's how you check any equation on a test.`, { cls: "win" }); xp(25, "for solving it yourself"); burst(); C.mode = "won"; }
+function reply(raw) { const v = raw.trim(); if (!v) return; const why = window.MW && MW.check ? MW.check(v) : "";
+  C.log.push({ w: "me", t: v });
+  if (why === "hurt") { say("You matter, and you don't have to handle this alone. Please talk to Dad or Mom right now. You can also call or text 988 any time, day or night."); return paint(); }
+  if (why === "bad") { say("That one is a talk with Dad or Mom, so I can't help with it here. Let's get back to the homework."); return paint(); }
+  if (C.mode === "need") { C.cur.prob = v.slice(0, 300); if (C.cur.id) save(); const keep = C.log; start(); C.log = keep.concat(C.log); return paint(); }
+  if (C.mode === "lin" || C.mode === "won") {
+    let e2 = lin(v); if (!e2 && /^-?\d+(\.\d+)?$/.test(v)) e2 = lin(C.eq0.v + "=" + v);
+    if (!e2) { say(`Type it as an equation, like ${C.eq0.v === "x" ? "2x + 3 = 11" : "2" + C.eq0.v + " = 8"} or ${C.eq0.v} = 4.`); return paint(); }
+    const want = sol(C.eq0), got = sol(e2);
+    if (got === null) { say(`Hmm, in that one ${C.eq0.v} disappeared completely. Check your last move, especially the signs.`); return paint(); }
+    if (want !== null && Math.abs(got - want) < 1e-9) { if (isDone(e2)) return win(got), paint(); C.eq = e2; say("✅ Still balanced. Nice move!"); say(nudge(e2)); return paint(); }
+    if (isDone(e2)) { const L = C.eq0.L.a * got + C.eq0.L.b, R = C.eq0.R.a * got + C.eq0.R.b; say(`So close! Let's test ${C.eq0.v} = ${nf(got)}: the left side gives ${nf(L)} but the right side gives ${nf(R)}. They don't match, so there's a little slip somewhere. What was your last step? Let's look at it together.`); return paint(); }
+    say("Hmm, that equation isn't balanced the same way any more. 😊 Did you do exactly the same thing to BOTH sides? Look at the signs too. Try that step again."); return paint(); }
+  if (C.mode === "gen") { C.g = Math.min(C.g + 1, GEN.length - 1); if (C.g === 2) say(GEN[2], { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "") + " " + v).concat(guess(C.cur.s).length ? [] : []) }); else say(GEN[C.g]); if (C.g >= 3) xp(5, "for trying a step"); return paint(); } }
+function hint(k) { if (k === "nudge") { if (C.mode === "lin") say(nudge(C.eq)); else say(GNUDGE[C.nu++ % GNUDGE.length]); }
+  if (k === "big") { if (C.mode === "lin") say(bigHint(C.eq)); else say("Bigger hint: find the lesson that matches, watch the worked steps, then copy the same moves with your numbers.", { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "")) }); }
+  if (k === "ex") { if (C.mode === "lin") say(example(C.eq)); else say("Pick the lesson closest to your problem. It walks a full example step by step.", { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "")).concat(["g9-solving-two-step-equations"]).slice(0, 3) }); }
+  paint(); }
+async function toDad() { const t = C.cur, text = `${CFG.name} is stuck on ${t.s} ${t.type || "homework"}: ${t.t || t.prob}${t.prob ? " (" + t.prob + ")" : ""}. Can you sit with her for 10 minutes?`;
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; } try { await navigator.clipboard.writeText(text); toast("Copied. Paste it to Dad in a message."); } catch (e) { toast(text); } }
+let rec = null;
+function mic(btn, box) { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return toast("Voice typing isn't available in this browser"); if (rec) { rec.stop(); return; }
+  rec = new R(); rec.lang = "en-US"; rec.interimResults = true; btn.classList.add("on"); rec.onresult = e => { box.value = [...e.results].map(r => r[0].transcript).join(" "); }; rec.onend = () => { btn.classList.remove("on"); rec = null; }; rec.start(); }
+function paint() { if (view === "coach") V.coach(); }
+async function thumbs(t, box) { if (!t.id || !t.att) return; const f = await IDB.get("t" + t.id); if (!f) return; f.forEach(x => { if (/^image\//.test(x.type) || /\.jpe?g|\.png/i.test(x.name)) { const u = URL.createObjectURL(x.blob); box.append(el("img", { src: u, alt: x.name, on: { click: () => window.open(u, "_blank") } })); } else box.append(el("span", { className: "sp-chip" }, "📄 " + x.name)); }); }
+V.coach = function () {
+  if (!C.cur) { const work = S.tasks.filter(t => !t.done && (t.type === "Homework" || t.type === "Test")).sort((a, b) => a.d.localeCompare(b.d));
+    return show("Coach", [coachCard(), el("h2", null, "Your homework & tests"), work.length ? el("div", { className: "list" }, work.map(t => el("div", { className: "card sp-item" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, t.t), el("div", { className: "sp-mu" }, `${t.type} · ${t.s} · ${daysTo(t.d) < 0 ? "past" : daysTo(t.d) === 0 ? "today" : "in " + daysTo(t.d) + "d"}${t.att ? " · 📎" : ""}`)), t.type === "Test" ? el("button", { className: "sp-btn sm", on: { click: () => prep(t.id) } }, "Prep plan") : el("button", { className: "sp-btn sm", on: { click: () => coach(t) } }, "Coach me")))) : el("p", { className: "sp-mu" }, "Nothing yet. Snap your next homework and I'll coach you through it.")]); }
+  if (!C.log) start(); const t = C.cur;
+  const chat = el("div", { className: "sp-chat" }, C.log.map(m => el("div", { className: "sp-msg " + m.w + (m.cls ? " " + m.cls : "") }, m.t, m.chips && m.chips.length ? el("div", { className: "sp-row" }, m.chips.map(id => el("button", { className: "sp-btn sm alt", on: { click: () => openTopic(id) } }, "🎬 " + title(id)))) : null)));
+  const box = el("textarea", { rows: 1, placeholder: C.mode === "lin" ? "Type your next step, like 2x = 8" : "Type here (or tap 🎙 and say it)" }), send = () => { const v = box.value; box.value = ""; reply(v); };
+  box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+  const mb = el("button", { className: "sp-mic", title: "Say it", on: { click: () => mic(mb, box) } }, "🎙"), th = el("div", { className: "sp-thumbs" });
+  show("Coach", [el("button", { className: "sp-back", on: { click: () => { C.cur = null; go("coach"); } } }, "‹ All homework"),
+    el("div", { className: "sp-prob" }, el("div", { className: "sp-mu" }, [t.type || "Practice", t.s, t.t].filter(Boolean).join(" · ")), t.prob ? el("div", { className: "sp-eq" }, t.prob) : null, th), chat,
+    el("div", { className: "sp-hints" }, el("button", { on: { click: () => hint("nudge") } }, "💡 Nudge"), el("button", { on: { click: () => hint("big") } }, "🔍 Bigger hint"), el("button", { on: { click: () => hint("ex") } }, C.mode === "lin" ? "🧩 Similar example" : "🎬 Watch a lesson"), el("button", { on: { click: toDad } }, "📤 Ask Dad")),
+    el("div", { className: "sp-send" }, box, mb, el("button", { className: "sp-btn", on: { click: send } }, "Send")),
+    el("p", { className: "sp-mu", style: "font-size:12.5px" }, COACH_URL ? "Smart mode on." : "Coach mode: step-by-step hints on this phone. Smart mode (reads photos) turns on soon.")]);
+  thumbs(t, th); const last = chat.lastElementChild; if (last) setTimeout(() => last.scrollIntoView({ block: "center", behavior: "smooth" }), 60); };
+
+/* ---------- Test prep: plan to the test day + mock test ---------- */
+function prep(id) { C.prep = id; go("prep"); }
+V.prep = function () { const t = S.tasks.find(x => x.id === C.prep); if (!t) return go("coach");
+  if (!t.topics) { t.topics = guess(t.t + " " + t.s + " " + (t.prob || "")); if (!t.topics.length) t.topics = ["g9-solving-two-step-equations"]; save(); }
+  const days = Math.max(1, Math.min(7, daysTo(t.d))), tp = t.topics; t.pd = t.pd || {};
+  const plan = []; for (let d = 0; d < days; d++) { const last = d === days - 1 && days > 1, it = [];
+    if (last) it.push(["mock", "⏱️ Mock test: 10 questions, 10 minutes"], ["rest", "🌙 Pack your bag and sleep early. Sleep is when your brain saves what you practised."]);
+    else if (d < tp.length) { const id = tp[d]; it.push(["learn:" + id, "🎬 Watch & tap: " + title(id)], ["quiz:" + id, "⭐ Quick check: " + title(id)]); if (d > 0 || days === 1) it.push(["mix", "🔁 Mixed practice: 5 questions"]); }
+    else it.push(["coach", "🧩 Solve 2 problems from your worksheet with the Coach"], ["mix", "🔁 Mixed practice: 5 questions"]);
+    plan.push(it); }
+  const tick = (k, on) => { t.pd[k] = on; save(); if (on) xp(10, "prep done ✨"); V.prep(); };
+  const act = (k, key) => { if (k.startsWith("learn:")) openTopic(k.slice(6), () => { tick(key, true); }); else if (k.startsWith("quiz:")) quiz([k.slice(5)], 3, 0, () => tick(key, true)); else if (k === "mix") quiz(tp, 5, 0, () => tick(key, true)); else if (k === "mock") quiz(tp, 10, 600, () => tick(key, true)); else if (k === "coach") { tick(key, true); coach({ prob: "", s: t.s, t: t.t }); } else tick(key, !t.pd[key]); };
+  const left = daysTo(t.d);
+  show("Test prep", [el("button", { className: "sp-back", on: { click: () => go("coach") } }, "‹ Coach"),
+    el("div", { className: "sp-hero" }, el("div", { className: "sp-gem" }, el("b", null, left < 0 ? "✓" : String(Math.max(0, left)))), el("div", { style: "flex:1;min-width:0" }, el("div", { className: "sp-kick" }, left <= 0 ? "Test day" : left === 1 ? "Test tomorrow" : `${left} days to go`), el("h3", null, t.t), el("p", { className: "sp-mu" }, `${t.s} · ${t.d} · a little every day beats cramming`))),
+    el("h2", null, "What's on the test?"), el("p", { className: "sp-mu" }, "Tap the topics it covers. Your plan updates."),
+    el("div", { className: "sp-chips" }, ALL.map(([id, nm]) => el("button", { className: "sp-chip" + (tp.includes(id) ? " on" : ""), on: { click: () => { const i = tp.indexOf(id); if (i >= 0) { if (tp.length > 1) tp.splice(i, 1); } else tp.push(id); save(); V.prep(); } } }, nm))),
+    el("h2", null, "Your plan"), ...plan.map((it, d) => el("div", { className: "sp-day" }, el("b", null, d === plan.length - 1 && plan.length > 1 ? "Day before the test" : "Day " + (d + 1) + (d === 0 ? " (today)" : "")),
+      it.map(([k, label], j) => { const key = d + ":" + j; return el("div", { className: "sp-task" }, el("input", { type: "checkbox", checked: !!t.pd[key], on: { change: e => tick(key, e.target.checked) } }), el("span", { style: "flex:1;min-width:0;" + (t.pd[key] ? "opacity:.55;text-decoration:line-through" : "") }, label), k !== "rest" ? el("button", { className: "sp-btn sm", on: { click: () => act(k, key) } }, "Go") : null); })))]); };
+async function quiz(ids, n, secs, onDone) {
+  const sets = await Promise.all(ids.map(id => fetch(CXB + id + ".json", { cache: "no-cache" }).then(r => r.json()).then(c => (c.quiz || []).map(q => ({ q, id }))).catch(() => [])));
+  let Q = sets.flat().sort(() => Math.random() - .5).slice(0, n); if (!Q.length) return toast("Couldn't load the questions, try again");
+  let i = 0, right = 0, miss = {}, end = secs ? Date.now() + secs * 1000 : 0, tm = 0; const prev = view; view = "quiz";
+  const fin = () => { clearInterval(tm); const pct = Math.round(right / Q.length * 100), weak = Object.keys(miss);
+    show("Results", [el("div", { className: "sp-qz", style: "text-align:center" }, el("div", { className: "sp-q" }, pct >= 80 ? "🏆 Test-ready!" : pct >= 50 ? "🌟 Getting there!" : "💪 Good practice!"), el("div", { className: "sp-eq" }, `${right} / ${Q.length}`),
+      weak.length ? el("p", { className: "sp-mu" }, "Watch these once more and you'll own them:") : el("p", { className: "sp-mu" }, "Every topic glowing. Amazing."), el("div", { className: "sp-row", style: "justify-content:center" }, weak.map(id => el("button", { className: "sp-btn sm alt", on: { click: () => openTopic(id) } }, "🎬 " + title(id)))),
+      el("div", { className: "sp-row", style: "justify-content:center" }, el("button", { className: "sp-btn", on: { click: () => { view = prev; onDone && onDone(); if (view === prev) (V[prev] || V.today)(); } } }, "Done ✨")))]);
+    if (pct >= 80) burst(); };
+  const one = () => { if (i >= Q.length || (end && Date.now() > end)) return fin(); const { q, id } = Q[i]; let done = false;
+    const tmr = el("span", { className: "sp-timer" }), why = el("p", { className: "sp-mu" });
+    show(secs ? "Mock test" : "Quick check", [el("div", { className: "sp-qz" }, tmr, el("div", { className: "sp-mu" }, `Question ${i + 1} of ${Q.length} · ${title(id)}`), el("div", { className: "sp-q" }, q[0]),
+      q[1].map((o, j) => el("button", { className: "o", on: { click: e => { if (done) return; done = true; const ok = j === q[2]; if (ok) right++; else miss[id] = 1; e.target.classList.add(ok ? "ok" : "no"); if (!ok) e.target.parentNode.querySelectorAll("button.o")[q[2]].classList.add("ok"); e.target.parentNode.querySelectorAll("button.o").forEach(z => z.disabled = true); const W = j2 => (q[4] && q[4][j2]) || "", R = t => t.replace(/^Right\.\s*/, ""); why.className = "sp-ex"; why.replaceChildren(); if (ok) why.append(el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, "✅ Why it's right"), el("p", { style: "margin:0" }, R(W(j) || q[3])))); else why.append(el("div", { className: "ex-no teach" }, el("span", { className: "t" }, `Why “${q[1][j]}” isn't it`), el("p", { style: "margin:0" }, W(j) || "That one doesn't match the idea in this lesson.")), el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, `The answer is “${q[1][q[2]]}”`), el("p", { style: "margin:0" }, R(W(q[2]) || q[3])))); const L = q[1].map((o, k) => k === q[2] || k === j || !W(k) ? null : el("li", null, el("b", null, o), ": ", W(k))).filter(Boolean); if (L.length) why.append(el("details", { className: "ex-oth" }, el("summary", null, "Why the other answers are wrong"), el("ul", null, L))); nx.hidden = false; } } }, o)), why)]);
+    const nx = el("button", { className: "sp-btn", hidden: true, on: { click: () => { i++; one(); } } }, i + 1 < Q.length ? "Next ›" : "See results"); $("#main .sp-qz").append(nx);
+    if (end) { const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); tmr.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (!s) fin(); }; clearInterval(tm); up(); tm = setInterval(up, 1000); } };
+  one();
+}
+/* nav: Coach tab */
+IC.coach = '<path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6M9 13h3"/>';
+const nb = el("button", { "data-v": "coach", on: { click: () => { C.cur = null; go("coach"); } } }, ico("coach"), "Coach"); const nv = $("#nav"), after = nv.querySelector('[data-v="today"]'); after ? after.after(nb) : nv.append(nb);
+/* ===== EXPLAIN: every practice answer says WHY it's right or WHY that one is wrong (never just ✓ / ✗) ===== */
+const EX = (() => {
+  const N = s => parseFloat(String(s).replace(/[−–]/g, "-").replace(/[()]/g, ""));
+  const ints = s => (String(s).replace(/[−–]/g, "-").match(/-?\d+(\.\d+)?/g) || []).map(Number);
+  const val = s => { const m = /^(-?\d+)\/(\d+)$/.exec(String(s).replace(/\s/g, "").replace(/[−–]/g, "-")); return m ? +m[1] / +m[2] : N(s); };
+  const eq = (a, b) => Math.abs(a - b) < .011;
+  const r2 = x => Math.round(x * 100) / 100;
+  /* linear left side "ax ± b" or "x ± k" or "kx" evaluated at x */
+  const lin = q => { const m = /Solve:\s*(-?\d*)x\s*(?:([+−-])\s*(\d+))?\s*=\s*(-?\d+)/.exec(String(q).replace(/−(?=\d)/g, "−")); if (!m) return null; const a = m[1] === "" ? 1 : m[1] === "-" ? -1 : +m[1], b = m[2] ? (m[2] === "+" ? 1 : -1) * +m[3] : 0; return { a, b, c: +m[4], f: x => a * x + b, txt: x => `${a === 1 ? "" : a}${a === 1 ? "" : " × "}${x < 0 ? "(" + x + ")" : x}${b ? (b > 0 ? " + " + b : " − " + -b) : ""}` }; };
+  function why(sid, c, v) {
+    const q = c.q, A = c.a, x = val(v), n = ints(q);
+    const off = typeof A === "number" && !isNaN(x) ? (Math.abs(x - A) <= Math.max(2, Math.abs(A) * .1) ? "You're close, so it's probably one small slip. Recheck your last step." : "That's far from where this lands, so go back to step 1.") : "";
+    if (x < 0 && /^(ang|area|circ|pyth|vol)$/.test(sid)) return `A ${sid === "ang" ? "angle" : sid === "vol" ? "volume" : sid === "area" || sid === "circ" ? "size" : "side length"} can't be negative. Check the sign in your last step.`;
+    switch (sid) {
+      case "int": { const [a, b] = n, sub = /\s−\s/.test(q.replace(/^-?\d+/, "")), mv = sub ? -b : b;
+        if (eq(x, sub ? a + b : a - b)) return sub ? `You added instead of subtracting. Subtracting ${b < 0 ? "a negative is like adding" : b} means moving ${mv >= 0 ? "RIGHT" : "LEFT"} ${Math.abs(mv)} from ${a}.` : `You subtracted instead of adding. Adding ${b} moves ${b >= 0 ? "right" : "left"} from ${a}.`;
+        if (eq(x, -A)) return `The size is right but the sign is flipped. Picture the number line: from ${a} you move ${Math.abs(mv)} steps ${mv >= 0 ? "right" : "left"}. Which side of zero do you finish on?`;
+        return `Start at ${a}. To land on ${v} you'd move ${Math.abs(x - a)} steps ${x >= a ? "right" : "left"}, but this problem moves ${Math.abs(mv)} steps ${mv >= 0 ? "right" : "left"}.`; }
+      case "mul": if (eq(Math.abs(x), Math.abs(A))) return `The number part is right, but the sign isn't. Count the minus signs: same signs → +, different signs → −.`;
+        return `First ignore the signs and get the number part. ${v} doesn't come from ${q.includes("÷") ? "dividing" : "multiplying"} ${n.map(Math.abs).join(" and ")}. ${off}`;
+      case "ops": { const s = q.replace(/[−–]/g, "-");
+        let m; if ((m = /^(\d+) \+ (\d+) × (\d+)/.exec(s)) && eq(x, (+m[1] + +m[2]) * +m[3])) return `You added first (${m[1]} + ${m[2]}), going left to right. PEMDAS says Multiply comes before Add, so ${m[2]} × ${m[3]} happens first.`;
+        if ((m = /^\((\d+) \+ (\d+)\) × (\d+)/.exec(s)) && eq(x, +m[1] + +m[2] * +m[3])) return `You multiplied first, but the parentheses come first in PEMDAS: work out ${m[1]} + ${m[2]} before anything else.`;
+        if ((m = /^(\d+) ÷ (\d+) \+ (\d+)/.exec(s)) && eq(x, +m[1] / (+m[2] + +m[3]))) return `You added first. Divide comes before Add: ${m[1]} ÷ ${m[2]} first.`;
+        if ((m = /^(\d+) \+ (\d+)² × (\d+)/.exec(s))) { if (eq(x, +m[1] + 2 * +m[2] * +m[3])) return `${m[2]}² means ${m[2]} × ${m[2]}, not ${m[2]} × 2.`; if (eq(x, (+m[1] + +m[2] * +m[2]) * +m[3])) return `You added before multiplying. After the exponent, Multiply comes before Add.`; }
+        return `Go in PEMDAS order: Parentheses, Exponents, Multiply/Divide, then Add/Subtract. Check each step against your work. ${off}`; }
+      case "frac": { const [n1, d1, n2, d2] = n; if (eq(x, (n1 + n2) / (d1 + d2))) return `You added the bottoms too (${d1} + ${d2}). The bottom is the SIZE of the slices, so it doesn't add. Make the bottoms match first, then add only the tops.`;
+        if (d1 !== d2 && eq(x, (n1 + n2) / Math.max(d1, d2))) return `You added the tops without making the bottoms match first. ${n1}/${d1} and ${n2}/${d2} are different-size slices.`;
+        { const T = n1 / d1 + n2 / d2; if (eq(x * 2, T)) return `That's exactly HALF the real total. You doubled the bottom without doubling the top, which shrinks the fraction.`; const D = d1 * d2 / (function g(a, b) { return b ? g(b, a % b) : a; })(d1, d2); if (eq(Math.abs(x - T) * D, 1)) return `One slice off. Turn both into ${D}ths, then recount the tops carefully.`; }
+        return `${v} is about ${r2(x)}, but ${n1}/${d1} + ${n2}/${d2} is about ${r2(n1 / d1)} + ${r2(n2 / d2)}. Make the bottoms match, then add the tops.`; }
+      case "pct": { const y = n[0], p = n[1]; if (eq(x, p)) return `${p} is the percent itself. The question wants ${p}% OF ${y}: how many that is.`; if (eq(x, y - A)) return `That's the part that is NOT gold. You found ${100 - p}%, not ${p}%.`;
+        return `${v} is ${r2(x / y * 100)}% of ${y}, not ${p}%. Trick: find 10% of ${y} first (move the decimal), then scale up.`; }
+      case "ratio": { const [nn, tot, m] = n; const u = tot / nn; if (eq(x, tot * m)) return `You multiplied the TOTAL price by ${m}. Shrink to ONE first: one costs ${tot} ÷ ${nn} = ${u}.`;
+        return `Your answer means each one costs ${r2(x / m)}. But ${nn} cost ${tot}, so one costs ${tot} ÷ ${nn} = ${u}. Now grow that to ${m}.`; }
+      case "exp": if (/x\^/.test(q)) { const [a, b] = n.filter((_, i) => i !== 1 || true).slice(0, 2); if (eq(x, a * b)) return `Multiplying the powers is the rule for (x^${a})^${b}. Here you multiply x's with the same base, so count them: ${a} x's, then ${b} more.`; return `Write it out: x^${a} is ${a} x's multiplied, x^${b} is ${b} more. How many x's in total?`; }
+        { const [b, e] = n; if (eq(x, b * e)) return `${b}^${e} isn't ${b} × ${e}. It means ${b} multiplied by ITSELF ${e} times: ${Array(e).fill(b).join(" × ")}.`; if (eq(x, b ** (e - 1)) || eq(x, b ** (e + 1))) return `You multiplied one ${b} too ${eq(x, b ** (e - 1)) ? "few" : "many"}. Count: exactly ${e} copies of ${b}.`; return `Write out ${e} copies of ${b} and multiply them one at a time. ${off}`; }
+      case "eq1": case "eq2": { const L = lin(q); if (!L || isNaN(x)) return off;
+        if (c.mistake && eq(x, N(c.mistake[1].split("=")[1]))) return `Trap: you ${L.b > 0 ? "added" : "subtracted"} ${Math.abs(L.b)} instead of undoing it. To undo ${L.b > 0 ? "+ " + L.b : "− " + -L.b}, do the opposite on both sides.`;
+        const lhs = L.f(x); return `Put x = ${v} back in: ${L.txt(x)} = ${r2(lhs)}, but it has to equal ${L.c}. ${lhs > L.c ? "Too big" : "Too small"}, so x can't be ${v}.`; }
+      case "ineq": { const neg = /−\d+x/.test(q), mA = /([<>])\s*(-?\d+)/.exec(String(A)), mV = /([<>])\s*(-?\d+)/.exec(String(v).replace(/−/g, "-")); if (!mA || !mV) return off;
+        if (mA[2] === mV[2] && mA[1] !== mV[1]) return neg ? `You forgot the flip. Dividing both sides by a NEGATIVE number flips the sign (< becomes >).` : `You flipped the sign, but only multiplying or dividing by a negative flips it. Subtracting ${n[0]} keeps it the same.`;
+        const t = +mV[2], tn = mV[1] === ">" ? t + 1 : t - 1, m1 = /x \+ (\d+) > (-?\d+)/.exec(q.replace(/−/g, "-")), m2 = /-(\d+)x < (-?\d+)/.exec(q.replace(/−/g, "-"));
+        let test = ""; if (m1) { const L = tn + +m1[1]; test = ` Try x = ${tn}, which your answer allows: ${tn} + ${m1[1]} = ${L}, and ${L} > ${m1[2]} is ${L > +m1[2] ? "true" : "FALSE"}.`; } else if (m2) { const L = -m2[1] * tn; test = ` Try x = ${tn}, which your answer allows: −${m2[1]} × ${tn < 0 ? "(" + tn + ")" : tn} = ${L}, and ${L} < ${m2[2]} is ${L < +m2[2] ? "true" : "FALSE"}.`; }
+        return (+mA[2] === -t && t ? "The number has the wrong sign. Undo the step carefully on the other side." : "The boundary number is off.") + test; }
+      case "slope": { const [x1, y1, x2, y2] = n, rise = y2 - y1, run = x2 - x1; if (eq(x, run / rise)) return `Flipped: that's run over rise. Slope is RISE (up/down change, ${rise}) over RUN (across change, ${run}).`; if (eq(x, -A)) return `Right size, wrong sign. Going right, y ${rise > 0 ? "goes UP" : "goes DOWN"} (from ${y1} to ${y2}), so the slope is ${rise > 0 ? "positive" : "negative"}.`;
+        return `Rise = ${y2} − ${y1 < 0 ? "(" + y1 + ")" : y1}, run = ${x2} − ${x1 < 0 ? "(" + x1 + ")" : x1}. Divide rise by run. ${off}`; }
+      case "ang": { if (/right angle/.test(q)) { const b = n[1]; if (eq(x, 180 - b)) return `You used 180, but these two make a RIGHT angle, which is 90°. Check: ${v} + ${b} = ${x + b}, not 90.`; return `The two angles must add to 90°. Check: ${v} + ${b} = ${x + b}.`; }
+        if (/straight line/.test(q)) { const a = n[0]; if (eq(x, 90 - a) || eq(x, 360 - a)) return `A straight line is 180°, not ${eq(x, 90 - a) ? 90 : 360}. Check: ${v} + ${a} = ${x + a}.`; return `Angles on a straight line add to 180°. Check: ${v} + ${a} = ${x + a}, not 180.`; }
+        const [a, b] = ints(c.steps[0]); return `Check: ${a} + ${b} + ${v} = ${a + b + x}. All three angles of a triangle must add to exactly 180°.`; }
+      case "area": { const [w, h] = n; if (/perimeter/.test(q)) { if (eq(x, w * h)) return `That's the AREA (blocks inside). Perimeter is the fence AROUND: add all four sides.`; if (eq(x, w + h)) return `That's only two sides. A rectangle has four: ${w} + ${h} + ${w} + ${h}.`; return `Walk around the edge: ${w} + ${h} + ${w} + ${h}. ${off}`; }
+        if (/area/.test(q) && /rectangle/.test(q)) { if (eq(x, 2 * (w + h))) return `That's the PERIMETER (the fence). Area counts the blocks INSIDE: length × width.`; return `Area = length × width = ${w} × ${h}. ${off}`; }
+        if (eq(x, w * h)) return `You forgot the ½. A triangle is exactly half of a ${w} by ${h} rectangle.`; return `Triangle area = ½ × base × height. ${off}`; }
+      case "circ": { const r = n[0], isA = /area/.test(q), C = 2 * 3.14 * r, Ar = 3.14 * r * r; if (isA && eq(x, C)) return `That's the circumference (distance AROUND). Area is the space INSIDE: π × r × r.`; if (!isA && eq(x, Ar)) return `That's the area (inside). Circumference goes AROUND: 2 × π × r.`; if (!isA && eq(x, 3.14 * r)) return `You forgot the 2. Around the circle is 2 × π × r (π × the diameter).`; if (isA && eq(x, 3.14 * 4 * r * r)) return `You used the diameter (${2 * r}). Area uses the RADIUS: π × ${r} × ${r}.`; if (isA && eq(x, 3.14 * 2 * r)) return `r² means r × r = ${r * r}, not r × 2.`; return `${isA ? "Area = π × r × r" : "Circumference = 2 × π × r"} with r = ${r} and π = 3.14. ${off}`; }
+      case "pyth": { if (/legs/.test(q)) { const [a, b] = n; if (eq(x, a + b)) return `You added the sides. Pythagoras squares them first: ${a}² + ${b}², then takes the square root.`; if (eq(x, a * a + b * b)) return `That's c² (${a * a + b * b}). One more step: take the square root.`; return `Check: ${v}² = ${x * x}, but ${a}² + ${b}² = ${a * a + b * b}. They must match.`; }
+        const [cc, a] = n; if (eq(x, cc - a)) return `You subtracted the sides. Subtract the SQUARES: ${cc}² − ${a}², then square-root.`; if (eq(x, Math.sqrt(cc * cc + a * a))) return `You added the squares. ${cc} is the longest side, so for a leg you SUBTRACT: ${cc}² − ${a}².`; if (eq(x, cc * cc - a * a)) return `That's b². Take the square root to get the side.`; return `Check: ${a}² + ${v}² should equal ${cc}² = ${cc * cc}. It gives ${a * a + x * x}.`; }
+      case "vol": { const [a, b, cc] = n; if (eq(x, a * b)) return `That's just ONE layer (${a} × ${b}). Stack ${cc} layers.`; if (eq(x, a + b + cc)) return `Volume multiplies, it doesn't add: ${a} × ${b} × ${cc}.`; if (eq(x, 2 * (a * b + b * cc + a * cc))) return `That's the outside surface. Volume counts the blocks INSIDE.`; return `Floor blocks (${a} × ${b}) times layers (${cc}). ${off}`; }
+      case "prob": { const [g, r, b] = n, t = g + r + b; if (eq(x, g / (r + b))) return `That compares gold to the OTHER blocks. Probability is gold ÷ ALL blocks (${g} + ${r} + ${b} = ${t}).`; if (eq(x, r / t) || eq(x, b / t)) return `That's the chance of ${eq(x, r / t) ? "red" : "blue"}, not gold. Count the gold ones on top.`; return `Chance = (gold blocks) ÷ (all blocks). There are ${t} blocks in total. ${off}`; }
+    }
+    if (c.ch) return `“${v}” doesn't fit this one. ${c.hint || ""}`;
+    return off || "Compare your work with each step.";
+  }
+  const check = (sid, c) => { if (sid !== "eq1" && sid !== "eq2") return ""; const L = lin(c.q); return L ? `Check: put x = ${c.a} back in → ${L.txt(c.a)} = ${L.f(c.a)} ✓ matches ${L.c}.` : ""; };
+  function right(v) {
+    const c = G.cur, s = G.curSkill, t = $("#teach"); if (!t) return setTimeout(drawQuest, 650);
+    document.querySelectorAll("#abox button, #abox input").forEach(b => b.disabled = true);
+    const wrong = (c.ch || []).map(String).filter(o => !same(o, c.a)), ck = check(s.id, c);
+    const next = el("button", { className: "btn", on: { click: drawQuest } }, G.i >= LEN ? "Finish" : "Next", ico("arrow"));
+    t.replaceChildren(el("div", { className: "teach ex-ok" }, el("span", { className: "t" }, "✅ Why " + String(c.a) + " is right"),
+      el("ol", null, c.steps.map(x => el("li", null, x))), ck ? el("p", { className: "ex-ck" }, ck) : null,
+      wrong.length ? el("details", { className: "ex-oth" }, el("summary", null, "Why the other answers are wrong"), el("ul", null, wrong.map(o => el("li", null, el("b", null, o), ": ", why(s.id, c, o))))) : null,
+      el("div", { className: "row", style: "margin-top:10px" }, next)));
+    try { t.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} setTimeout(() => next.focus(), 80);
+  }
+  function wrong(v) {
+    const c = G.cur, s = G.curSkill, t = $("#teach"); if (!t) return;
+    const box = el("div", { className: "teach ex-no" }, el("span", { className: "t" }, `Why “${v}” isn't it`), el("p", { style: "margin:0" }, why(s.id, c, v)));
+    t.prepend(box); if (G.tries < 2) t.querySelectorAll("ol").forEach(ol => { const li = ol.lastElementChild; if (!li) return; const tx = li.textContent; li.textContent = /=/.test(tx) ? tx.replace(/=\s*[^=]*$/, "= ?") + "  ← your turn" : "Your turn: finish this last step yourself."; }); document.querySelectorAll("#abox .ans button").forEach(b => { if (b.textContent === String(v)) b.disabled = true; }); try { t.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  }
+  return { right, wrong, why };
+})();
+window.EXPL = EX;
+
+window.NL_COACH = t => coach({ prob: "", t: String(t).slice(0, 80), s: "" });
+window.SPK = { coach, guess, prep, lin, sol, reply: v => reply(v), C };
+go(view, true);
+})();
+</script>
 </body>
 </html>
