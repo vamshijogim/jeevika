@@ -894,7 +894,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script><script src="/learn-hub/kidkit.js"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
@@ -964,7 +964,7 @@ addTask = () => addWork("Homework");
 /* ---------- Coach brain ---------- */
 // Smart mode (reads photos, checks every step) runs on Gemini through Mana Illu's private server once Dad switches it on.
 // Until then (or when the free daily quota runs out) the on-device coach below runs: never stops, never gives the answer.
-const COACH_URL = "";
+const COACH_URL = window.KK ? "on" : "";
 const C = { cur: null, log: null, eq: null, mode: "", g: 0, nu: 0 };
 function lin(src) {
   let s = String(src || "").toLowerCase().replace(/[−–]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/\s+/g, ""), i = 0, v = null;
@@ -1007,13 +1007,24 @@ function coach(task) { C.cur = task; C.log = null; go("coach"); }
 function start() { const t = C.cur; C.log = []; C.eq = lin(t.prob); C.g = 0; C.nu = 0;
   if (C.eq) { C.mode = "lin"; C.eq0 = C.eq; say(`Let's crack ${t.prob} together. I won't hand you the answer, but I'll be right here for every step. 💪`); say(nudge(C.eq)); return; }
   if (!t.prob && !t.att) { C.mode = "need"; say("What's the problem? Type it exactly as it's written, like 2x + 3 = 11, or go back and snap a photo of it."); return; }
-  C.mode = "gen"; if (t.att) say("Got your photo! 📸 Smart mode (where I read the photo and check every line) is switching on soon. Until then, let's work through it together step by step.");
+  if (window.KK) { C.mode = "ai"; C.file = null; return void aiGo("start"); }
+  genStart(t); }
+function genStart(t) { C.mode = "gen"; if (t.att) say("Got your photo! 📸 My photo reader is resting right now, so let's work through it together step by step.");
   if (t.prob && !t.att) say(`Let's work on: "${t.prob}"`); say(GEN[0]); }
+async function aiGo(mode, msg) { const t = C.cur;
+  if (t.att && t.id && !C.file) { try { const f = await IDB.get("t" + t.id); if (f && f[0]) C.file = await KK.fileOf(f[0].blob, f[0].type); } catch (e) {} }
+  C.log.push({ w: "c", t: "Thinking… 🤔", busy: 1 }); paint();
+  const H = C.log.filter(m => !m.busy).map(m => ({ w: m.w === "me" ? "me" : "c", t: String(m.t) })); if (mode === "reply") H.pop();
+  const r = await KK.ask({ prob: [t.prob, t.t, t.s].filter(Boolean).join(" · ").slice(0, 600), file: C.file, hist: H.slice(-14), msg: msg || "Help me start this problem.", mode });
+  C.log = C.log.filter(m => !m.busy);
+  if (!r) { C.mode = "gen"; if (mode === "start") genStart(t); else if (mode === "reply") { C.g = Math.min(C.g + 1, GEN.length - 1); say(GEN[C.g]); } else say(GNUDGE[C.nu++ % GNUDGE.length]); return paint(); }
+  say(r.say, r.solved ? { cls: "win" } : undefined); if (r.solved && !C.won) { C.won = 1; xp(25, "for solving it yourself"); burst(); } paint(); }
 function win(v) { say(`🎉 YES! ${C.eq0.v} = ${nf(v)} is right, and YOU solved it. Proof: put ${nf(v)} back in, and both sides of ${C.cur.prob} come out the same. That's how you check any equation on a test.`, { cls: "win" }); xp(25, "for solving it yourself"); burst(); C.mode = "won"; }
 function reply(raw) { const v = raw.trim(); if (!v) return; const why = window.MW && MW.check ? MW.check(v) : "";
   C.log.push({ w: "me", t: v });
   if (why === "hurt") { say("You matter, and you don't have to handle this alone. Please talk to Dad or Mom right now. You can also call or text 988 any time, day or night."); return paint(); }
   if (why === "bad") { say("That one is a talk with Dad or Mom, so I can't help with it here. Let's get back to the homework."); return paint(); }
+  if (C.mode === "ai") { aiGo("reply", v); return paint(); }
   if (C.mode === "need") { C.cur.prob = v.slice(0, 300); if (C.cur.id) save(); const keep = C.log; start(); C.log = keep.concat(C.log); return paint(); }
   if (C.mode === "lin" || C.mode === "won") {
     let e2 = lin(v); if (!e2 && /^-?\d+(\.\d+)?$/.test(v)) e2 = lin(C.eq0.v + "=" + v);
@@ -1024,7 +1035,8 @@ function reply(raw) { const v = raw.trim(); if (!v) return; const why = window.M
     if (isDone(e2)) { const L = C.eq0.L.a * got + C.eq0.L.b, R = C.eq0.R.a * got + C.eq0.R.b; say(`So close! Let's test ${C.eq0.v} = ${nf(got)}: the left side gives ${nf(L)} but the right side gives ${nf(R)}. They don't match, so there's a little slip somewhere. What was your last step? Let's look at it together.`); return paint(); }
     say("Hmm, that equation isn't balanced the same way any more. 😊 Did you do exactly the same thing to BOTH sides? Look at the signs too. Try that step again."); return paint(); }
   if (C.mode === "gen") { C.g = Math.min(C.g + 1, GEN.length - 1); if (C.g === 2) say(GEN[2], { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "") + " " + v).concat(guess(C.cur.s).length ? [] : []) }); else say(GEN[C.g]); if (C.g >= 3) xp(5, "for trying a step"); return paint(); } }
-function hint(k) { if (k === "nudge") { if (C.mode === "lin") say(nudge(C.eq)); else say(GNUDGE[C.nu++ % GNUDGE.length]); }
+function hint(k) { if (C.mode === "ai") return void aiGo(k === "nudge" ? "hint" : "bighint", k === "nudge" ? "Give me a small hint for the next step." : "Show me a worked example with different numbers.");
+  if (k === "nudge") { if (C.mode === "lin") say(nudge(C.eq)); else say(GNUDGE[C.nu++ % GNUDGE.length]); }
   if (k === "big") { if (C.mode === "lin") say(bigHint(C.eq)); else say("Bigger hint: find the lesson that matches, watch the worked steps, then copy the same moves with your numbers.", { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "")) }); }
   if (k === "ex") { if (C.mode === "lin") say(example(C.eq)); else say("Pick the lesson closest to your problem. It walks a full example step by step.", { chips: guess(C.cur.t + " " + C.cur.s + " " + (C.cur.prob || "")).concat(["g9-solving-two-step-equations"]).slice(0, 3) }); }
   paint(); }
