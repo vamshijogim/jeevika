@@ -1112,6 +1112,7 @@ async function quiz(ids, n, secs, onDone, extra) {
     show("Results", [el("div", { className: "sp-qz", style: "text-align:center" }, el("div", { className: "sp-q" }, pct >= 80 ? "🏆 Test-ready!" : pct >= 50 ? "🌟 Getting there!" : "💪 Good practice!"), el("div", { className: "sp-eq" }, `${right} / ${Q.length}`),
       weak.length ? el("p", { className: "sp-mu" }, "Watch these once more and you'll own them:") : el("p", { className: "sp-mu" }, "Every topic glowing. Amazing."), el("div", { className: "sp-row", style: "justify-content:center" }, weak.map(id => el("button", { className: "sp-btn sm alt", on: { click: () => openTopic(id) } }, "🎬 " + title(id)))),
       el("div", { className: "sp-row", style: "justify-content:center" }, el("button", { className: "sp-btn", on: { click: () => { view = prev; onDone && onDone(); if (view === prev) (V[prev] || V.today)(); } } }, "Done ✨")))]);
+    if (window.KK && KK.score) { const tn = [...new Set(Q.map(x => x.lab || title(x.id)))]; KK.score(tn.length === 1 ? tn[0] : secs ? "Mock test" : "Mixed practice", right, Q.length); KK.rate(secs ? "Mock test" : "Quick check", $("#main .sp-qz")); }
     if (pct >= 80) burst(); };
   const one = () => { if (i >= Q.length || (end && Date.now() > end)) return fin(); const { q, id, lab } = Q[i]; let done = false;
     const tmr = el("span", { className: "sp-timer" }), why = el("p", { className: "sp-mu" });
