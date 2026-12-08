@@ -499,13 +499,14 @@ const V = {
 };
 function moodCard() { const opts = [["great", "Great"], ["ok", "Okay"], ["tired", "Tired"], ["stressed", "Stressed"]]; return el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "How's today? The plan adjusts."), el("div", { className: "row" }, opts.map(o => el("button", { className: "chip", "aria-pressed": String(S.mood === o[0]), on: { click: () => { S.mood = o[0]; save(); V.today(); } } }, o[1])))); }
 const SUBJECTS = ["Math", "Algebra", "Geometry", "English", "Science", "Biology", "Chemistry", "Physics", "History", "Spanish", "Other"];
+const subjList = () => { const C = window.KK && KK.classes ? KK.classes() : null; return C && C.subs && C.subs.length ? C.subs.concat(["Other"]) : SUBJECTS; };
 function addTask() {
-  const d = $("#dlg"), t = el("input", { className: "t", placeholder: "e.g. Algebra worksheet 4.2" }), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test", "Project", "Other"].map(x => el("option", null, x))), dt = el("input", { className: "t", type: "date", value: today() });
+  const d = $("#dlg"), t = el("input", { className: "t", placeholder: "e.g. Algebra worksheet 4.2" }), s = el("select", null, subjList().map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test", "Project", "Other"].map(x => el("option", null, x))), dt = el("input", { className: "t", type: "date", value: today() });
   d.replaceChildren(el("h3", null, "Add to planner"), el("label", null, "What"), t, el("label", null, "Subject"), s, el("label", null, "Type"), ty, el("label", null, "Due"), dt, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { if (!t.value.trim()) return toast("Add a title"); S.tasks.push({ id: Date.now(), t: t.value.trim().slice(0, 80), s: s.value, type: ty.value, d: dt.value || today(), done: false }); save(); d.close(); (V[view] || V.today)(); } } }, "Save"), el("button", { className: "btn s", on: { click: () => d.close() } }, "Cancel")));
   d.showModal(); setTimeout(() => t.focus(), 50);
 }
 function addGrade() {
-  const d = $("#dlg"), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), v = el("input", { className: "t", type: "number", min: 0, max: 100, inputMode: "numeric", placeholder: "e.g. 78" });
+  const d = $("#dlg"), s = el("select", null, subjList().map(x => el("option", null, x))), v = el("input", { className: "t", type: "number", min: 0, max: 100, inputMode: "numeric", placeholder: "e.g. 78" });
   d.replaceChildren(el("h3", null, "Current grade"), el("label", null, "Subject"), s, el("label", null, "Grade %"), v, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { const n = Math.max(0, Math.min(100, Math.round(+v.value))); if (!v.value || !isFinite(+v.value) || +v.value < 0 || +v.value > 100) return toast("Enter a grade from 0 to 100"); S.grades = S.grades.filter(g => g.s !== s.value); S.grades.push({ s: s.value, v: n, d: today() }); save(); d.close(); V.planner(); } } }, "Save"), el("button", { className: "btn s", on: { click: () => d.close() } }, "Cancel")));
   d.showModal();
 }
@@ -945,7 +946,7 @@ const IDB = { d: null, open() { return this.d || (this.d = new Promise((ok, no) 
 const shrink = f => new Promise(ok => { if (!/^image\//.test(f.type)) return ok(f); const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => ok(b || f), "image/jpeg", .85); }; im.onerror = () => ok(f); im.src = u; });
 
 function addWork(type) {
-  const d = $("#dlg"), t = el("input", { className: "t", placeholder: type === "Test" ? "e.g. Unit 4 test: linear equations" : "e.g. Worksheet 4.2 #1-10" }), s = el("select", null, SUBJECTS.map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test"].map(x => el("option", { selected: x === type }, x))), dt = el("input", { className: "t", type: "date", value: today() }),
+  const d = $("#dlg"), t = el("input", { className: "t", placeholder: type === "Test" ? "e.g. Unit 4 test: linear equations" : "e.g. Worksheet 4.2 #1-10" }), s = el("select", null, subjList().map(x => el("option", null, x))), ty = el("select", null, ["Homework", "Test"].map(x => el("option", { selected: x === type }, x))), dt = el("input", { className: "t", type: "date", value: today() }),
     f = el("input", { type: "file", accept: "image/*,application/pdf", multiple: true, style: "display:none" }), fl = el("div", { className: "sp-mu" }, "No photo yet"), pr = el("textarea", { rows: 2, placeholder: "Or type a problem, e.g. 3x + 2 = x + 10" });
   f.onchange = () => { fl.textContent = f.files.length ? "📎 " + [...f.files].map(x => x.name).join(", ") : "No photo yet"; };
   d.replaceChildren(el("h3", null, type === "Test" ? "🗓️ Add a test" : "📸 Add homework"), el("label", null, "What"), t, el("label", null, "Subject"), s, el("label", null, "Type"), ty, el("label", null, type === "Test" ? "Test date" : "Due"), dt,
@@ -1057,43 +1058,65 @@ V.coach = function () {
   const mb = el("button", { className: "sp-mic", title: "Say it", on: { click: () => mic(mb, box) } }, "🎙"), th = el("div", { className: "sp-thumbs" });
   show("Coach", [el("button", { className: "sp-back", on: { click: () => { C.cur = null; go("coach"); } } }, "‹ All homework"),
     el("div", { className: "sp-prob" }, el("div", { className: "sp-mu" }, [t.type || "Practice", t.s, t.t].filter(Boolean).join(" · ")), t.prob ? el("div", { className: "sp-eq" }, t.prob) : null, th), chat,
-    el("div", { className: "sp-hints" }, el("button", { on: { click: () => hint("nudge") } }, "💡 Nudge"), el("button", { on: { click: () => hint("big") } }, "🔍 Bigger hint"), el("button", { on: { click: () => hint("ex") } }, C.mode === "lin" ? "🧩 Similar example" : "🎬 Watch a lesson"), el("button", { on: { click: toDad } }, "📤 Ask Dad")),
+    el("div", { className: "sp-hints" }, el("button", { on: { click: () => hint("nudge") } }, "💡 Nudge"), el("button", { on: { click: () => hint("big") } }, "🔍 Bigger hint"), el("button", { on: { click: () => hint("ex") } }, C.mode === "lin" ? "🧩 Similar example" : "🎬 Watch a lesson")),
     el("div", { className: "sp-send" }, box, mb, el("button", { className: "sp-btn", on: { click: send } }, "Send")),
     el("p", { className: "sp-mu", style: "font-size:12.5px" }, COACH_URL ? "Smart mode on." : "Coach mode: step-by-step hints on this phone. Smart mode (reads photos) turns on soon.")]);
   thumbs(t, th); const last = chat.lastElementChild; if (last) setTimeout(() => last.scrollIntoView({ block: "center", behavior: "smooth" }), 60); };
 
 /* ---------- Test prep: plan to the test day + mock test ---------- */
+if (window.KK) KK.init({ app: "jeevika", skin: "sparkle", name: S.name || "", grade: S.grade || 9 });
 function prep(id) { C.prep = id; go("prep"); }
 V.prep = function () { const t = S.tasks.find(x => x.id === C.prep); if (!t) return go("coach");
-  if (!t.topics) { t.topics = guess(t.t + " " + t.s + " " + (t.prob || "")); if (!t.topics.length) t.topics = ["g9-solving-two-step-equations"]; save(); }
-  const days = Math.max(1, Math.min(7, daysTo(t.d))), tp = t.topics; t.pd = t.pd || {};
+  const K = window.KK, isM = K && K.isMath ? K.isMath(t.s + " " + t.t) : true, CL = K && K.classes ? K.classes() : null, gr = (CL && CL.grade) || S.grade || 9;
+  if (!t.topics) { t.topics = isM ? guess(t.t + " " + t.s + " " + (t.prob || "")) : []; if (isM && !t.topics.length) t.topics = ["g9-solving-two-step-equations"]; save(); }
+  t.my = t.my || [];
+  const days = Math.max(1, Math.min(7, daysTo(t.d))), tp = t.topics, my = t.my; t.pd = t.pd || {};
+  if (K) K.init({ grade: gr });
+  const units = tp.map(id => ({ id })).concat(my.map((x, j) => ({ j, x })));
   const plan = []; for (let d = 0; d < days; d++) { const last = d === days - 1 && days > 1, it = [];
     if (last) it.push(["mock", "⏱️ Mock test: 10 questions, 10 minutes"], ["rest", "🌙 Pack your bag and sleep early. Sleep is when your brain saves what you practised."]);
-    else if (d < tp.length) { const id = tp[d]; it.push(["learn:" + id, "🎬 Watch & tap: " + title(id)], ["quiz:" + id, "⭐ Quick check: " + title(id)]); if (d > 0 || days === 1) it.push(["mix", "🔁 Mixed practice: 5 questions"]); }
-    else it.push(["coach", "🧩 Solve 2 problems from your worksheet with the Coach"], ["mix", "🔁 Mixed practice: 5 questions"]);
+    else if (d < units.length) { const u = units[d]; if (u.id) it.push(["learn:" + u.id, "🎬 Watch & tap: " + title(u.id)], ["quiz:" + u.id, "⭐ Quick check: " + title(u.id)]); else it.push(["tlearn:" + u.j, "🎬 Watch & listen: " + u.x], ["tquiz:" + u.j, "⭐ Quick check: " + u.x]); if (d > 0 || days === 1) it.push(["mix", "🔁 Mixed practice: 5 questions"]); }
+    else if (units.length) it.push(["coach", "🧩 Solve 2 problems from your worksheet with the Coach"], ["mix", "🔁 Mixed practice: 5 questions"]);
+    else it.push(["coach", "🧩 Go over your class notes with the Coach"]);
     plan.push(it); }
   const tick = (k, on) => { t.pd[k] = on; save(); if (on) xp(10, "prep done ✨"); V.prep(); };
-  const act = (k, key) => { if (k.startsWith("learn:")) openTopic(k.slice(6), () => { tick(key, true); }); else if (k.startsWith("quiz:")) quiz([k.slice(5)], 3, 0, () => tick(key, true)); else if (k === "mix") quiz(tp, 5, 0, () => tick(key, true)); else if (k === "mock") quiz(tp, 10, 600, () => tick(key, true)); else if (k === "coach") { tick(key, true); coach({ prob: "", s: t.s, t: t.t }); } else tick(key, !t.pd[key]); };
+  const packs = async js => { toast("Making your questions… the first time takes 1 to 2 minutes"); const out = [];
+    for (const j of js) { const x = K && K.topicPack ? await K.topicPack(t.s, gr, my[j], t.t).catch(() => null) : null; if (x && x.qs) out.push(...x.qs.map(q => ({ q, label: my[j] }))); } return out; };
+  const run = async (n, secs, done) => { if (!units.length) return toast("Add the topics on your test first ✏️"); const ex = my.length ? await packs(my.map((_, j) => j)) : []; quiz(tp, n, secs, done, ex); };
+  const act = (k, key) => { const dn = () => tick(key, true);
+    if (k.startsWith("learn:")) openTopic(k.slice(6), dn);
+    else if (k.startsWith("quiz:")) quiz([k.slice(5)], 3, 0, dn);
+    else if (k.startsWith("tlearn:")) { if (K && K.playTopic) K.playTopic(t.s, gr, my[+k.slice(7)], t.t, dn); }
+    else if (k.startsWith("tquiz:")) packs([+k.slice(6)]).then(ex => quiz([], 3, 0, dn, ex));
+    else if (k === "mix") run(5, 0, dn); else if (k === "mock") run(10, 600, dn);
+    else if (k === "coach") { tick(key, true); coach({ prob: "", s: t.s, t: t.t }); } else tick(key, !t.pd[key]); };
+  const inp = el("input", { className: "t", style: "flex:1;min-width:0", placeholder: isM ? "Other topics, e.g. word problems" : "e.g. cell parts, photosynthesis" });
+  const addT = () => { const v = inp.value.split(",").map(x => x.trim().slice(0, 60)).filter(Boolean); if (!v.length) return inp.focus();
+    v.forEach(x => { if (my.length < 8 && !my.some(y => y.toLowerCase() === x.toLowerCase())) my.push(x); }); save(); V.prep(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") addT(); });
   const left = daysTo(t.d);
   show("Test prep", [el("button", { className: "sp-back", on: { click: () => go("coach") } }, "‹ Coach"),
     el("div", { className: "sp-hero" }, el("div", { className: "sp-gem" }, el("b", null, left < 0 ? "✓" : String(Math.max(0, left)))), el("div", { style: "flex:1;min-width:0" }, el("div", { className: "sp-kick" }, left <= 0 ? "Test day" : left === 1 ? "Test tomorrow" : `${left} days to go`), el("h3", null, t.t), el("p", { className: "sp-mu" }, `${t.s} · ${t.d} · a little every day beats cramming`))),
-    el("h2", null, "What's on the test?"), el("p", { className: "sp-mu" }, "Tap the topics it covers. Your plan updates."),
-    el("div", { className: "sp-chips" }, ALL.map(([id, nm]) => el("button", { className: "sp-chip" + (tp.includes(id) ? " on" : ""), on: { click: () => { const i = tp.indexOf(id); if (i >= 0) { if (tp.length > 1) tp.splice(i, 1); } else tp.push(id); save(); V.prep(); } } }, nm))),
+    el("h2", null, "What's on the test?"), el("p", { className: "sp-mu" }, isM ? "Tap the topics it covers, or type your own. Your plan updates." : "Type the topics your teacher said are on it. Each one becomes a lesson with pictures and voice, plus practice questions."),
+    isM ? el("div", { className: "sp-chips" }, ALL.map(([id, nm]) => el("button", { className: "sp-chip" + (tp.includes(id) ? " on" : ""), on: { click: () => { const i = tp.indexOf(id); if (i >= 0) { if (tp.length > 1 || my.length) tp.splice(i, 1); } else tp.push(id); save(); V.prep(); } } }, nm))) : null,
+    my.length ? el("div", { className: "sp-chips" }, my.map((x, j) => el("button", { className: "sp-chip on", title: "Tap to remove", on: { click: () => { my.splice(j, 1); save(); V.prep(); } } }, x + " ✕"))) : null,
+    el("div", { className: "sp-row" }, inp, el("button", { className: "sp-btn sm", on: { click: addT } }, "Add")),
+    K && K.myClasses ? el("div", { className: "sp-row" }, el("button", { className: "sp-btn sm alt", on: { click: () => K.myClasses(() => { K.close(); V.prep(); }) } }, "📚 My classes")) : null,
     el("h2", null, "Your plan"), ...plan.map((it, d) => el("div", { className: "sp-day" }, el("b", null, d === plan.length - 1 && plan.length > 1 ? "Day before the test" : "Day " + (d + 1) + (d === 0 ? " (today)" : "")),
       it.map(([k, label], j) => { const key = d + ":" + j; return el("div", { className: "sp-task" }, el("input", { type: "checkbox", checked: !!t.pd[key], on: { change: e => tick(key, e.target.checked) } }), el("span", { style: "flex:1;min-width:0;" + (t.pd[key] ? "opacity:.55;text-decoration:line-through" : "") }, label), k !== "rest" ? el("button", { className: "sp-btn sm", on: { click: () => act(k, key) } }, "Go") : null); })))]); };
-async function quiz(ids, n, secs, onDone) {
+async function quiz(ids, n, secs, onDone, extra) {
   const sets = await Promise.all(ids.map(id => fetch(CXB + id + ".json", { cache: "no-cache" }).then(r => r.json()).then(c => (c.quiz || []).map(q => ({ q, id }))).catch(() => [])));
-  let Q = sets.flat().sort(() => Math.random() - .5).slice(0, n); if (!Q.length) return toast("Couldn't load the questions, try again");
+  let Q = sets.flat().concat((extra || []).map(e => ({ q: e.q, id: "", lab: e.label }))).sort(() => Math.random() - .5).slice(0, n); if (!Q.length) return toast("Couldn't load the questions, try again");
   let i = 0, right = 0, miss = {}, end = secs ? Date.now() + secs * 1000 : 0, tm = 0; const prev = view; view = "quiz";
-  const fin = () => { clearInterval(tm); const pct = Math.round(right / Q.length * 100), weak = Object.keys(miss);
+  const fin = () => { clearInterval(tm); const pct = Math.round(right / Q.length * 100), weak = Object.keys(miss).filter(k => !k.startsWith("t:"));
     show("Results", [el("div", { className: "sp-qz", style: "text-align:center" }, el("div", { className: "sp-q" }, pct >= 80 ? "🏆 Test-ready!" : pct >= 50 ? "🌟 Getting there!" : "💪 Good practice!"), el("div", { className: "sp-eq" }, `${right} / ${Q.length}`),
       weak.length ? el("p", { className: "sp-mu" }, "Watch these once more and you'll own them:") : el("p", { className: "sp-mu" }, "Every topic glowing. Amazing."), el("div", { className: "sp-row", style: "justify-content:center" }, weak.map(id => el("button", { className: "sp-btn sm alt", on: { click: () => openTopic(id) } }, "🎬 " + title(id)))),
       el("div", { className: "sp-row", style: "justify-content:center" }, el("button", { className: "sp-btn", on: { click: () => { view = prev; onDone && onDone(); if (view === prev) (V[prev] || V.today)(); } } }, "Done ✨")))]);
     if (pct >= 80) burst(); };
-  const one = () => { if (i >= Q.length || (end && Date.now() > end)) return fin(); const { q, id } = Q[i]; let done = false;
+  const one = () => { if (i >= Q.length || (end && Date.now() > end)) return fin(); const { q, id, lab } = Q[i]; let done = false;
     const tmr = el("span", { className: "sp-timer" }), why = el("p", { className: "sp-mu" });
-    show(secs ? "Mock test" : "Quick check", [el("div", { className: "sp-qz" }, tmr, el("div", { className: "sp-mu" }, `Question ${i + 1} of ${Q.length} · ${title(id)}`), el("div", { className: "sp-q" }, q[0]),
-      q[1].map((o, j) => el("button", { className: "o", on: { click: e => { if (done) return; done = true; const ok = j === q[2]; if (ok) right++; else miss[id] = 1; e.target.classList.add(ok ? "ok" : "no"); if (!ok) e.target.parentNode.querySelectorAll("button.o")[q[2]].classList.add("ok"); e.target.parentNode.querySelectorAll("button.o").forEach(z => z.disabled = true); const W = j2 => (q[4] && q[4][j2]) || "", R = t => t.replace(/^Right\.\s*/, ""); why.className = "sp-ex"; why.replaceChildren(); if (ok) why.append(el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, "✅ Why it's right"), el("p", { style: "margin:0" }, R(W(j) || q[3])))); else why.append(el("div", { className: "ex-no teach" }, el("span", { className: "t" }, `Why “${q[1][j]}” isn't it`), el("p", { style: "margin:0" }, W(j) || "That one doesn't match the idea in this lesson.")), el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, `The answer is “${q[1][q[2]]}”`), el("p", { style: "margin:0" }, R(W(q[2]) || q[3])))); const L = q[1].map((o, k) => k === q[2] || k === j || !W(k) ? null : el("li", null, el("b", null, o), ": ", W(k))).filter(Boolean); if (L.length) why.append(el("details", { className: "ex-oth" }, el("summary", null, "Why the other answers are wrong"), el("ul", null, L))); nx.hidden = false; } } }, o)), why)]);
+    show(secs ? "Mock test" : "Quick check", [el("div", { className: "sp-qz" }, tmr, el("div", { className: "sp-mu" }, `Question ${i + 1} of ${Q.length} · ${lab || title(id)}`), el("div", { className: "sp-q" }, q[0]),
+      q[1].map((o, j) => el("button", { className: "o", on: { click: e => { if (done) return; done = true; const ok = j === q[2]; if (ok) right++; else miss[id || "t:" + lab] = 1; e.target.classList.add(ok ? "ok" : "no"); if (!ok) e.target.parentNode.querySelectorAll("button.o")[q[2]].classList.add("ok"); e.target.parentNode.querySelectorAll("button.o").forEach(z => z.disabled = true); const W = j2 => (q[4] && q[4][j2]) || "", R = t => t.replace(/^Right\.\s*/, ""); why.className = "sp-ex"; why.replaceChildren(); if (ok) why.append(el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, "✅ Why it's right"), el("p", { style: "margin:0" }, R(W(j) || q[3])))); else why.append(el("div", { className: "ex-no teach" }, el("span", { className: "t" }, `Why “${q[1][j]}” isn't it`), el("p", { style: "margin:0" }, W(j) || "That one doesn't match the idea in this lesson.")), el("div", { className: "ex-ok teach" }, el("span", { className: "t" }, `The answer is “${q[1][q[2]]}”`), el("p", { style: "margin:0" }, R(W(q[2]) || q[3])))); const L = q[1].map((o, k) => k === q[2] || k === j || !W(k) ? null : el("li", null, el("b", null, o), ": ", W(k))).filter(Boolean); if (L.length) why.append(el("details", { className: "ex-oth" }, el("summary", null, "Why the other answers are wrong"), el("ul", null, L))); nx.hidden = false; } } }, o)), why)]);
     const nx = el("button", { className: "sp-btn", hidden: true, on: { click: () => { i++; one(); } } }, i + 1 < Q.length ? "Next ›" : "See results"); $("#main .sp-qz").append(nx);
     if (end) { const up = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); tmr.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (!s) fin(); }; clearInterval(tm); up(); tm = setInterval(up, 1000); } };
   one();
