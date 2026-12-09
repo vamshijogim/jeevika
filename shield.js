@@ -22,7 +22,7 @@
     [/^(?=[\s\S]*\b(my|our|i|i'm|im|we|me|us|mine|dad|mom|father|mother|family|sister|parents?)\b)[\s\S]*\b(visa|l-?1a?|l-?2s?|h-?1b|f-?1|uscis|i-?94|i-?140|i-?485|i-?797|ead|cspa|green ?card|immigra\w*|citizen\w*|deport\w*|asylum|passport|work (permit|authori\w*)|ssn|social security|a-?number)\b/i, "visa or status words about you or your family"],
     [/\b(my|i have|i'm on|i am on|i take|i'm taking|dad's|mom's|sister's)\s+(\w+\s+)?(diagnos\w*|medicat\w*|medicine|meds|prescription|blood pressure|therap\w*|doctor|disorder|illness|allerg\w*)\b/i, "personal health words"],
     [/\b(my|our|dad's|mom's|family)\s+(\w+\s+)?(salary|income|bank|account|credit card|debit card|pin|password|tax return|loan)\b/i, "money or account words"],
-    [/\bpassword|passcode\b/i, "a password"]
+    [/\b(my|our)\s+(mom|mum|dad|mother|father|sister|brother|parents?|family|grand\w+|uncle|aunt)('s)?\s+(is|are|was|were|has|have|had|got|lost|left|moved|moving|works?|worked|earns?|makes?)\b/i, "family details"], [/\b(we('re| are)? (moving|moved|relocat\w*|going back)|we (live|lived) (at|on|in))\b/i, "where you live or are moving"], [/\b(i|i'm|im|she|he|mom|dad|my \w+)\s+(has|have|had|is|am|was|got)\s+(\w+\s+)?(anxiety|depress\w*|adhd|autis\w*|diabet\w*|asthma|cancer|seizure\w*|eating disorder|panic attacks?|ocd|bipolar|pregnan\w*)\b/i, "personal health details"], [/\bpassword|passcode\b/i, "a password"]
   ];
 
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }

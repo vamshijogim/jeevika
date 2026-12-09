@@ -85,6 +85,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media(min-width:900px){body{padding-bottom:20px;padding-left:88px}nav{top:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:1px solid var(--ln);padding:20px 8px;gap:6px}nav button{flex:none}.grid4{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 svg.play{display:block;width:100%;max-width:420px;margin:10px auto;background:#f6f7fb;border-radius:14px;touch-action:manipulation}textarea{width:100%;box-sizing:border-box;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px;font:inherit}.gcard{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:12px}.gcard .ico{grid-row:span 2}.gcard .gt{min-width:0}.gcard .gt b{display:block;font-size:14px;line-height:1.2}.gcard .gt .mu{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gcard .bar{grid-column:1/-1;margin:6px 0 0}.opps{margin-top:14px}.opps .opp{border-top:1px solid rgba(127,127,127,.25);padding:10px 0}.opps .opp b{display:block}.opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(255,143,200,.22);margin:2px 0}.opps details{margin:6px 0}.opps summary{cursor:pointer;font-weight:600}.opps ol{margin:6px 0 0 18px;padding:0}.opps .btn{margin-top:6px}
+.safe summary{cursor:pointer;font-weight:600}.safe p{margin:8px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1233,7 +1234,9 @@ function oppsCard() {
       el("button", { className: "btn s", on: { click: () => oppWant(o) } }, "Tell Dad I want this"))));
 }
 const _todayOpp = V.today;
-V.today = function () { _todayOpp(); const m = $("#main"); if (!m || !S.name) return; const c = oppsCard(); if (c) m.append(c); };
+const SAFE = ["Real programs never charge you to apply. A fee means it is a scam.", "Never send your Social Security number, passport, bank or visa details to a program. If a form asks, stop and show Dad.", "Check the web address belongs to the real school, library, hospital or group (.edu, .gov, .org).", "Keep chats with adults you meet online inside the program's own site. Never move to private apps or DMs.", "Don't post your school, address, or where you'll be. Something feels off? Send it to Dad."];
+function safeCard() { const d = el("details", { className: "card safe" }, el("summary", null, "🛡️ Stay safe online (1 min)")); SAFE.forEach(t => d.append(el("p", { className: "mu" }, "• " + t))); return d; }
+V.today = function () { _todayOpp(); const m = $("#main"); if (!m || !S.name) return; const c = oppsCard(); if (c) m.append(c); m.append(safeCard()); };
 fetch("opps.json?ts=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { OPPS = j && Array.isArray(j.items) ? j.items : []; if (view === "today" && !G) { const m = $("#main"), o = m && m.querySelector(".opps"), c = oppsCard(); if (o) o.remove(); if (m && c && S.name) m.append(c); } }).catch(() => { OPPS = []; });
 go(view, true);
 })();
