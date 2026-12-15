@@ -742,7 +742,7 @@ lessonFirst = function (s) { _lesson(s); const gid = SKILL_GAME[s.id]; if (!gid)
 
 $("#dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 NAV.forEach(([v, i, t]) => $("#nav").append(el("button", { "data-v": v, on: { click: () => go(v) } }, ico(i), t)));
-if (MANA) { const a = $("#mana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
+/* stand-alone app (Vamshi 12/15): no link back to Mana Illu */
 applyAccent();
 window.BQ = { S: () => S, SKILLS, cur: () => G && G.cur };
 go("today", 1);
