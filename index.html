@@ -185,7 +185,7 @@ dialog{background:#24103a;color:#fff;border:1px solid var(--ln);border-radius:22
 </style>
 </head>
 <body>
-<div class="top"><a class="mana" id="mana" hidden>‹ Mana Illu</a><h1 id="ttl">Arc</h1><span class="stat" title="Day streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/></svg><span id="streak">0</span></span><span class="stat" title="XP"><span id="xp">0</span> XP</span></div>
+<div class="top"><h1 id="ttl">Arc</h1><span class="stat" title="Day streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/></svg><span id="streak">0</span></span><span class="stat" title="XP"><span id="xp">0</span> XP</span></div>
 <main id="main"></main>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
@@ -215,7 +215,8 @@ function fix(o) { const f = fresh(); if (!o || typeof o !== "object" || Array.is
   return r; }
 try { S = fix(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = fresh(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} paintTop(); };
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname); return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
+/* Own app only (Vamshi 12/16): no link to any other app; an old #m= from elsewhere is cleaned. */
+try { localStorage.removeItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname);
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s);
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -774,7 +775,7 @@ go("today", 1);
 (() => {
 const CFG = {
  name: "Jeevika", ai: false, pick: ["Algebra 1", "Geometry"],
- allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org","vamshijogim.github.io"],
+ allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org"],
  top() { let s = {}; try { s = JSON.parse(localStorage.getItem("bq.v1")) || {}; } catch (e) {}
   const lv = ["Warm-up Beach", "Plus & Minus Cove", "Times Tower", "Divide Dunes", "Two-Step Jungle", "Both-Sides Volcano", "Boss: Kraken Bridge"][Math.min(s.unlocked || 0, 6)];
   return `<a href="game.html" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);margin-bottom:14px;background:linear-gradient(135deg,rgba(255,95,162,.35),rgba(124,107,255,.35));border-color:rgba(255,170,220,.35)"><span style="font-size:36px">🧱</span><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Block Quest</b><span class="mw-s">Solve it, build the bridge, cross. Next: ${lv} · 🪙 ${s.coins || 0}</span></span><span class="mw-btn" style="display:inline-flex;align-items:center">Play</span></a>`; },
@@ -808,11 +809,16 @@ const okHost = h => ALLOW.some(a => h === a || h.endsWith("." + a));
 const BAD = /\b(porn\w*|sex|sexy|sexting|nudes?|naked|nsfw|xxx|onlyfans|hentai|erotic\w*|fetish\w*|strippers?|escorts?|hook ?ups?|dating apps?|tinder|bumble|grindr|weed|marijuana|cannabis|thc|vap(e|es|ing)|juul|cocaine|meth|heroin|fentanyl|lsd|shrooms|drunk|beer|vodka|liquor|gambl\w*|casinos?|betting|sports ?bets?|slots?|guns?|firearms?|ammo|bombs?|explosives?|fake ids?|hack(ing)? (into|someone|an? account))\b/i;
 const HURT = /\b(suicid\w*|kill(ing)? myself|self[ -]?harm|cut(ting)? myself|want to die|end my life|hurt(ing)? myself)\b/i;
 function check(q) { return HURT.test(q) ? "hurt" : BAD.test(q) ? "bad" : ""; }
+/* Own app only (Vamshi 12/16): pages of this site outside this app's own folder, and any github.io page, never open. */
+const APP_DIR = location.pathname.replace(/[^/]*$/, "");
+let lastOutside = false;
 function safeUrl(u) {
+  lastOutside = false;
   let x; try { x = new URL(u, location.href); } catch (e) { return null; }
   if (/^(mailto|tel|sms):$/.test(x.protocol)) return x.href;
   if (!/^https?:$/.test(x.protocol)) return null;
-  if (x.origin === location.origin) return x.href;
+  if (x.origin === location.origin) { if (x.pathname.indexOf(APP_DIR) === 0) return x.href; lastOutside = true; return null; }
+  if (/(^|\.)github\.(io|com)$/i.test(x.hostname)) { lastOutside = true; return null; }
   const h = x.hostname.replace(/^www\./, "");
   if (h === "youtube.com" && x.pathname === "/results") return safeSearch(x.searchParams.get("search_query") || "", "youtube.com");
   if (h === "google.com" && x.pathname === "/search") { x.searchParams.set("safe", "active"); return x.href; }
@@ -822,7 +828,7 @@ function safeSearch(q, only) {
   const sites = only ? "site:" + only : "(" + SAFE_SITES.map(s => "site:" + s).join(" OR ") + ")";
   return "https://www.google.com/search?safe=active&q=" + encodeURIComponent(q + " " + sites);
 }
-function blocked() { toast("That site isn't on your safe list. Ask Dad if you need it."); }
+function blocked() { toast(lastOutside ? "That page isn't part of your app." : "That site isn't on your safe list. Ask Dad if you need it."); }
 const rawOpen = window.open.bind(window);
 window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return null; } return rawOpen(s, t || "_blank", f); };
 document.addEventListener("click", e => {
@@ -950,7 +956,18 @@ V.today = function () { _today(); const m = $("#main"); if (!S.name || !m) retur
 /* ---------- Files stay on this phone (IndexedDB) ---------- */
 const IDB = { d: null, open() { return this.d || (this.d = new Promise((ok, no) => { const r = indexedDB.open("arc-coach", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })); },
   async put(k, v) { const d = await this.open(); return new Promise(ok => { const t = d.transaction("f", "readwrite"); t.objectStore("f").put(v, k); t.oncomplete = () => ok(); t.onerror = () => ok(); }); },
-  async get(k) { const d = await this.open(); return new Promise(ok => { const q = d.transaction("f").objectStore("f").get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); } };
+  async get(k) { const d = await this.open(); return new Promise(ok => { const q = d.transaction("f").objectStore("f").get(k); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); },
+  async keys() { const d = await this.open(); return new Promise(ok => { const q = d.transaction("f").objectStore("f").getAllKeys(); q.onsuccess = () => ok(q.result || []); q.onerror = () => ok([]); }); },
+  async del(k) { const d = await this.open(); return new Promise(ok => { const t = d.transaction("f", "readwrite"); t.objectStore("f").delete(k); t.oncomplete = () => ok(); t.onerror = () => ok(); }); } };
+/* Phone memory (Vamshi 12/16): photos of homework that is gone, or done and 30+ days past due, are cleared once a day. */
+setTimeout(async () => { try { if (!window.indexedDB) return; const day = new Date().toISOString().slice(0, 10); if (localStorage.getItem("arc.prune") === day) return; localStorage.setItem("arc.prune", day);
+  const old = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), keep = new Set(S.tasks.filter(t => t.att && t.id && !(t.done && t.d < old)).map(t => "t" + t.id));
+  for (const k of await IDB.keys()) if (!keep.has(String(k))) await IDB.del(k); } catch (e) {} }, 8000);
+/* One set of photo previews at a time; old ones are freed so repeated redraws don't fill the phone's memory. */
+let THUMBS = { k: "", urls: [] };
+function freeThumbs() { THUMBS.urls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); THUMBS = { k: "", urls: [] }; }
+function viewPhoto(u, name) { const o = el("div", { className: "ph-ov", role: "dialog", on: { click: () => o.remove() } }, el("img", { src: u, alt: name || "photo" })); document.body.append(o); }
+{ const st = document.createElement("style"); st.textContent = ".ph-ov{position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:12px}.ph-ov img{max-width:100%;max-height:100%;border-radius:12px}"; document.head.append(st); }
 const shrink = f => new Promise(ok => { if (!/^image\//.test(f.type)) return ok(f); const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const s = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = im.width * s; c.height = im.height * s; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => ok(b || f), "image/jpeg", .85); }; im.onerror = () => ok(f); im.src = u; });
 
 function addWork(type) {
@@ -1055,7 +1072,8 @@ let rec = null;
 function mic(btn, box) { const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return toast("Voice typing isn't available in this browser"); if (rec) { rec.stop(); return; }
   rec = new R(); rec.lang = "en-US"; rec.interimResults = true; btn.classList.add("on"); rec.onresult = e => { box.value = [...e.results].map(r => r[0].transcript).join(" "); }; rec.onend = () => { btn.classList.remove("on"); rec = null; }; rec.start(); }
 function paint() { if (view === "coach") V.coach(); }
-async function thumbs(t, box) { if (!t.id || !t.att) return; const f = await IDB.get("t" + t.id); if (!f) return; f.forEach(x => { if (/^image\//.test(x.type) || /\.jpe?g|\.png/i.test(x.name)) { const u = URL.createObjectURL(x.blob); box.append(el("img", { src: u, alt: x.name, on: { click: () => window.open(u, "_blank") } })); } else box.append(el("span", { className: "sp-chip" }, "📄 " + x.name)); }); }
+async function thumbs(t, box) { if (!t.id || !t.att) return; const k = "t" + t.id; const f = await IDB.get(k); if (!f) return; if (THUMBS.k !== k) { freeThumbs(); THUMBS.k = k; }
+  let i = 0; f.forEach(x => { if (/^image\//.test(x.type) || /\.jpe?g|\.png/i.test(x.name)) { const u = THUMBS.urls[i] || (THUMBS.urls[i] = URL.createObjectURL(x.blob)); i++; box.append(el("img", { src: u, alt: x.name, on: { click: () => viewPhoto(u, x.name) } })); } else box.append(el("span", { className: "sp-chip" }, "📄 " + x.name)); }); }
 V.coach = function () {
   if (!C.cur) { const work = S.tasks.filter(t => !t.done && (t.type === "Homework" || t.type === "Test")).sort((a, b) => a.d.localeCompare(b.d));
     return show("Coach", [coachCard(), el("h2", null, "Your homework & tests"), work.length ? el("div", { className: "list" }, work.map(t => el("div", { className: "card sp-item" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, t.t), el("div", { className: "sp-mu" }, `${t.type} · ${t.s} · ${daysTo(t.d) < 0 ? "past" : daysTo(t.d) === 0 ? "today" : "in " + daysTo(t.d) + "d"}${t.att ? " · 📎" : ""}`)), t.type === "Test" ? el("button", { className: "sp-btn sm", on: { click: () => prep(t.id) } }, "Prep plan") : el("button", { className: "sp-btn sm", on: { click: () => coach(t) } }, "Coach me")))) : el("p", { className: "sp-mu" }, "Nothing yet. Snap your next homework and I'll coach you through it.")]); }
