@@ -485,7 +485,7 @@ const V = {
   },
   path() {
     const mine = CAREERS.map(c => [c, c.t.filter(t => S.interests.includes(t)).length]).sort((a, b) => b[1] - a[1]);
-    show("Path", [el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, pathSteps(S.grade).map(s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
+    show("Path", [window.CLASSPATH ? el("div", { className: "card" }, el("h3", null, "My classes: Frisco ISD to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, pathSteps(S.grade).map(s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
       el("h2", null, "Careers that fit you"), el("div", { className: "list" }, mine.slice(0, 6).map(([c]) => el("div", { className: "card" }, el("h3", null, c.n), el("p", { className: "mu" }, c.path), el("p", null, c.tip), el("div", { className: "row", style: "margin-top:6px" }, c.s.filter(SK).map(id => el("button", { className: "chip", on: { click: () => startQuest(SK(id).w, id) } }, SK(id).n + " · " + Math.round(st(id).m * 100) + "%")))))),
       el("h2", null, "Go deeper (free)"), el("div", { className: "card" }, APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
   },
@@ -911,7 +911,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script><script src="/learn-hub/kidkit.js"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script><script src="/learn-hub/kidkit.js"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
