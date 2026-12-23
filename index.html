@@ -65,7 +65,7 @@ input.in{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--ln
 .teach .t{display:block;color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .teach ol{margin:6px 0 0;padding-left:20px}.teach li{margin:4px 0}
 svg.pic{width:100%;max-height:190px;display:block;margin:10px 0;background:#f6f7fb;border-radius:12px}
-.toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);color:var(--tx);font-weight:600;padding:10px 16px;border-radius:12px;z-index:9;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;transform:translateX(-50%);background:var(--s2);border:1px solid var(--ln);color:var(--tx);font-weight:600;padding:10px 16px;border-radius:12px;z-index:9;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px;color:var(--mu)}
 textarea,select,input.t{width:100%;border:1px solid var(--ln);background:var(--s2);border-radius:12px;padding:10px 12px;min-height:46px}
@@ -228,7 +228,7 @@ const fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d) || 1; 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nz = v => v < 0 ? "(" + v + ")" : String(v);
 function el(t, a, ...k) { const e = document.createElement(t); if (a) for (const x in a) { if (x === "on") for (const ev in a.on) e.addEventListener(ev, a.on[ev]); else if (x === "html") e.innerHTML = a.html; else if (x in e && x !== "style") e[x] = a[x]; else e.setAttribute(x, a[x]); } for (const c of k.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); return e; }
-function toast(t) { const d = el("div", { className: "toast", role: "status" }, t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
+function toast(t) { document.querySelectorAll(".toast,.mw-toast").forEach(x => x.remove()); const d = el("div", { className: "toast", role: "status" }, t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
 function closeChoices(right, n) { const s = new Set([String(right)]); let g = 0; while (s.size < n && g++ < 60) { const v = typeof right === "number" ? right + pick([-3, -2, -1, 1, 2, 3, 10, -10, 5]) * (Math.abs(right) > 40 ? R(1, 3) : 1) : null; if (v !== null) s.add(String(v)); } return shuf([...s]); }
 
 /* ===== themes from her interests ===== */
@@ -458,7 +458,7 @@ function timerCard() {
 /* ===== screens ===== */
 const NAV = [["today", "today", "Today"], ["practice", "play", "Practice"], ["planner", "plan", "Planner"], ["path", "path", "Path"], ["me", "me", "Me"]];
 let view = "today";
-function show(title, kids) { $("#ttl").textContent = title; $("#main").replaceChildren(...kids.filter(Boolean)); scrollTo(0, 0); paintTop(); }
+function show(title, kids) { document.querySelectorAll(".toast").forEach(x => x.remove()); $("#ttl").textContent = title; $("#main").replaceChildren(...kids.filter(Boolean)); scrollTo(0, 0); paintTop(); }
 function go(v, back) { if (G) G = null; if (!back && v !== view && v !== "today") try { history.pushState({ v }, ""); } catch (e) {} view = v; document.querySelectorAll("nav button").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); (V[v] || V.today)(); }
 addEventListener("popstate", () => { const d = $("#dlg"); if (d.open) d.close(); go("today", 1); });
 function paintTop() { $("#xp").textContent = S.xp; $("#streak").textContent = streakN(); }
@@ -495,7 +495,7 @@ const V = {
     const chipSet = (arr, opts, cls) => el("div", { className: "row" }, opts.map(o => { const A = Array.isArray(o), v = A ? o[0] : o, b = el("button", { className: "chip " + (cls || ""), "aria-pressed": String(arr.includes(v)) }, A ? o[1] : o); b.onclick = () => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); b.setAttribute("aria-pressed", String(i < 0)); save(); }; return b; }));
     const custom = el("input", { className: "t", placeholder: "Add your own…", style: "flex:1;min-width:0" });
     show("Me", [
-      el("div", { className: "card" }, el("h3", null, "Interests"), el("p", { className: "mu" }, "Shapes your word problems and career matches."), chipSet(S.interests, ints.concat(S.interests.filter(x => !ints.includes(x)))), el("div", { className: "row", style: "margin-top:10px;flex-wrap:nowrap" }, custom, el("button", { className: "btn s", on: { click: () => { const v = custom.value.trim(); if (!v) { toast("Type an interest first"); custom.focus(); return; } if (v && !S.interests.includes(v)) { S.interests.push(v); save(); V.me(); } } } }, "Add"))),
+      el("div", { className: "card" }, el("h3", null, "Interests"), el("p", { className: "mu" }, S.interests.length ? "Shapes your word problems and career matches." : "Start here: tap a few things you like. They shape your word problems and career matches."), chipSet(S.interests, ints.concat(S.interests.filter(x => !ints.includes(x)))), el("div", { className: "row", style: "margin-top:10px;flex-wrap:nowrap" }, custom, el("button", { className: "btn s", on: { click: () => { const v = custom.value.trim(); if (!v) { toast("Type an interest first"); custom.focus(); return; } if (v && !S.interests.includes(v)) { S.interests.push(v); save(); V.me(); } } } }, "Add"))),
       el("h2", null, "What feels hard"), el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "Flagged topics get more practice, an easier start and slower explanations."), chipSet(S.hard, [["math", "Math overall"], ["geo", "Geometry"], ["eng", "English"], ["sci", "Science"]].concat(MATH.map(s => [s.id, s.n])), "bad"), el("label", null, "Anything else (stays on this phone)"), el("textarea", { rows: 2, value: S.notes, on: { change: e => { S.notes = e.target.value; save(); } } })),
       el("h2", null, "How I learn best"), el("div", { className: "card" }, chipSet(S.styles, [["picture", "Visuals"], ["steps", "Step by step"], ["story", "Real-world examples"], ["hint", "Just a hint"]]), el("p", { className: "mu" }, "The mentor also tracks which explanation actually works for you and adapts on its own.")),
       el("h2", null, "Progress"), el("div", { className: "card" }, SKILLS.filter(s => st(s.id).r + st(s.id).w).length ? SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => el("div", { className: "skill" }, el("span", null, s.n + " · L" + st(s.id).l), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))) : el("p", { className: "mu", style: "margin:0" }, "Finish a run to see progress."), el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: shareProgress } }, ico("share"), "Share with parent"), el("button", { className: "btn s", on: { click: backup } }, "Backup"))),
@@ -519,7 +519,7 @@ function addGrade() {
 }
 function setup() {
   const n = el("input", { className: "t", placeholder: "Your name", maxLength: 20 }), g = el("select", null, [8, 9, 10, 11, 12, 13].map(x => el("option", { value: x, selected: x === APP.grade }, x === 13 ? "College" : "Grade " + x)));
-  show(APP.name, [el("div", { className: "hero su" }, el("h3", { style: "font-size:22px" }, APP.tagline), el("p", { className: "mu" }, "Planner, focus timer, adaptive practice that learns how you learn, and a path from now to your first job. Everything stays on this device."), el("label", null, "Name"), n, el("label", null, "Grade"), g, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { S.name = (n.value.trim() || "there").slice(0, 20); S.grade = +g.value; save(); go("me"); toast("Pick your interests and anything that feels hard"); } } }, "Get started", ico("arrow"))))]);
+  show(APP.name, [el("div", { className: "hero su" }, el("h3", { style: "font-size:22px" }, APP.tagline), el("p", { className: "mu" }, "Planner, focus timer, adaptive practice that learns how you learn, and a path from now to your first job. Everything stays on this device."), el("label", null, "Name"), n, el("label", null, "Grade"), g, el("div", { className: "row", style: "margin-top:16px" }, el("button", { className: "btn", on: { click: () => { S.name = (n.value.trim() || "there").slice(0, 20); S.grade = +g.value; save(); go("me"); } } }, "Get started", ico("arrow"))))]);
 }
 function shareProgress() {
   const done = SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => `• ${s.n}: ${Math.round(st(s.id).m * 100)}% (L${st(s.id).l})`);
@@ -803,7 +803,7 @@ let M; try { M = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { M = {
 M.done = M.done || {}; M.asks = M.asks || []; M.kind = M.kind || "learn";
 const saveM = () => { try { localStorage.setItem(LS, JSON.stringify(M)); } catch (e) {} };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function toast(t) { const d = document.createElement("div"); d.className = "mw-toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); }
+function toast(t) { document.querySelectorAll(".toast,.mw-toast").forEach(x => x.remove()); const d = document.createElement("div"); d.className = "mw-toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); }
 
 /* ---------- parent rules ---------- */
 const SAFE_SITES = ["khanacademy.org", "britannica.com", "ck12.org", "pbslearningmedia.org", "nasa.gov", "si.edu", "nationalgeographic.com"];
