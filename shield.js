@@ -9,7 +9,7 @@
    6. Log: every send or block is kept on this device (last 50), so a parent can see what left. */
 (function () {
   "use strict";
-  var ALLOW = ["text.pollinations.ai"];
+  var ALLOW = ["text.pollinations.ai", "en.wikipedia.org"];
   var LOGKEY = "shield.log";
   var priv = [];   // [{real, as}] in memory only
 

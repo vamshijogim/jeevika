@@ -1097,7 +1097,7 @@ V.coach = function () {
   thumbs(t, th); const last = chat.lastElementChild; if (last) setTimeout(() => last.scrollIntoView({ block: "center", behavior: "smooth" }), 60); };
 
 /* ---------- Test prep: plan to the test day + mock test ---------- */
-if (window.KK) KK.init({ app: "jeevika", skin: "sparkle", name: S.name || "", grade: S.grade || 9 });
+if (window.KK) KK.init({ app: "jeevika", skin: "sparkle", name: S.name || "", grade: S.grade || 9, ladder: LADDER });
 function prep(id) { C.prep = id; go("prep"); }
 V.prep = function () { const t = S.tasks.find(x => x.id === C.prep); if (!t) return go("coach");
   const K = window.KK, isM = K && K.isMath ? K.isMath(t.s + " " + t.t) : true, CL = K && K.classes ? K.classes() : null, gr = (CL && CL.grade) || S.grade || 9;
@@ -1273,6 +1273,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="arcx.js"></script>
+<script src="/learn-hub/kidstudy.js?v=1"></script><script src="arcx.js"></script>
 </body>
 </html>
