@@ -140,7 +140,7 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 .sp-lv.now .sp-node:not(.done) .sp-dot{animation:sppulse 1.8s ease-in-out infinite}
 @keyframes sppulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 25%,transparent)}}
 /* coach session */
-.sp-back{border:0;background:none;color:#ff8fc8;font:700 14px "Nunito",sans-serif;padding:6px 0;cursor:pointer}
+.sp-back{border:0;background:none;color:#ff8fc8;font:700 15px "Nunito",sans-serif;padding:11px 12px 11px 0;min-height:44px;cursor:pointer}
 .sp-prob{padding:16px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid var(--ln)}
 .sp-eq{font:600 24px "Fredoka",sans-serif;color:#fff;letter-spacing:.02em}
 .sp-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sp-thumbs img{height:96px;border-radius:12px;border:1px solid var(--ln);cursor:zoom-in}
@@ -947,7 +947,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js?v=20261223h"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223h"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=9"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js?v=20261223i"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223i"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=10"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
@@ -1088,7 +1088,7 @@ async function aiGo(mode, msg) { const t = C.cur;
   if (!r) { C.mode = "gen"; if (mode === "start") genStart(t); else if (mode === "reply") { C.g = Math.min(C.g + 1, GEN.length - 1); say(GEN[C.g]); } else say(GNUDGE[C.nu++ % GNUDGE.length]); return paint(); }
   say(r.say, r.solved ? { cls: "win" } : undefined); if (r.solved && !C.won) { C.won = 1; xp(25, "for solving it yourself"); burst(); } paint(); }
 function win(v) { say(`🎉 YES! ${C.eq0.v} = ${nf(v)} is right, and YOU solved it. Proof: put ${nf(v)} back in, and both sides of ${C.cur.prob} come out the same. That's how you check any equation on a test.`, { cls: "win" }); xp(25, "for solving it yourself"); burst(); C.mode = "won"; }
-function reply(raw) { const v = raw.trim(); if (!v) return; const why = window.MW && MW.check ? MW.check(v) : "";
+function reply(raw) { const v = raw.trim(); if (!v) { toast("Type your step first, or tap the microphone ✏️"); return; } const why = window.MW && MW.check ? MW.check(v) : "";
   C.log.push({ w: "me", t: v });
   if (why === "hurt") { say("You matter, and you don't have to handle this alone. Please talk to Dad or Mom right now. You can also call or text 988 any time, day or night."); return paint(); }
   if (why === "bad") { say("That one is a talk with Dad or Mom, so I can't help with it here. Let's get back to the homework."); return paint(); }
@@ -1308,6 +1308,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/learn-hub/kidstudy.js?v=5"></script><script src="arcx.js"></script>
+<script src="/learn-hub/kidstudy.js?v=6"></script><script src="arcx.js"></script>
 </body>
 </html>
