@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Arc">
-<meta name="theme-color" content="#150a22">
+<meta name="theme-color" content="#f5f5f7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -187,6 +187,11 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 </style>
 </head>
 <body>
+<script>/* Parent view only: this appears when the page was opened from the family hub on a parent's device (the hub adds #hub). Never shown otherwise. */
+(function () { try { if (location.hash === '#hub') { sessionStorage.setItem('hub', '1'); history.replaceState(null, '', location.pathname + location.search); } if (!sessionStorage.getItem('hub')) return; } catch (e) { return; }
+  var a = document.createElement('a'); a.className = 'hubb'; a.href = '../mana-illu/'; a.textContent = '\u2039 Mana Illu'; document.body.prepend(a);
+  a.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); location.href = '../mana-illu/'; }, true); })();</script>
+
 <div class="top"><h1 id="ttl">Arc</h1><span class="stat" title="Day streak"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.7-2.6 1.5-3.4C10 10 11 10 11 8.5 11 6.5 12 5 12 3z"/></svg><span id="streak">0</span></span><span class="stat" title="XP"><span id="xp">0</span> XP</span></div>
 <main id="main"></main>
 <nav id="nav"></nav>
@@ -194,7 +199,7 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 <script src="shield.js"></script>
 <script>
 "use strict";
-const APP = {"key": "arc1", "name": "Arc", "grade": 9, "interests": ["Roblox", "Medicine"], "tagline": "Your study HQ. Plan it, practice it, level up.", "links": [["Khan Academy · Algebra", "https://www.khanacademy.org/math/algebra"], ["Khan Academy · Geometry", "https://www.khanacademy.org/math/geometry"], ["Khan Academy · Biology", "https://www.khanacademy.org/science/biology"], ["Desmos graphing calculator", "https://www.desmos.com/calculator"], ["Roblox Studio for learning", "https://create.roblox.com/docs/education"], ["Code.org", "https://code.org/"], ["HOSA (future health pros)", "https://www.hosa.org/"], ["BigFuture careers", "https://bigfuture.collegeboard.org/careers"]]};
+const APP = {"key": "arc1", "name": "Arc", "grade": 9, "interests": ["Roblox", "Medicine"], "tagline": "Your study HQ. Plan it, practice it, level up.", "links": [["HOSA (future health pros)", "https://www.hosa.org/"], ["BigFuture careers", "https://bigfuture.collegeboard.org/careers"]]};
 /* ===== storage ===== */
 const KEY = APP.key;
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -323,7 +328,21 @@ const wIcon = w => el("span", { className: "ico " + WICO[w][1] }, ico(WICO[w][0]
 const TIERS = ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Master"];
 function rank() { const step = 150, n = Math.floor(S.xp / step), t = Math.min(TIERS.length - 1, Math.floor(n / 3)), d = t === TIERS.length - 1 ? "" : " " + ["III", "II", "I"][n % 3]; return { name: TIERS[t] + d, pct: Math.round((S.xp % step) / step * 100), next: step - S.xp % step }; }
 const ACCENTS = [["#8b7bff", 0], ["#22d3ee", 0], ["#f472b6", 300], ["#34d399", 600], ["#fbbf24", 1000], ["#f97316", 1500]];
-function applyAccent() { document.documentElement.style.setProperty("--ac", S.accent); document.documentElement.style.setProperty("--acs", S.accent + "29"); }
+const DEEP={"#7dd3fc":"#0064cc","#8b7bff":"#6d4aff","#f472b6":"#d61f74","#34d399":"#0a7d4f","#fbbf24":"#8f5200","#f97316":"#c2410c","#22d3ee":"#0b7a93"},deep=c=>DEEP[c]||c;
+/* Graph maker: type a rule, move a and b, watch the line move. All on this device. */
+function graphMaker() {
+  const d = document.createElement("dialog"); d.className = "gm"; let a = 1, b = 0, k = "line";
+  const R = { line: ["Line: y = ax + b", (x) => a * x + b, () => `y = ${n1(a)}x ${b < 0 ? "− " + n1(-b) : "+ " + n1(b)}`, "a tilts the line. b slides it up or down."], para: ["Parabola: y = ax² + b", (x) => a * x * x + b, () => `y = ${n1(a)}x² ${b < 0 ? "− " + n1(-b) : "+ " + n1(b)}`, "A bigger a makes it narrow. A negative a flips it over."], grow: ["Growth: y = 2^(ax) + b", (x) => Math.pow(2, a * x) + b, () => `y = 2^(${n1(a)}x) ${b < 0 ? "− " + n1(-b) : "+ " + n1(b)}`, "It starts slow, then shoots up. That is exponential growth."], abs: ["V shape: y = a|x| + b", (x) => a * Math.abs(x) + b, () => `y = ${n1(a)}|x| ${b < 0 ? "− " + n1(-b) : "+ " + n1(b)}`, "Both sides climb at the same speed."] };
+  const n1 = v => String(Math.round(v * 10) / 10), X = x => 160 + x * 26, Y = y => 160 - y * 26;
+  const draw = () => { let p = "", pen = 0; for (let x = -6; x <= 6.001; x += .05) { const y = R[k][1](x); if (Math.abs(y) > 9) { pen = 0; continue; } p += (pen ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); pen = 1; }
+    let g = ""; for (let i = -6; i <= 6; i++) g += `<path d="M${X(i)} 0V320M0 ${Y(i)}H320" stroke="${i ? "#e4e4ea" : "#8a8a92"}" stroke-width="${i ? 1 : 1.6}"/>` + (i && i % 2 === 0 ? `<text x="${X(i)}" y="174" font-size="11" text-anchor="middle" fill="#63636a">${i}</text><text x="154" y="${Y(i) + 4}" font-size="11" text-anchor="end" fill="#63636a">${i}</text>` : "");
+    d.querySelector("svg").innerHTML = g + `<path d="${p}" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue("--ac")}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; d.querySelector(".gm-f").textContent = R[k][2](); d.querySelector(".gm-t").textContent = R[k][3]; d.querySelectorAll("[data-k]").forEach(e => e.setAttribute("aria-pressed", e.dataset.k === k)); };
+  d.innerHTML = `<div style="display:flex;align-items:center;gap:12px"><h3 style="flex:1;font-size:22px">Graph maker</h3><button class="btn s gm-x" aria-label="Close">Close</button></div><div class="row" style="margin:12px 0">${Object.keys(R).map(x => `<button class="chip" data-k="${x}">${R[x][0].split(":")[0]}</button>`).join("")}</div><div class="gm-f" aria-live="polite"></div><svg viewBox="0 0 320 320" role="img" aria-label="Graph"></svg><label>a <input type="range" min="-3" max="3" step="0.1" value="1" data-r="a"></label><label>b <input type="range" min="-5" max="5" step="0.5" value="0" data-r="b"></label><p class="mu gm-t"></p>`;
+  d.addEventListener("input", e => { const r = e.target.dataset.r; if (r === "a") a = +e.target.value; if (r === "b") b = +e.target.value; draw(); });
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest(".gm-x")) return d.close(); const c = e.target.closest("[data-k]"); if (c) { k = c.dataset.k; draw(); } }); d.addEventListener("close", () => d.remove());
+  document.body.append(d); draw(); d.showModal();
+}
+function applyAccent() { const c = deep(S.accent); document.documentElement.style.setProperty("--ac", c); document.documentElement.style.setProperty("--acs", c + "17"); }
 
 /* ===== the quest ===== */
 const LEN = 8;
@@ -489,7 +508,7 @@ const V = {
     const mine = CAREERS.map(c => [c, c.t.filter(t => S.interests.includes(t)).length]).sort((a, b) => b[1] - a[1]);
     show("Path", [window.CLASSPATH ? el("div", { className: "card", style: "margin-bottom:12px" }, el("h3", null, "My classes: Frisco ISD to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, ((L, R) => { const i = L.findIndex(s => s.state === "now"), a = L.slice(0, i + 2), b = L.slice(i + 2); return a.map(R).concat(b.length ? el("details", { className: "sp-more" }, el("summary", null, "See the later steps (" + b.length + ")"), b.map(R)) : []); })(pathSteps(S.grade), s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
       el("h2", null, "Careers that fit you"), el("div", { className: "list" }, mine.slice(0, 6).map(([c]) => el("div", { className: "card" }, el("h3", null, c.n), el("p", { className: "mu" }, c.path), el("p", null, c.tip), el("div", { className: "row", style: "margin-top:6px" }, c.s.filter(SK).map(id => el("button", { className: "chip", on: { click: () => startQuest(SK(id).w, id) } }, SK(id).n + " · " + Math.round(st(id).m * 100) + "%")))))),
-      el("h2", null, "Go deeper (free)"), el("div", { className: "card" }, APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
+      el("h2", null, "Go deeper"), el("div", { className: "card" }, [["Algebra lessons", () => KS.library()], ["Geometry lessons", () => KS.library()], ["Biology lesson on any topic", () => KS.learn()], ["Graph maker", graphMaker]].map(([t, f]) => el("button", { className: "item gd", on: { click: f } }, el("span", { style: "flex:1" }, t), ico("arrow"))), APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
   },
   me() {
     const ints = Object.keys(THEMES).concat(["Math", "Science", "Writing", "Helping people"]);
@@ -500,7 +519,7 @@ const V = {
       el("h2", null, "What feels hard"), el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "Flagged topics get more practice, an easier start and slower explanations."), chipSet(S.hard, [["math", "Math overall"], ["geo", "Geometry"], ["eng", "English"], ["sci", "Science"]].concat(MATH.map(s => [s.id, s.n])), "bad"), el("label", null, "Anything else (stays on this phone)"), el("textarea", { rows: 2, value: S.notes, on: { change: e => { S.notes = e.target.value; save(); } } })),
       el("h2", null, "How I learn best"), el("div", { className: "card" }, chipSet(S.styles, [["picture", "Visuals"], ["steps", "Step by step"], ["story", "Real-world examples"], ["hint", "Just a hint"]]), el("p", { className: "mu" }, "The mentor also tracks which explanation actually works for you and adapts on its own.")),
       el("h2", null, "Progress"), el("div", { className: "card" }, SKILLS.filter(s => st(s.id).r + st(s.id).w).length ? SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => el("div", { className: "skill" }, el("span", null, s.n + " · L" + st(s.id).l), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))) : el("p", { className: "mu", style: "margin:0" }, "Finish a run to see progress."), el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: shareProgress } }, ico("share"), "Share with parent"), el("button", { className: "btn s", on: { click: backup } }, "Backup"))),
-      el("h2", null, "Accent color"), el("div", { className: "card row" }, ACCENTS.map(([c, need]) => { const ok = S.xp >= need; return el("button", { className: "sw", title: ok ? c : `Unlocks at ${need} XP`, style: `background:${c};opacity:${ok ? 1 : .25};outline:${S.accent === c ? "2px solid #fff" : "0"}`, on: { click: () => { if (!ok) return toast(`Unlocks at ${need} XP`); S.accent = c; applyAccent(); save(); V.me(); } } }); }), el("span", { className: "mu" }, "More unlock as you rank up")),
+      el("h2", null, "Accent color"), el("div", { className: "card row" }, ACCENTS.map(([c, need]) => { const ok = S.xp >= need; return el("button", { className: "sw", title: ok ? c : `Unlocks at ${need} XP`, style: `background:${deep(c)};opacity:${ok ? 1 : .25};outline:${S.accent === c ? "3px solid " + deep(c) : "0"}`, on: { click: () => { if (!ok) return toast(`Unlocks at ${need} XP`); S.accent = c; applyAccent(); save(); V.me(); } } }); }), el("span", { className: "mu" }, "More unlock as you rank up")),
       el("h2", null, "Profile"), el("div", { className: "card" }, el("label", { style: "margin-top:0" }, "Name"), el("input", { className: "t", value: S.name, on: { change: e => { S.name = e.target.value.trim().slice(0, 20); save(); } } }), el("label", null, "Grade"), el("select", { on: { change: e => { S.grade = +e.target.value; save(); } } }, [8, 9, 10, 11, 12, 13].map(g => el("option", { value: g, selected: S.grade === g }, g === 13 ? "College" : "Grade " + g))))
     ]);
   }
@@ -786,7 +805,8 @@ go("today", 1);
 .mw-ask{border-top:1px solid var(--ln);margin-top:12px;padding-top:12px}
 .mw-note{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.45}
 .mw-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--s3);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;z-index:99;max-width:90vw;font-size:14px}
-/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#ff5fa2;--acs:rgba(255,95,162,.16);--r:18px}body{background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#main>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:36px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#main{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#main{column-count:2;column-gap:28px}#main>*{break-inside:avoid}#main>h2{break-after:avoid}#main>.card,#main>.list,#main>section,#main>div{margin-bottom:14px}}@media(min-width:1700px){#main{column-count:3}}@media(min-width:1200px){#main>.sp-hero,#main>.sp-coach{column-span:all}}/* /APPLE-LAYER */</style>
+/* APPLE-LAYER v1 */:root{--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--s3:#3a3a3c;--ln:rgba(255,255,255,.09);--tx:#f5f5f7;--mu:#a1a1a6;--ac:#ff5fa2;--acs:rgba(255,95,162,.16);--r:18px}body{background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}h1,h2,h3{letter-spacing:-.02em}#main>h2{font-size:22px;font-weight:700;margin:26px 2px 10px;text-transform:none;letter-spacing:-.02em;color:var(--tx)}.card{background:var(--s1);border:0;border-radius:18px;box-shadow:none}.btn{border-radius:980px}input,textarea,select{border-radius:12px}nav#nav{background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-color:rgba(255,255,255,.08)}nav#nav button[aria-current=page],nav#nav button[aria-current]{color:var(--tx)}nav#nav button[aria-current=page] svg.i{color:var(--ac)}@media(min-width:900px){body{padding:64px 0 40px!important}nav#nav{top:0!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:52px;flex-direction:row!important;justify-content:center;align-items:center;gap:6px!important;padding:0 24px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}nav#nav button{flex:none!important;flex-direction:row!important;min-height:36px!important;padding:0 16px!important;border-radius:980px!important;font-size:14px!important;gap:7px!important}nav#nav button:hover{background:rgba(255,255,255,.07)}nav#nav button[aria-current=page],nav#nav button[aria-current]{background:rgba(255,255,255,.12)}nav#nav button svg.i{width:17px;height:17px}#main{max-width:1440px!important;padding:8px 40px 24px!important}}@media(min-width:1200px){#main{column-count:2;column-gap:28px}#main>*{break-inside:avoid}#main>h2{break-after:avoid}#main>.card,#main>.list,#main>section,#main>div{margin-bottom:14px}}@media(min-width:1700px){#main{column-count:3}}@media(min-width:1200px){#main>.sp-hero,#main>.sp-coach{column-span:all}}/* /APPLE-LAYER */</style>
+<link rel="stylesheet" href="look.css?v=1">
 <script>
 /* Mentor card, Ask your mentor, and parent rules (safe sites only). Same code in Vibha and Arc. */
 (() => {
@@ -806,10 +826,10 @@ const CFG = {
   const C = ["How do rockets reach space?", "How does a video game get made?", "Why is the ocean salty?", "How do vaccines train the body?", "What makes music sound happy or sad?", "How does a phone camera work?", "How do bridges stay up?", "What causes the seasons?", "How do bees make honey?", "How does AI learn from examples?"];
   const M = pk === "Geometry" ? G : A, m = M[n % M.length], b = B[n % B.length], q = C[n % C.length];
   return [
-   { t: (pk || "Math") + ": " + m, sub: "One Khan Academy lesson + practice", u: K(m) },
+   { t: (pk || "Math") + ": " + m, sub: "One lesson with moving pictures, then practice", u: K(m) },
    { t: "Biology: " + b, sub: "Watch one lesson, then explain it in 3 sentences", u: K(b) },
    { t: H[n % H.length], sub: "Habit of the week" },
-   { t: "Curious: " + q, sub: "15 minutes on safe sites", u: "https://www.google.com/search?safe=active&q="+encodeURIComponent(q+" (site:khanacademy.org OR site:britannica.com OR site:nasa.gov OR site:si.edu OR site:nationalgeographic.com)") }];
+   { t: "Curious: " + q, sub: "15 minutes of exploring", u: "https://www.google.com/search?safe=active&q="+encodeURIComponent(q+" (site:khanacademy.org OR site:britannica.com OR site:nasa.gov OR site:si.edu OR site:nationalgeographic.com)") }];
  }
 };
 const LS = "mw.v1." + CFG.name;
@@ -839,7 +859,7 @@ function safeUrl(u) {
   const h = x.hostname.replace(/^www\./, "");
   if (h === "youtube.com" && x.pathname === "/results") return safeSearch(x.searchParams.get("search_query") || "", "youtube.com");
   if (h === "google.com" && x.pathname === "/search") { x.searchParams.set("safe", "active"); return x.href; }
-  return okHost(h) ? x.href : null;
+  return okHost(h) || (window.NOLINKS && NOLINKS.official && NOLINKS.official(x.href)) ? x.href : null;
 }
 function safeSearch(q, only) {
   const sites = only ? "site:" + only : "(" + SAFE_SITES.map(s => "site:" + s).join(" OR ") + ")";
@@ -851,6 +871,7 @@ window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return n
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
   const raw = a.getAttribute("href") || ""; if (!raw || raw[0] === "#" || /^javascript:/i.test(raw)) return;
+  if (/^https?:/i.test(raw) && !/github\.(io|com)/i.test(raw) && window.NOLINKS && !NOLINKS.official(a.href)) return; /* study links: nolinks.js opens the lesson in the app */
   const s = safeUrl(a.href); if (s === a.href) return;
   e.preventDefault(); if (s) rawOpen(s, "_blank", "noopener"); else blocked();
 }, true);
@@ -867,12 +888,12 @@ const KINDS = { learn: "Teach me a subject", curious: "I'm curious about", help:
 function steps(kind, q) {
   const k = "https://www.khanacademy.org/search?page_search_query=" + encodeURIComponent(q);
   if (kind === "learn") return [
-    { t: "Week 1: the big picture. Watch one intro lesson.", u: k },
-    { t: "Week 2: the core ideas. Read one article and write 5 key words.", u: safeSearch(q) },
-    { t: "Week 3: practice. Do one Khan Academy exercise set.", u: k },
+    { t: "Week 1: the big picture. Play one lesson.", u: k },
+    { t: "Week 2: the core ideas. Play it again and write 5 key words.", u: safeSearch(q) },
+    { t: "Week 3: practice. Do its quiz until you get them all.", u: k },
     { t: "Week 4: teach it. Explain it to the family in 2 minutes at dinner." }];
   if (kind === "curious") return [
-    { t: "Explore for 15 minutes on safe sites.", u: safeSearch(q) },
+    { t: "Explore for 15 minutes.", u: safeSearch(q) },
     { t: "Write down one question you still have." },
     { t: "Tell Dad or Mom one surprising thing you found." }];
   return [
@@ -926,7 +947,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js"></script><script src="/learn-hub/kidkit.js"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=9"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
@@ -1287,6 +1308,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/learn-hub/kidstudy.js?v=3"></script><script src="arcx.js"></script>
+<script src="/learn-hub/kidstudy.js?v=4"></script><script src="arcx.js"></script>
 </body>
 </html>
