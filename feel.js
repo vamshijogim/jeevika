@@ -37,26 +37,26 @@ const PLATE = {
 const plate = (k, add) => PLATE[k][(doy() + (add || 0)) % PLATE[k].length];
 const soakTomorrow = () => ["Lunch", "Dinner"].map(k => plate(k, 1)).find(d => /rajma|chole/i.test(d));
 
-/* stick figure poses: head, neck, spine, hip, kneeL, footL, kneeR, footR, elbowL, handL, elbowR, handR */
-const S = [100,30, 100,46, 100,68, 100,90, 93,119, 90,148, 107,119, 110,148, 86,66, 82,87, 114,66, 118,87];
+/* each move: name, what to do. To see it, she opens YouTube (the drawn figure was removed 2026-12-23: not realistic enough) */
 const MOVES = {
- march: ["March in place", "Lift your knees, swing your arms.", [100,30, 98,46, 97,68, 96,90, 96,119, 94,148, 122,98, 119,127, 114,62, 124,46, 84,64, 78,84], [100,30, 98,46, 97,68, 96,90, 122,98, 119,127, 96,119, 94,148, 84,64, 78,84, 114,62, 124,46], 700, "", [100,32, 98,48, 97,69, 96,91, 93,120, 90,148, 101,120, 99,148, 93,69, 96,88, 102,69, 105,87]],
- squat: ["Squat to a chair", "Sit back as if a chair is behind you, then stand tall.", [101,30, 98,46, 97,68, 96,90, 98,119, 95,148, 100,119, 99,148, 102,67, 104,88, 102,67, 104,88], [110,62, 101,75, 90,94, 78,112, 107,119, 95,148, 109,119, 99,148, 121,82, 141,82, 121,82, 141,82], 1500],
- wall: ["Wall push-up", "Hands on a wall. Bend your elbows, then push away.", [119,38, 113,52, 106,73, 98,95, 90,122, 82,148, 92,122, 85,148, 136,57, 158,60, 136,57, 158,60], [143,46, 135,59, 124,79, 112,99, 97,124, 82,148, 99,124, 85,148, 140,81, 158,60, 140,81, 158,60], 1500, "wall"],
- bridge: ["Glute bridge", "On your back, feet flat. Lift your hips, squeeze, lower slowly.", [38,138, 54,142, 76,144, 98,145, 122,121, 128,148, 125,121, 132,148, 74,147, 94,148, 74,147, 94,148], [38,138, 54,142, 76,133, 98,121, 126,117, 128,148, 129,117, 132,148, 74,147, 94,148, 74,147, 94,148], 1600],
- lunge: ["Step-back lunge", "Big step back, bend both knees, stand. Switch legs each time. Hold a chair if you like.", [101,30, 98,46, 97,68, 96,90, 98,119, 95,148, 100,119, 99,148, 106,66, 100,84, 106,66, 100,84], [103,46, 101,62, 100,84, 99,106, 126,119, 122,148, 88,134, 60,145, 109,82, 102,99, 109,82, 102,99], 1600, "alt"],
- plank: ["Knee plank", "Knees down, body in one straight line. Breathe slowly.", [152,99, 138,107, 114,117, 90,130, 64,146, 36,142, 66,146, 38,142, 139,127, 139,148, 141,127, 143,148], [152,101, 138,109, 114,119, 90,131, 64,146, 36,142, 66,146, 38,142, 141,129, 139,148, 143,129, 143,148], 2200],
- jack: ["Jumping jacks", "No jump? Step out one side at a time.", S, [100,30, 100,46, 100,68, 100,90, 84,117, 70,148, 116,117, 130,148, 79,36, 86,14, 121,36, 114,14], 650],
- side: ["Side step", "Step side to side with your favorite song.", [82,30, 84,46, 85,68, 86,90, 76,119, 72,148, 90,119, 88,148, 68,60, 58,44, 98,64, 108,80], [118,30, 116,46, 115,68, 114,90, 110,119, 112,148, 124,119, 128,148, 102,64, 92,80, 132,60, 142,44], 750, "", [100,33, 100,49, 100,71, 100,93, 82,120, 72,148, 118,120, 128,148, 84,64, 76,80, 116,64, 124,80]],
- punch: ["Air punches", "Stand strong. Punch forward, one arm at a time.", [100,30, 98,46, 97,68, 96,92, 88,120, 78,148, 108,120, 114,148, 118,52, 140,48, 110,64, 112,48], [100,30, 98,46, 97,68, 96,92, 88,120, 78,148, 108,120, 114,148, 110,64, 112,48, 118,52, 140,48], 520],
- cat: ["Cat and cow", "Round your back up, then let it dip. Move with your breath.", [146,122, 130,110, 104,90, 80,108, 80,147, 54,148, 83,147, 57,148, 130,129, 130,148, 133,129, 134,148], [147,96, 130,108, 104,124, 80,106, 80,147, 54,148, 83,147, 57,148, 130,128, 130,148, 133,128, 134,148], 2600],
- child: ["Rest pose", "Sit back on your heels, arms long, forehead down.", [124,140, 111,134, 90,118, 70,128, 94,146, 62,148, 96,146, 64,148, 134,143, 156,148, 136,143, 158,148], [125,141, 112,136, 90,122, 70,130, 94,146, 62,148, 96,146, 64,148, 136,144, 160,148, 138,144, 162,148], 3000],
- fold: ["Forward fold", "Soft knees. Hang down, let your head be heavy. Roll up slowly.", [101,30, 98,46, 97,68, 96,90, 98,119, 95,148, 100,119, 99,148, 102,67, 104,88, 102,67, 104,88], [124,126, 116,112, 110,92, 92,88, 98,119, 95,148, 100,119, 99,148, 116,130, 114,146, 118,130, 118,146], 3000],
- heel: ["Heel raise", "Rise up on your toes, hold for one second, lower slowly. Touch a wall for balance.", S, [100,23, 100,39, 100,61, 100,83, 94,112, 92,143, 106,112, 108,143, 86,59, 82,80, 114,59, 118,80], 1100],
- leg: ["Side leg lift", "Stand tall and lift one leg out to the side. Switch legs each time.", S, [96,30, 97,46, 98,68, 99,90, 95,119, 93,148, 121,111, 143,130, 80,64, 70,82, 112,64, 124,80], 1300, "alt"],
- twist: ["Standing twist", "Hands at your chest. Turn side to side, slowly.", [92,30, 97,46, 99,68, 100,90, 91,119, 88,148, 109,119, 112,148, 78,60, 74,46, 104,64, 84,54], [108,30, 103,46, 101,68, 100,90, 91,119, 88,148, 109,119, 112,148, 96,64, 116,54, 122,60, 126,46], 1100],
- reach: ["Reach and bend", "Arms up, lean to one side, then the other.", [90,31, 94,46, 97,68, 100,90, 93,119, 90,148, 107,119, 110,148, 74,38, 60,20, 112,28, 100,8], [110,31, 106,46, 103,68, 100,90, 93,119, 90,148, 107,119, 110,148, 88,28, 100,8, 126,38, 140,20], 2400]
+ march: ["March in place", "Lift your knees, swing your arms."],
+ squat: ["Squat to a chair", "Sit back as if a chair is behind you, then stand tall."],
+ wall: ["Wall push-up", "Hands on a wall. Bend your elbows, then push away."],
+ bridge: ["Glute bridge", "On your back, feet flat. Lift your hips, squeeze, lower slowly."],
+ lunge: ["Step-back lunge", "Big step back, bend both knees, stand. Switch legs each time. Hold a chair if you like."],
+ plank: ["Knee plank", "Knees down, body in one straight line. Breathe slowly."],
+ jack: ["Jumping jacks", "No jump? Step out one side at a time."],
+ side: ["Side step", "Step side to side with your favorite song."],
+ punch: ["Air punches", "Stand strong. Punch forward, one arm at a time."],
+ cat: ["Cat and cow", "Round your back up, then let it dip. Move with your breath."],
+ child: ["Rest pose", "Sit back on your heels, arms long, forehead down."],
+ fold: ["Forward fold", "Soft knees. Hang down, let your head be heavy. Roll up slowly."],
+ heel: ["Heel raise", "Rise up on your toes, hold for one second, lower slowly. Touch a wall for balance."],
+ leg: ["Side leg lift", "Stand tall and lift one leg out to the side. Switch legs each time."],
+ twist: ["Standing twist", "Hands at your chest. Turn side to side, slowly."],
+ reach: ["Reach and bend", "Arms up, lean to one side, then the other."]
 };
+const yt = m => "https://www.youtube.com/results?search_query=" + encodeURIComponent("how to do " + m[0].toLowerCase() + " for beginners").replace(/%20/g, "+");
 const WORK = {
  strong: { n: "Strong", d: "Squats, wall pushes and bridges.", w: 30, r: 12, m: ["march","squat","wall","bridge","lunge","plank","squat","wall","bridge","lunge","plank","reach"] },
  dance:  { n: "Dance", d: "Put on 2 songs and go.", w: 35, r: 10, m: ["march","side","jack","punch","side","march","jack","punch","side","march","reach"] },
@@ -68,19 +68,7 @@ const NEWM = ["heel", "leg", "twist"], lvl = () => Math.min(3, Math.floor((F().d
 const plan = k => { const w = WORK[k]; if (!w || k === "calm") return w; const m = w.m.slice(); m.splice(-1, 0, ...NEWM.slice(0, lvl())); return Object.assign({}, w, { m }); };
 const mins = k => Math.round((plan(k).m.length * (WORK[k].w + WORK[k].r)) / 60);
 
-const svg = (id) => `<svg id="${id}" class="fl-fig" viewBox="20 0 160 158" role="img" aria-label="Moving figure showing the exercise"><line x1="24" y1="153" x2="176" y2="153" class="fl-floor"/><line class="fl-wall" x1="163" y1="16" x2="163" y2="153"/><path class="fl-b"/><path class="fl-a"/><circle class="fl-h" r="11"/></svg>`;
-function draw(el, m, t, n) {
-  let A = m[2], B = m[3], C = m[6], q = t; if (C) { if (t < .5) { B = C; q = t * 2; } else { A = C; q = t * 2 - 1; } }
-  let p = A.map((v, i) => v + (B[i] - v) * q); if (m[5] === "alt" && n % 2) p = p.slice(0, 8).concat(p.slice(12, 16), p.slice(8, 12), p.slice(16));
-  const g = i => p[i * 2].toFixed(1) + " " + p[i * 2 + 1].toFixed(1);
-  const cx = 2 * p[4] - (p[2] + p[6]) / 2, cy = 2 * p[5] - (p[3] + p[7]) / 2;
-  el.querySelector(".fl-b").setAttribute("d", `M${g(3)} L${g(4)} L${g(5)} M${g(1)} L${g(8)} L${g(9)}`);
-  el.querySelector(".fl-a").setAttribute("d", `M${g(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${g(3)} L${g(6)} L${g(7)} M${g(1)} L${g(10)} L${g(11)}`);
-  const h = el.querySelector(".fl-h"); h.setAttribute("cx", p[0]); h.setAttribute("cy", p[1] - 2);
-  el.querySelector(".fl-wall").style.display = m[5] === "wall" ? "" : "none";
-}
-const ease = x => (1 - Math.cos(x * Math.PI * 2)) / 2, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-
+const ring = `<div class="fl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" class="r" id="flRing" pathLength="100"/></svg><div class="fl-time" id="flTime"></div></div>`;
 /* a human voice for the coach and the food ideas (recorded clips in voice/, the device voice only if a clip is missing) */
 const vkey = t => { let a = 0x811c9dc5, b = 0x1000193; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2246822519) >>> 0; } return ("0000000" + a.toString(16)).slice(-8) + ("0000000" + b.toString(16)).slice(-8); };
 const VBASE = new URL("voice/", (document.currentScript || {}).src || location.href).href, LNG = { ready: "Get ready.", rest: "Rest. Next up.", end: "Done. That counts. Nice work. Drink some water." };
@@ -114,7 +102,7 @@ function beep(f) { if (mute()) return; try { AC = AC || new (window.AudioContext
 function start(k) {
   if (P) return; const w = plan(k); if (!w) return; quiet();
   const d = document.createElement("dialog"); d.className = "fl-dlg"; d.setAttribute("aria-label", w.n);
-  d.innerHTML = `<div class="fl-top"><b>${w.n}</b><button class="fl-snd" id="flSnd"></button><button class="fl-x" aria-label="Close workout">×</button></div><div class="fl-seg">${w.m.map(() => "<i></i>").join("")}</div>${svg("flFig")}<div class="fl-lab" id="flLab" aria-live="polite"></div><div class="fl-name" id="flName"></div><div class="fl-cue" id="flCue"></div><div class="fl-time" id="flTime"></div><div class="fl-btns"><button class="m-btn" id="flPause">Pause</button><button class="m-btn alt" id="flSkip">Skip</button></div><div class="fl-safe">Pain or dizzy? Stop, sit and drink water.</div>`;
+  d.innerHTML = `<div class="fl-top"><b>${w.n}</b><button class="fl-snd" id="flSnd"></button><button class="fl-x" aria-label="Close workout">×</button></div><div class="fl-seg">${w.m.map(() => "<i></i>").join("")}</div>${ring}<div class="fl-lab" id="flLab" aria-live="polite"></div><div class="fl-name" id="flName"></div><div class="fl-cue" id="flCue"></div><a class="fl-yt" id="flYt" target="_blank" rel="noopener">See it on YouTube ↗</a><div class="fl-btns"><button class="m-btn" id="flPause">Pause</button><button class="m-btn alt" id="flSkip">Skip</button></div><div class="fl-safe">Pain or dizzy? Stop, sit and drink water.</div>`;
   document.body.append(d); d.showModal();
   const snd = () => { $("flSnd").textContent = mute() ? "Sound off" : "Sound on"; $("flSnd").setAttribute("aria-pressed", String(!mute())); }; snd(); $("flSnd").onclick = () => { F().mute = mute() ? 0 : 1; if (mute()) hush(); save(); snd(); };
   P = { k, w, d, i: 0, moved: 0, rest: true, left: 5, run: true, last: performance.now(), t0: performance.now(), first: true };
@@ -123,6 +111,7 @@ function start(k) {
   awake();
   $("flPause").onclick = () => { P.run = !P.run; if (!P.run) hush(); P.last = performance.now(); $("flPause").textContent = P.run ? "Pause" : "Keep going"; };
   $("flSkip").onclick = () => { if (P.rest) { P.rest = false; P.left = P.w.w; paint(); } else next(); };
+  $("flYt").onclick = () => { if (P.run) $("flPause").click(); };
   paint(); requestAnimationFrame(loop); beep(520);
 }
 function paint() {
@@ -131,7 +120,7 @@ function paint() {
   $("flName").textContent = m[0]; $("flCue").textContent = m[1];
   P.d.classList.toggle("rest", P.rest);
   P.d.querySelectorAll(".fl-seg i").forEach((e, n) => e.className = n < P.i ? "on" : n === P.i && !P.rest ? "now" : "");
-  draw($("flFig"), m, 0, 0);
+  $("flYt").href = yt(m);
   if (P.rest && !mute()) sayAll([P.first ? LNG.ready : LNG.rest, cue(m)]);
 }
 function next() { P.i++; if (P.i >= P.w.m.length) return done(); P.rest = true; P.first = false; P.left = P.w.r; paint(); beep(520); }
@@ -143,9 +132,9 @@ function done() {
 }
 function loop(now) {
   if (!P || P.end) return;
-  const m = MOVES[P.w.m[P.i]], dt = Math.min(1, (now - P.last) / 1000); P.last = now;
+  const dt = Math.min(1, (now - P.last) / 1000); P.last = now;
   if (P.run) { const b = Math.ceil(P.left); P.left -= dt; if (!P.rest) P.moved += dt; const a = Math.ceil(P.left); if (a !== b && a <= 3 && a > 0) beep(440); if (P.left <= 0) { if (P.rest) { P.rest = false; P.left = P.w.w; paint(); beep(660); } else { next(); if (!P || P.end) return; } } }
-  { const c = (now - P.t0) / (m[4] * 2); if (P.run || still()) draw($("flFig"), m, still() ? 1 : ease(c), Math.floor(c)); }
+  $("flRing").style.strokeDashoffset = 100 - Math.max(0, Math.min(1, P.left / (P.rest ? (P.first ? 5 : P.w.r) : P.w.w))) * 100;
   $("flTime").textContent = Math.max(0, Math.ceil(P.left)); requestAnimationFrame(loop);
 }
 /* keep the screen on while she moves */
@@ -153,9 +142,6 @@ async function awake() { try { if (P && navigator.wakeLock && document.visibilit
 document.addEventListener("visibilitychange", () => { if (P) { P.last = performance.now(); awake(); } });
 /* redraw, stay in place, keep the keyboard focus */
 function redo(k) { const y = scrollY; render(); scrollTo(0, y); const e = k && document.querySelector(`[data-fk="${k}"]`); if (e) e.focus({ preventScroll: true }); }
-/* small looping figure on the page */
-function mini() { const el = $("flMini"); if (!el) return; const m = MOVES[WORK[ui.w].m[1]], t0 = performance.now(); let l = 0; const f = n => { if (!el.isConnected) return; if (n - l > 33 || still()) { l = n; const c = (n - t0) / (m[4] * 2); draw(el, m, still() ? 1 : ease(c), Math.floor(c)); } if (!still()) requestAnimationFrame(f); }; requestAnimationFrame(f); }
-
 const ui = { s: -1, w: pick(), wake: "", at: "", d: {} };
 /* sleep: until 6 PM the row is about last night, and it counts for yesterday */
 const lastNight = () => new Date().getHours() < 18, yday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
@@ -174,7 +160,7 @@ function view() {
   const w = week(), good = w.filter(x => x.c).length, lw = week(7).filter(x => x.c).length, n = F().done || 0, t = T(), W = plan(ui.w); ui.wake = ui.wake || F().wake || "06:45";
   let h = `<button class="back-btn" onclick="go('today')">‹ Today</button>` + topBar("Feel good");
   /* left: move, today, apply, sleep */
-  h += `<div class="fl-cols"><div><div class="card fl-hero"><div class="fl-mv">${svg("flMini")}<div><div class="fl-big">${W.n} · ${mins(ui.w)} minutes</div><div class="m-sub">${W.d} No equipment.${n ? `<br><b>${n} workout${n > 1 ? "s" : ""} done so far.</b>` : ""}</div></div></div><button class="m-btn fl-go" data-fk="start" onclick="FEEL.start('${ui.w}')">Start</button><div class="fl-chips">${Object.keys(WORK).map(k => `<button class="chip" data-fk="w${k}" aria-pressed="${ui.w === k}" onclick="FEEL.work('${k}')">${WORK[k].n}</button>`).join("")}<button class="chip" data-fk="walk" onclick="FEEL.tick('move',true);FEEL.redo('rmove')" ${t.move ? "disabled" : ""}>${t.move ? "Moved today ✓" : "I walked or danced"}</button></div>${ui.w !== "calm" && lvl() < 3 ? `<div class="m-sub" style="margin-top:12px">${3 - n % 3} more workout${n % 3 === 2 ? "" : "s"} and you get a new move.</div>` : ""}</div>`;
+  h += `<div class="fl-cols"><div><div class="card fl-hero"><div class="fl-mv"><div><div class="fl-big">${W.n} · ${mins(ui.w)} minutes</div><div class="m-sub">${W.d} No equipment.${n ? `<br><b>${n} workout${n > 1 ? "s" : ""} done so far.</b>` : ""}</div></div></div><button class="m-btn fl-go" data-fk="start" onclick="FEEL.start('${ui.w}')">Start</button><div class="fl-chips">${Object.keys(WORK).map(k => `<button class="chip" data-fk="w${k}" aria-pressed="${ui.w === k}" onclick="FEEL.work('${k}')">${WORK[k].n}</button>`).join("")}<button class="chip" data-fk="walk" onclick="FEEL.tick('move',true);FEEL.redo('rmove')" ${t.move ? "disabled" : ""}>${t.move ? "Moved today ✓" : "I walked or danced"}</button></div>${ui.w !== "calm" && lvl() < 3 ? `<div class="m-sub" style="margin-top:12px">${3 - n % 3} more workout${n % 3 === 2 ? "" : "s"} and you get a new move.</div>` : ""}<details class="fl-see"><summary>See the moves first</summary>${[...new Set(W.m)].map(x => `<div class="fl-sm"><div><b>${MOVES[x][0]}</b><span class="m-sub">${MOVES[x][1]}</span></div><a href="${yt(MOVES[x])}" target="_blank" rel="noopener" aria-label="${MOVES[x][0]} on YouTube">YouTube ↗</a></div>`).join("")}</details></div>`;
   h += `<h2>Today</h2><div class="card"><div class="fl-week">${w.map(x => `<span class="${x.k === day() ? "t" : ""}"><i class="c${x.c}">${x.c === 3 ? "✓" : ""}</i>${x.n}</span>`).join("")}</div><div class="m-sub">${good ? `${good} good day${good > 1 ? "s" : ""} this week.` : box("sleep").sleep ? "Last night counts. Pick one more for today." : "Pick one small thing to start the week."}${lw ? ` Last week: ${lw}.` : ""}</div>${rows()}</div>`;
   h += apply();
   const b = bed(ui.wake);
@@ -186,7 +172,7 @@ function view() {
   const so = soakTomorrow(), now = ["Lunch", "Dinner"].some(k => /rajma|chole/i.test(plate(k)));
   h += det("p", "Easy plates for today", `<div class="card">${Object.keys(PLATE).map(k => `<div class="fl-meal"><span class="m-sub">${k}</span><b>${plate(k)}</b>${cookBtn(plate(k))}</div>`).join("")}${now ? `<div class="fl-note">Beans not soaked? Use a can. Rinse them first.</div>` : ""}${so ? `<div class="fl-note"><b>Tonight:</b> soak the beans for tomorrow. ${so}.</div>` : ""}<div class="fl-plate"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" class="p0"/><path d="M32 32V2a30 30 0 0 0 0 60z" class="p1"/><path d="M32 32V2a30 30 0 0 1 30 30z" class="p2"/><path d="M32 32h30a30 30 0 0 1-30 30z" class="p3"/></svg><div class="m-sub"><b class="k1">Half</b> vegetables and fruit, <b class="k2">a quarter</b> protein (dal, egg, paneer, chicken), <b class="k3">a quarter</b> rice or roti. Any food fits. Don't skip meals. Swap anything you can't eat.</div></div></div>`);
   h += `<div class="card fl-help"><b>Not feeling right?</b><div class="m-sub" style="margin-top:4px">If you're tired all the time, something in your body feels off, or food starts to stress you out, tell Mom or Dad. A doctor can really help, and it's not a bother.</div></div></div></div>`;
-  { const w = document.createElement("div"); w.className = "fl-page"; w.innerHTML = h; show("Feel good", [w]); mini(); }
+  { const w = document.createElement("div"); w.className = "fl-page"; w.innerHTML = h; show("Feel good", [w]); }
 }
 /* the one application that matters most this week, with its next small step */
 const same = (a, b) => { a = String(a || "").toLowerCase(); b = String(b || "").toLowerCase(); return a.length > 5 && b.length > 5 && (a.includes(b.slice(0, 12)) || b.includes(a.slice(0, 12))); };
@@ -233,23 +219,23 @@ const c = document.createElement("style"); c.textContent = `
 .fl-big{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}.fl-chips{display:flex;flex-wrap:wrap;gap:8px}.fl-chips .chip{min-height:44px;font:inherit;font-size:15px;cursor:pointer}.fl-chips .chip[aria-pressed=true]{background:var(--acs);border-color:var(--ac);color:var(--tx)}
 .fl-swap{margin-top:14px;padding:16px;border-radius:14px;background:var(--s2)}.fl-swap p{margin:8px 0;line-height:1.5}.fl-swap .m-btn{margin-top:6px}
 .fl-ck{grid-column:2;justify-self:start;min-height:44px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.ck-d{background:var(--s1)!important;color:var(--tx)!important}.ck-d h2{text-transform:none!important;letter-spacing:-.01em!important;color:var(--tx)!important;font-size:21px!important}.ck-d button.go{background:var(--ac)!important}.ck-d .ck-dots .on{background:var(--ac)!important}.fl-meal{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}.fl-plate{display:flex;gap:14px;align-items:center;margin-top:14px}.fl-plate svg{width:64px;flex:none}.fl-plate .p0{fill:var(--s3)}.fl-plate .p1{fill:#34c759}.fl-plate .p2{fill:#ff9f0a}.fl-plate .p3{fill:#64d2ff}.k1{color:#34c759}.k2{color:#ff9f0a}.k3{color:#64d2ff}
-.fl-mv{display:flex;gap:16px;align-items:center;margin-top:14px}.fl-mv .fl-fig{width:132px;flex:none}.fl-mv>div{min-width:0;flex:1}
-.fl-fig{display:block;background:var(--s2);border-radius:16px}.fl-fig path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.fl-a{stroke:var(--ac)}.fl-b{stroke:var(--ac);opacity:.45}.fl-h{fill:var(--ac)}.fl-floor,.fl-wall{stroke:var(--mu);stroke-width:2;opacity:.5}
+.fl-mv{display:flex;gap:16px;align-items:center;margin-top:14px}.fl-mv>div{min-width:0;flex:1}
+
 .fl-wake{display:flex;justify-content:space-between;align-items:center;gap:12px}.fl-wake input{background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;font:inherit;font-size:17px;padding:10px 12px;min-height:44px;color-scheme:dark}.fl-bed{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.fl-bed>div{background:var(--s2);border-radius:14px;padding:12px 14px}
 .fl-week{display:flex;justify-content:space-between;max-width:420px;margin-bottom:10px}.fl-week span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mu)}.fl-week .t{color:var(--tx);font-weight:700}.fl-week i{width:32px;height:32px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-style:normal;color:#000;font-weight:800}.fl-week .t i{box-shadow:0 0 0 2px var(--ac)}.fl-week .c1{background:color-mix(in srgb,#34c759 35%,var(--s3))}.fl-week .c2{background:color-mix(in srgb,#34c759 65%,var(--s3))}.fl-week .c3{background:#34c759}
 #app .quick-chip{max-width:100%;white-space:normal}.fl-undo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:14px;background:var(--s3);color:var(--tx);border-radius:14px;padding:6px 8px 6px 16px;box-shadow:0 8px 28px rgba(0,0,0,.5);white-space:nowrap}.fl-undo button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--ac);font:inherit;font-weight:700;cursor:pointer}.fl-aph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.fl-aph .tag{flex:none}.fl-first{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--s2)}.fl-ap a.m-btn{text-decoration:none;display:inline-flex;align-items:center}
 .fl-dlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));box-sizing:border-box;background:#000;color:var(--tx);text-align:center;overflow:auto}.fl-dlg[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}.fl-dlg>*{width:100%;max-width:440px}
 .fl-top{display:flex;justify-content:space-between;align-items:center;font-size:17px}.fl-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--s2);color:var(--tx);font-size:24px;line-height:1;cursor:pointer}.fl-seg{display:flex;gap:4px;margin:10px 0 14px}.fl-seg i{flex:1;height:4px;border-radius:2px;background:var(--s3)}.fl-seg .on{background:var(--ac)}.fl-seg .now{background:var(--ac);opacity:.55}
-.fl-snd{margin-left:auto;margin-right:8px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--s2);color:var(--mu);font:inherit;font-size:14px;cursor:pointer}.fl-dlg .fl-fig{max-height:38dvh}.fl-dlg.rest .fl-fig{opacity:.55}.fl-lab{color:var(--mu);font-size:15px;margin-top:14px}.fl-name{font-size:28px;font-weight:700;letter-spacing:-.02em}.fl-cue{color:var(--mu);font-size:16px;line-height:1.4;min-height:44px;margin-top:4px}.fl-time{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.fl-dlg.rest .fl-time{color:var(--mu)}.fl-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}.fl-safe{color:var(--mu);font-size:13px;margin-top:14px}.fl-tick{width:84px;height:84px;border-radius:50%;background:#34c759;color:#000;font-size:44px;font-weight:800;display:grid;place-items:center;margin:0 auto 18px}
+.fl-snd{margin-left:auto;margin-right:8px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--s2);color:var(--mu);font:inherit;font-size:14px;cursor:pointer}.fl-lab{color:var(--mu);font-size:15px;margin-top:14px}.fl-name{font-size:28px;font-weight:700;letter-spacing:-.02em}.fl-cue{color:var(--mu);font-size:16px;line-height:1.4;min-height:44px;margin-top:4px}.fl-time{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.fl-dlg.rest .fl-time{color:var(--mu)}.fl-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}.fl-safe{color:var(--mu);font-size:13px;margin-top:14px}.fl-tick{width:84px;height:84px;border-radius:50%;background:#34c759;color:#000;font-size:44px;font-weight:800;display:grid;place-items:center;margin:0 auto 18px}
 :root{color-scheme:dark}#mw .cx-card{background:var(--s1);color:var(--tx);border-radius:18px}#mw .cx-card p{color:var(--mu)}#mw .cx-chip{background:var(--s2);border-color:var(--ln);color:var(--tx);min-height:44px}#mw .cx-chip small{color:var(--ac)}#mw .cx-chip.done{background:color-mix(in srgb,#34c759 18%,var(--s2));border-color:#34c759}
 .app .mw-chip,.app .mg-more button,.app .back-btn,.app .nl-a{min-height:44px!important}
 @media(max-width:899px){#mw .cx-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#mw .cx-chip{flex:none}}
-@media(max-height:560px) and (min-width:560px){.fl-dlg[open]{display:grid;grid-template-columns:42% 1fr;column-gap:24px;align-content:center;justify-content:normal}.fl-dlg>*{max-width:none}.fl-top,.fl-seg,.fl-done{grid-column:1/-1}.fl-dlg .fl-fig{grid-row:3/9;max-height:64dvh;align-self:center}.fl-time{font-size:36px}.fl-lab,.fl-safe{margin-top:4px}.fl-cue{min-height:0}}
+@media(max-height:560px) and (min-width:560px){.fl-dlg[open]{display:grid;grid-template-columns:42% 1fr;column-gap:24px;align-content:center;justify-content:normal}.fl-dlg>*{max-width:none}.fl-top,.fl-seg,.fl-done{grid-column:1/-1}.fl-ring{grid-row:3/9;align-self:center}.fl-lab,.fl-safe{margin-top:4px}.fl-cue{min-height:0}}
 body:has(#fl-top) .kk-fab,body[data-nofab] .kk-fab{display:none!important}.cu-all>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}body:has(#fl-top) .kk-fab,body:has(.fl-week) .kk-fab{display:none}.bn1{padding:14px 16px;border-radius:18px;background:var(--grad-hero);margin-bottom:10px;cursor:pointer}.bn1 b{font-size:20px;letter-spacing:-.02em}.bn1 .bar{margin:8px 0 6px}@media(min-width:900px){nav.tabs button,nav#nav button{min-height:44px!important}}
 @media(max-height:560px) and (max-width:559px){.fl-dlg[open]{justify-content:flex-start}.fl-time{font-size:40px}}
 html,body,body *{overflow-anchor:none!important}
 .fl-cols{column-span:all}.fl-cols h2{font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--tx)!important;margin:22px 2px 10px!important}.fl-cols>div{min-width:0}.fl-cols>div:first-child>.card:first-child{margin-top:0}@media(min-width:900px){.fl-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.fl-cols>div+div>h2:first-child{margin-top:0!important}}
-.fl-hero .fl-mv{margin-top:0}.fl-go{width:100%;min-height:54px!important;font-size:18px!important;margin:16px 0 12px}.fl-new{margin:14px auto 0;padding:12px 16px;border-radius:14px;background:var(--s2);font-size:16px;line-height:1.4}.fl-new+.fl-btns{margin-top:18px}.fl-note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--s2);line-height:1.4}
+.fl-hero .fl-mv{margin-top:0}.fl-dlg>.fl-ring{position:relative;width:min(62vw,34dvh,300px);aspect-ratio:1;margin:4px auto 0}.fl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.fl-ring circle{fill:none;stroke:var(--s3);stroke-width:9}.fl-ring .r{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:100}.fl-dlg.rest .fl-ring .r{stroke:var(--mu)}.fl-ring .fl-time{position:absolute;inset:0;display:grid;place-items:center}.fl-yt,.fl-sm a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--s2);color:var(--ac);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.fl-dlg>.fl-yt{width:auto;margin:6px auto 0}.fl-see{margin-top:12px;border-top:1px solid var(--ln)}.fl-see summary{min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--ac);cursor:pointer}.fl-sm{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.fl-sm b,.fl-sm .m-sub{display:block}.fl-sm a{flex:none;padding:0 14px}.fl-go{width:100%;min-height:54px!important;font-size:18px!important;margin:16px 0 12px}.fl-new{margin:14px auto 0;padding:12px 16px;border-radius:14px;background:var(--s2);font-size:16px;line-height:1.4}.fl-new+.fl-btns{margin-top:18px}.fl-note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--s2);line-height:1.4}
 .fl-pick{padding:10px 0;border-bottom:1px solid var(--ln)}.fl-pick b,.fl-pick .m-sub{display:block}.fl-pick:first-child{padding-top:0}
 .fl-det{margin:22px 0 10px}.fl-det>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 2px;font-size:20px;font-weight:700;letter-spacing:-.02em;cursor:pointer;list-style:none}.fl-det>summary::-webkit-details-marker{display:none}.fl-det>summary:after{content:"";width:9px;height:9px;margin-right:6px;border-right:2.5px solid var(--mu);border-bottom:2.5px solid var(--mu);transform:rotate(45deg)}.fl-det[open]>summary:after{transform:rotate(225deg)}
 .fl-week .c0{box-shadow:inset 0 0 0 1.5px #c4c4cc}.fl-week .c1{background:#8fdba6}.fl-week .c2{background:#46b368}.fl-week .c3{background:#1b7f3b}.fl-week .t i{box-shadow:0 0 0 2px var(--s1),0 0 0 4px var(--ac)}.fl-tick{background:#1b7f3b;color:#fff}.fl-undo button{color:#9ecbff!important}.fl-swap .m-btn.alt{background:var(--s1)!important;box-shadow:inset 0 0 0 1px #b9b9c2!important;margin-top:0}.fl-swap .m-btn{margin-top:0}
