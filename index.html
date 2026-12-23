@@ -187,8 +187,8 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 </style>
 </head>
 <body>
-<script>/* Parent view only: this appears when the page was opened from the family hub on a parent's device (the hub adds #hub). Never shown otherwise. */
-(function () { try { if (location.hash === '#hub') { sessionStorage.setItem('hub', '1'); history.replaceState(null, '', location.pathname + location.search); } if (!sessionStorage.getItem('hub')) return; } catch (e) { return; }
+<script>/* Parent view only: shown on a device where the family hub is set up (a parent's), or when opened from the hub (#hub). Never shown on the girls' own devices. */
+(function () { try { if (location.hash === '#hub') { sessionStorage.setItem('hub', '1'); history.replaceState(null, '', location.pathname + location.search); } if (window.top !== window.self || !(sessionStorage.getItem('hub') || localStorage.getItem('mana.k'))) return; } catch (e) { return; }
   var a = document.createElement('a'); a.className = 'hubb'; a.href = '../mana-illu/'; a.textContent = '\u2039 Mana Illu'; document.body.prepend(a);
   a.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); location.href = '../mana-illu/'; }, true); })();</script>
 
