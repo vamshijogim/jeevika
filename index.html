@@ -506,7 +506,7 @@ const V = {
   },
   path() {
     const mine = CAREERS.map(c => [c, c.t.filter(t => S.interests.includes(t)).length]).sort((a, b) => b[1] - a[1]);
-    show("Path", [window.CLASSPATH ? el("div", { className: "card", style: "margin-bottom:12px" }, el("h3", null, "My classes: Frisco ISD to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, ((L, R) => { const i = L.findIndex(s => s.state === "now"), a = L.slice(0, i + 2), b = L.slice(i + 2); return a.map(R).concat(b.length ? el("details", { className: "sp-more" }, el("summary", null, "See the later steps (" + b.length + ")"), b.map(R)) : []); })(pathSteps(S.grade), s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
+    show("Path", [window.CLASSPATH ? el("div", { className: "card", style: "margin-bottom:12px" }, el("h3", null, "My classes: 9th grade to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, ((L, R) => { const i = L.findIndex(s => s.state === "now"), a = L.slice(0, i + 2), b = L.slice(i + 2); return a.map(R).concat(b.length ? el("details", { className: "sp-more" }, el("summary", null, "See the later steps (" + b.length + ")"), b.map(R)) : []); })(pathSteps(S.grade), s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
       el("h2", null, "Careers that fit you"), el("div", { className: "list" }, mine.slice(0, 6).map(([c]) => el("div", { className: "card" }, el("h3", null, c.n), el("p", { className: "mu" }, c.path), el("p", null, c.tip), el("div", { className: "row", style: "margin-top:6px" }, c.s.filter(SK).map(id => el("button", { className: "chip", on: { click: () => startQuest(SK(id).w, id) } }, SK(id).n + " · " + Math.round(st(id).m * 100) + "%")))))),
       el("h2", null, "Go deeper"), el("div", { className: "card" }, [["Algebra lessons", () => KS.library()], ["Geometry lessons", () => KS.library()], ["Biology lesson on any topic", () => KS.learn()], ["Graph maker", graphMaker]].map(([t, f]) => el("button", { className: "item gd", on: { click: f } }, el("span", { style: "flex:1" }, t), ico("arrow"))), APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
   },
@@ -811,7 +811,7 @@ go("today", 1);
 /* Mentor card, Ask your mentor, and parent rules (safe sites only). Same code in Vibha and Arc. */
 (() => {
 const CFG = {
- name: "Jeevika", ai: false, pick: ["Algebra 1", "Geometry"],
+ get name() { return S.name || "there"; }, ai: false, pick: ["Algebra 1", "Geometry"],
  allow: ["khanacademy.org","desmos.com","create.roblox.com","code.org","hosa.org","collegeboard.org"],
  top() { let s = {}; try { s = JSON.parse(localStorage.getItem("bq.v1")) || {}; } catch (e) {}
   const lv = ["Warm-up Beach", "Plus & Minus Cove", "Times Tower", "Divide Dunes", "Two-Step Jungle", "Both-Sides Volcano", "Boss: Kraken Bridge"][Math.min(s.unlocked || 0, 6)];
@@ -832,7 +832,7 @@ const CFG = {
    { t: "Curious: " + q, sub: "15 minutes of exploring", u: "https://www.google.com/search?safe=active&q="+encodeURIComponent(q+" (site:khanacademy.org OR site:britannica.com OR site:nasa.gov OR site:si.edu OR site:nationalgeographic.com)") }];
  }
 };
-const LS = "mw.v1." + CFG.name;
+const LS = "mw.v1.Jeevika"; // fixed key: saved answers already live here
 let M; try { M = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { M = {}; }
 M.done = M.done || {}; M.asks = M.asks || []; M.kind = M.kind || "learn";
 const saveM = () => { try { localStorage.setItem(LS, JSON.stringify(M)); } catch (e) {} };
@@ -947,7 +947,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js?v=20261223j"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223i"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=10"></script>
+<script>window.CX_V2=true;window.CX_SKIN="sparkle"</script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261223i"></script><script src="/learn-hub/nolinks.js?v=3"></script><script src="/learn-hub/kidkit.js?v=10"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
