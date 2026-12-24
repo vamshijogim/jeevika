@@ -56,7 +56,8 @@ const MOVES = {
  twist: ["Standing twist", "Hands at your chest. Turn side to side, slowly."],
  reach: ["Reach and bend", "Arms up, lean to one side, then the other."]
 };
-const yt = m => "https://www.youtube.com/results?search_query=" + encodeURIComponent("how to do " + m[0].toLowerCase() + " for beginners").replace(/%20/g, "+");
+const yt = m => { const u = "https://www.youtube.com/results?search_query=" + encodeURIComponent("how to do " + m[0].toLowerCase() + " for beginners").replace(/%20/g, "+"); return window.VFVID ? VFVID(u) : u; }; // the chosen video for each move, checked every day; else the search page
+if (!window.VFVID) { const s = document.createElement("script"); s.src = "/vamfit/videos.js"; document.head.append(s); }
 const WORK = {
  strong: { n: "Strong", d: "Squats, wall pushes and bridges.", w: 30, r: 12, m: ["march","squat","wall","bridge","lunge","plank","squat","wall","bridge","lunge","plank","reach"] },
  dance:  { n: "Dance", d: "Put on 2 songs and go.", w: 35, r: 10, m: ["march","side","jack","punch","side","march","jack","punch","side","march","reach"] },
