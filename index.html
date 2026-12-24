@@ -198,7 +198,8 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 <main id="main"></main>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
-<script src="shield.js"></script>
+<script src="/learn-hub/keep.js?v=1"></script><script src="shield.js"></script>
+<script src="/learn-hub/path.js?v=1"></script>
 <script>
 "use strict";
 const APP = {"key": "arc1", "name": "Arc", "grade": 9, "interests": ["Roblox", "Medicine"], "tagline": "Your study HQ. Plan it, practice it, level up.", "links": [["HOSA (future health pros)", "https://www.hosa.org/"], ["BigFuture careers", "https://bigfuture.collegeboard.org/careers"]]};
@@ -223,6 +224,11 @@ function fix(o) { const f = fresh(); if (!o || typeof o !== "object" || Array.is
   r.decks = Array.isArray(r.decks) ? r.decks.filter(d => d && typeof d === "object" && str(d.name) && Array.isArray(d.cards)).map(d => ({ id: str(d.id) ? d.id : Math.random().toString(36).slice(2), name: d.name.slice(0, 30), miss: d.miss && typeof d.miss === "object" ? d.miss : {}, cards: d.cards.filter(c => Array.isArray(c) && str(c[0]) && str(c[1])).slice(0, 200) })) : [];
   return r; }
 try { S = fix(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = fresh(); }
+/* the grade moves up by itself every August; after 12th grade, My direction (learn-hub/path.js) carries on */
+{ const sy = d => { const x = new Date(d + "T12:00"); return x.getFullYear() - (x.getMonth() < 7 ? 1 : 0); }; if (!/^\d{4}-\d\d-\d\d$/.test(S.gradeOn || "")) { S.gradeOn = "2026-08-15"; S.grade0 = S.grade; }
+  if (window.MYPATH) MYPATH.init({ app: "jeevika", goal: S.interests.includes("Medicine") ? "Medicine" : S.interests[0] || "", base: { id: S.grade0 > 12 ? "c1" : "g" + Math.max(9, S.grade0 || S.grade), on: S.gradeOn } });
+  S.grade = Math.min(13, (S.grade0 || S.grade) + Math.max(0, sy(today()) - sy(S.gradeOn)));
+  document.addEventListener("mypath", e => { const a = e.detail.at, g = a[0] === "g" ? +a.slice(1) : 13; if (g !== S.grade) { S.grade = S.grade0 = g; S.gradeOn = today(); } save(); try { (V[view] || V.today)(); } catch (x) {} }); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} paintTop(); };
 /* Own app only (Vamshi 12/16): no link to any other app; an old #m= from elsewhere is cleaned. */
 try { localStorage.removeItem("manaId"); } catch (e) {} if (/^#m=/.test(location.hash)) history.replaceState(null, "", location.pathname);
@@ -508,7 +514,7 @@ const V = {
   },
   path() {
     const mine = CAREERS.map(c => [c, c.t.filter(t => S.interests.includes(t)).length]).sort((a, b) => b[1] - a[1]);
-    show("Path", [window.CLASSPATH ? el("div", { className: "card", style: "margin-bottom:12px" }, el("h3", null, "My classes: 9th grade to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, ((L, R) => { const i = L.findIndex(s => s.state === "now"), a = L.slice(0, i + 2), b = L.slice(i + 2); return a.map(R).concat(b.length ? el("details", { className: "sp-more" }, el("summary", null, "See the later steps (" + b.length + ")"), b.map(R)) : []); })(pathSteps(S.grade), s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
+    show("Path", [window.MYPATH ? el("div", { html: MYPATH.card() }) : null, window.CLASSPATH && S.grade < 13 && (!window.MYPATH || MYPATH.news() === "health") ? el("div", { className: "card", style: "margin-bottom:12px" }, el("h3", null, "My classes: 9th grade to medicine"), el("p", { className: "mu" }, "What each year is for, lessons to watch now, volunteer ideas and careers."), el("button", { className: "btn", on: { click: () => CLASSPATH.open("fisdhealth") } }, "Open my classes")) : null, el("div", { className: "card" }, el("h3", null, "From now to your first job"), el("div", { className: "tl", style: "margin-top:14px" }, ((L, R) => { const i = L.findIndex(s => s.state === "now"), a = L.slice(0, i + 2), b = L.slice(i + 2); return a.map(R).concat(b.length ? el("details", { className: "sp-more" }, el("summary", null, "See the later steps (" + b.length + ")"), b.map(R)) : []); })(pathSteps(S.grade), s => el("div", { className: "st " + s.state }, el("b", null, s.n + (s.state === "now" ? " · now" : "")), el("p", { className: "mu" }, s.t))))),
       el("h2", null, "Careers that fit you"), el("div", { className: "list" }, mine.slice(0, 6).map(([c]) => el("div", { className: "card" }, el("h3", null, c.n), el("p", { className: "mu" }, c.path), el("p", null, c.tip), el("div", { className: "row", style: "margin-top:6px" }, c.s.filter(SK).map(id => el("button", { className: "chip", on: { click: () => startQuest(SK(id).w, id) } }, SK(id).n + " · " + Math.round(st(id).m * 100) + "%")))))),
       el("h2", null, "Go deeper"), el("div", { className: "card" }, [["Algebra lessons", () => KS.library()], ["Geometry lessons", () => KS.library()], ["Biology lesson on any topic", () => KS.learn()], ["Graph maker", graphMaker]].map(([t, f]) => el("button", { className: "item gd", on: { click: f } }, el("span", { style: "flex:1" }, t), ico("arrow"))), APP.links.map(([t, u]) => el("a", { className: "item", href: u, target: "_blank", rel: "noopener", style: "color:var(--tx);align-items:center" }, el("span", { style: "flex:1" }, t), ico("arrow"))))]);
   },
@@ -516,13 +522,13 @@ const V = {
     const ints = Object.keys(THEMES).concat(["Math", "Science", "Writing", "Helping people"]);
     const chipSet = (arr, opts, cls) => el("div", { className: "row" }, opts.map(o => { const A = Array.isArray(o), v = A ? o[0] : o, b = el("button", { className: "chip " + (cls || ""), "aria-pressed": String(arr.includes(v)) }, A ? o[1] : o); b.onclick = () => { const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else arr.push(v); b.setAttribute("aria-pressed", String(i < 0)); save(); }; return b; }));
     const custom = el("input", { className: "t", placeholder: "Add your own…", style: "flex:1;min-width:0" });
-    show("Me", [
+    show("Me", [window.MYPATH ? el("div", { html: MYPATH.card() }) : null,
       el("div", { className: "card" }, el("h3", null, "Interests"), el("p", { className: "mu" }, S.interests.length ? "Shapes your word problems and career matches." : "Start here: tap a few things you like. They shape your word problems and career matches."), chipSet(S.interests, ints.concat(S.interests.filter(x => !ints.includes(x)))), el("div", { className: "row", style: "margin-top:10px;flex-wrap:nowrap" }, custom, el("button", { className: "btn s", on: { click: () => { const v = custom.value.trim(); if (!v) { toast("Type an interest first"); custom.focus(); return; } if (v && !S.interests.includes(v)) { S.interests.push(v); save(); V.me(); } } } }, "Add"))),
       el("h2", null, "What feels hard"), el("div", { className: "card" }, el("p", { className: "mu", style: "margin-top:0" }, "Flagged topics get more practice, an easier start and slower explanations."), chipSet(S.hard, [["math", "Math overall"], ["geo", "Geometry"], ["eng", "English"], ["sci", "Science"]].concat(MATH.map(s => [s.id, s.n])), "bad"), el("label", null, "Anything else (stays on this phone)"), el("textarea", { rows: 2, value: S.notes, on: { change: e => { S.notes = e.target.value; save(); } } })),
       el("h2", null, "How I learn best"), el("div", { className: "card" }, chipSet(S.styles, [["picture", "Visuals"], ["steps", "Step by step"], ["story", "Real-world examples"], ["hint", "Just a hint"]]), el("p", { className: "mu" }, "The mentor also tracks which explanation actually works for you and adapts on its own.")),
       el("h2", null, "Progress"), el("div", { className: "card" }, SKILLS.filter(s => st(s.id).r + st(s.id).w).length ? SKILLS.filter(s => st(s.id).r + st(s.id).w).map(s => el("div", { className: "skill" }, el("span", null, s.n + " · L" + st(s.id).l), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))) : el("p", { className: "mu", style: "margin:0" }, "Finish a run to see progress."), el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: shareProgress } }, ico("share"), "Share with parent"), el("button", { className: "btn s", on: { click: backup } }, "Backup"))),
       el("h2", null, "Accent color"), el("div", { className: "card row" }, ACCENTS.map(([c, need]) => { const ok = S.xp >= need; return el("button", { className: "sw", title: ok ? c : `Unlocks at ${need} XP`, style: `background:${deep(c)};opacity:${ok ? 1 : .25};outline:${S.accent === c ? "3px solid " + deep(c) : "0"}`, on: { click: () => { if (!ok) return toast(`Unlocks at ${need} XP`); S.accent = c; applyAccent(); save(); V.me(); } } }); }), el("span", { className: "mu" }, "More unlock as you rank up")),
-      el("h2", null, "Profile"), el("div", { className: "card" }, el("label", { style: "margin-top:0" }, "Name"), el("input", { className: "t", value: S.name, on: { change: e => { S.name = e.target.value.trim().slice(0, 20); save(); } } }), el("label", null, "Grade"), el("select", { on: { change: e => { S.grade = +e.target.value; save(); } } }, [8, 9, 10, 11, 12, 13].map(g => el("option", { value: g, selected: S.grade === g }, g === 13 ? "College" : "Grade " + g))))
+      el("h2", null, "Profile"), el("div", { className: "card" }, el("label", { style: "margin-top:0" }, "Name"), el("input", { className: "t", value: S.name, on: { change: e => { S.name = e.target.value.trim().slice(0, 20); save(); } } }), el("label", null, "Grade"), el("select", { on: { change: e => { S.grade = S.grade0 = +e.target.value; S.gradeOn = today(); save(); if (window.MYPATH) MYPATH.set("", S.grade > 12 ? "c1" : "g" + Math.max(9, S.grade)); } } }, [8, 9, 10, 11, 12, 13].map(g => el("option", { value: g, selected: S.grade === g }, g === 13 ? "College" : "Grade " + g))))
     ]);
   }
 };
@@ -1310,6 +1316,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=4"></script><script src="/learn-hub/kidstudy.js?v=8"></script><script src="arcx.js"></script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=4"></script><script src="/learn-hub/kidstudy.js?v=9"></script><script src="arcx.js"></script>
 </body>
 </html>
