@@ -941,7 +941,7 @@ function mount() {
   h += w.map((x, i) => `<label class="mw-row"><input type="checkbox" ${M.done[WKS + ":" + i] ? "checked" : ""} onchange="MW.tick('w',${i})"><span style="flex:1;min-width:0"><b style="display:block;${M.done[WKS + ":" + i] ? "opacity:.5;text-decoration:line-through" : ""}">${esc(x.t)}</b>${x.sub ? `<span class="mw-s">${esc(x.sub)}</span>` : ""}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">Open</a>` : ""}</span></label>`).join("");
   h += `<div class="mw-ask"><b>Ask your mentor</b><div class="mw-s">Want to learn something or curious about anything? Ask, and your plan starts right away.</div>
     <div class="mw-chips">${Object.entries(KINDS).map(([k, t]) => `<button class="mw-chip" aria-pressed="${M.kind === k}" onclick="MW.kind('${k}')">${t}</button>`).join("")}</div>
-    <input class="mw-in" id="mwQ" maxlength="120" placeholder="${M.kind === "help" ? "e.g. solving systems of equations" : M.kind === "curious" ? "e.g. how black holes form" : "e.g. coding in Python"}" onkeydown="if(event.key==='Enter')MW.ask()">
+    <input class="mw-in" id="mwQ" aria-label="Topic" maxlength="120" placeholder="${M.kind === "help" ? "e.g. solving systems of equations" : M.kind === "curious" ? "e.g. how black holes form" : "e.g. coding in Python"}" onkeydown="if(event.key==='Enter')MW.ask()">
     <button class="mw-btn" onclick="MW.ask()">Ask</button>`;
   if (M.note === "hurt") h += `<div class="mw-note"><b>You matter, and you don't have to handle this alone.</b><br>Please talk to Dad or Mom right now. You can also call or text <a href="tel:988">988</a> any time, day or night, to talk to someone who helps.</div>`;
   if (M.note === "bad") h += `<div class="mw-note">That one is a talk with Dad or Mom, so I can't build it here. Try a school subject or something you're curious about.</div>`;
@@ -1316,6 +1316,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=5"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=14"></script><script src="arcx.js"></script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=5"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=15"></script><script src="arcx.js"></script>
 </body>
 </html>
