@@ -34,6 +34,7 @@ h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
 .card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
 .card.tap{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:var(--tx)}
 .card.tap:active{background:var(--s2)}
+.mp-card{margin-bottom:14px}.card+.card.safe,.sp-coach+.fl-home{margin-top:14px}
 .list{display:grid;gap:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--acs);color:var(--ac)}
@@ -87,7 +88,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 svg.play{display:block;width:100%;max-width:420px;margin:10px auto;background:#f6f7fb;border-radius:14px;touch-action:manipulation}textarea{width:100%;box-sizing:border-box;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px;font:inherit}.gcard{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:12px}.gcard .ico{grid-row:span 2}.gcard .gt{min-width:0}.gcard .gt b{display:block;font-size:14px;line-height:1.2}.gcard .gt .mu{font-size:12px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gcard .bar{grid-column:1/-1;margin:6px 0 0}.opps{margin-top:14px}.opps .opp{border-top:1px solid rgba(127,127,127,.25);padding:10px 0}.opps .opp b{display:block}.opp-fit{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(255,143,200,.22);margin:2px 0}.opps details{margin:6px 0}.opps summary{cursor:pointer;font-weight:600}.opps ol{margin:6px 0 0 18px;padding:0}.opps .btn{margin-top:6px}
 .safe summary{cursor:pointer;font-weight:600}.safe p{margin:8px 0 0}
 .hintline{text-align:center;min-height:24px;margin:8px 0 0;font-weight:700;color:#ffd479}.hintline:empty{min-height:0;margin:0}.over .btn,.over .hintline{display:none}.over .chip:disabled{opacity:1}
-</style>
+@media(max-width:360px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{min-width:0;overflow-wrap:anywhere}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Sparkle theme (demo) ===== */
@@ -504,7 +505,7 @@ const V = {
       el("h2", null, "Check-in"), moodCard()
     ]); if (window.MW) MW.mount();
   },
-  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .45), disabled: !unlocked(s), on: { click: () => startQuest(s.w, s.id) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
+  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .7), on: { click: () => unlocked(s) ? startQuest(s.w, s.id) : toast('Opens after ' + s.pre.filter(p => !(st(p).m >= .5)).map(p => (SKILLS.find(x => x.id === p) || {}).n || p).join(' and ')) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
   planner() {
     testsOver(); const open = S.tasks.filter(t => !t.done).sort((a, b) => a.d.localeCompare(b.d)), done = S.tasks.filter(t => t.done).slice(-8).reverse();
     show("Planner", [el("div", { className: "row" }, el("button", { className: "btn", on: { click: addTask } }, ico("plus"), "Add homework or test"), el("button", { className: "btn s", on: { click: addGrade } }, ico("plus"), "Add a grade")),
@@ -557,7 +558,7 @@ function shareProgress() {
 }
 function backup() {
   const d = $("#dlg"), ta = el("textarea", { rows: 5, value: btoa(unescape(encodeURIComponent(JSON.stringify(S)))) });
-  d.replaceChildren(el("h3", null, "Backup or move phones"), el("p", { className: "mu" }, "Copy this code somewhere safe. On a new phone, paste it here and tap Restore."), ta, el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: () => { navigator.clipboard && navigator.clipboard.writeText(ta.value); toast("Copied"); } } }, "Copy"), el("button", { className: "btn s", on: { click: () => { try { const o = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim().replace(/\s/g, ""))))); if (!o || typeof o !== "object" || Array.isArray(o) || !("xp" in o || "name" in o)) throw 0; S = fix(o); save(); applyAccent(); d.close(); go("today"); toast("Restored"); } catch (e) { toast("That code didn't work"); } } } }, "Restore"), el("button", { className: "btn", on: { click: () => d.close() } }, "Close")));
+  d.replaceChildren(el("h3", null, "Backup or move phones"), el("p", { className: "mu" }, "Copy this code somewhere safe. On a new phone, paste it here and tap Restore."), ta, el("div", { className: "row", style: "margin-top:12px" }, el("button", { className: "btn s", on: { click: () => { const no = () => { ta.focus(); ta.select(); toast("Not copied. The code is selected: press Copy yourself."); }; if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => toast("Copied"), no); else no(); } } }, "Copy"), el("button", { className: "btn s", on: { click: () => { try { const o = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim().replace(/\s/g, ""))))); if (!o || typeof o !== "object" || Array.isArray(o) || !("xp" in o || "name" in o)) throw 0; S = fix(o); save(); applyAccent(); d.close(); go("today"); toast("Restored"); } catch (e) { toast("That code didn't work"); } } } }, "Restore"), el("button", { className: "btn", on: { click: () => d.close() } }, "Close")));
   d.showModal();
 }
 /* ===== PLAY: learn by doing. Every concept starts concrete (move, build, shade, balance), then goes abstract. ===== */
@@ -841,7 +842,7 @@ const CFG = {
  }
 };
 const LS = "mw.v1.Jeevika"; // fixed key: saved answers already live here
-let M; try { M = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { M = {}; }
+let M; try { M = JSON.parse(localStorage.getItem(LS)); } catch (e) {} if (!M || typeof M !== 'object' || Array.isArray(M)) M = {};
 M.done = M.done || {}; M.asks = M.asks || []; M.kind = M.kind || "learn";
 const saveM = () => { try { localStorage.setItem(LS, JSON.stringify(M)); } catch (e) {} };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1316,6 +1317,6 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=5"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=1"></script><script src="/learn-hub/kidstudy.js?v=20"></script><script src="/learn-hub/send.js?v=2"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=5"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=2"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script>
 </body>
 </html>
