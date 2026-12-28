@@ -80,7 +80,7 @@ function sayAll(L, end) {
   hush(); const my = vt; let i = 0; VA = VA || new Audio();
   (function step() { if (my !== vt) return; if (i >= L.length) return end && end(); const t = L[i++], k = vkey(t);
     if (VS && VS.has(k)) { VA.onended = step; VA.onerror = step; VA.src = VBASE + k + ".mp3"; VA.play().catch(() => {}); }
-    else try { const u = new SpeechSynthesisUtterance(t); u.rate = .95; u.onend = step; speechSynthesis.speak(u); } catch (e) {} })();
+    else try { const v = speechSynthesis.getVoices().find(v => /^en/i.test(v.lang) && /natural|neural|premium|enhanced/i.test(v.name)); if (!v) return setTimeout(step, 600 + t.length * 45); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .95; u.onend = step; speechSynthesis.speak(u); } catch (e) {} })();
 }
 const cue = m => `${m[0]}. ${m[1]}`, swapLine = s => `${s[1]}. ${s[2]}`, eatLine = x => `${x[0]}. ${x[1]}`;
 const vlines = () => [...Object.values(LNG), ...Object.values(MOVES).map(cue), ...SWAPS.flatMap(s => [swapLine(s), s[3]]), ...Object.values(EAT).flat().map(eatLine)];

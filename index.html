@@ -158,7 +158,7 @@ body:has(.hero.su) nav{display:none}.hero.su{max-width:520px;margin:6vh auto 0!i
 @media(min-width:900px){.sp-send{bottom:10px}}
 .sp-send textarea{flex:1;min-height:46px;resize:none}
 .sp-mic{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}.sp-mic.on{background:#ff5fa2;animation:sppulse 1.2s infinite}
-.sp-item{display:flex;gap:10px;align-items:center}
+.sp-btn.alt{background:#fff!important;border:1.5px solid #b9b9c6!important;color:#17171d!important}.sp-btn.sm{min-height:44px}.sp-nx{margin-top:12px}.sp-item{display:flex;gap:10px;align-items:center}
 /* prep + quiz */
 .sp-day{margin:10px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--ln)}
 .sp-day b{font:600 15px "Fredoka",sans-serif;color:#ffd6ef}
@@ -358,7 +358,10 @@ function applyAccent() { const c = deep(S.accent); document.documentElement.styl
 /* ===== the quest ===== */
 const LEN = 8;
 let G = null;
+const ROADS = { int: "neg", hop: "neg", ops: "ord", pizza: "frac", percent: "pct", ratio: "rat", exp: "expo", balance: "eq1", stairs: "slope", angles: "ang", build: "mul" }, MATHW = w => w === "math" || w === "geo";
 function startQuest(world, skillId) {
+  /* maths has one road: every maths button leads to the lessons that follow each other */
+  const mw = skillId ? SK(skillId).w : world; if (MATHW(mw) && window.MTUTOR) return MTUTOR.open();
   const s = skillId ? SK(skillId) : nextSkill(world);
   G = { world: s.w, i: 0, ok: 0, xp: 0, s, cur: null, tries: 0, mode: null, startM: st(s.id).m, hist: [] };
   if (!st(s.id).r && !st(s.id).w) return lessonFirst(s);
@@ -507,7 +510,7 @@ const V = {
       el("h2", null, "Check-in"), moodCard()
     ]); if (window.MW) MW.mount();
   },
-  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .7), on: { click: () => unlocked(s) ? startQuest(s.w, s.id) : toast('Opens after ' + s.pre.filter(p => !(st(p).m >= .7)).map(p => (SKILLS.find(x => x.id === p) || {}).n || p).join(' and ')) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
+  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).filter(w => !MATHW(w)).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.filter(s => !MATHW(s.w)).map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .7), on: { click: () => unlocked(s) ? startQuest(s.w, s.id) : toast('Opens after ' + s.pre.filter(p => !(st(p).m >= .7)).map(p => (SKILLS.find(x => x.id === p) || {}).n || p).join(' and ')) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
   planner() {
     testsOver(); const open = S.tasks.filter(t => !t.done).sort((a, b) => a.d.localeCompare(b.d)), done = S.tasks.filter(t => t.done).slice(-8).reverse();
     show("Planner", [el("div", { className: "row" }, el("button", { className: "btn", on: { click: addTask } }, ico("plus"), "Add homework or test"), el("button", { className: "btn s", on: { click: addGrade } }, ico("plus"), "Add a grade")),
@@ -958,7 +961,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261224b"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=12"></script>
+<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261228a"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=12"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
@@ -1129,7 +1132,8 @@ async function thumbs(t, box) { if (!t.id || !t.att) return; const k = "t" + t.i
   let i = 0; f.forEach(x => { if (/^image\//.test(x.type) || /\.jpe?g|\.png/i.test(x.name)) { const u = THUMBS.urls[i] || (THUMBS.urls[i] = URL.createObjectURL(x.blob)); i++; box.append(el("img", { src: u, alt: x.name, on: { click: () => viewPhoto(u, x.name) } })); } else box.append(el("span", { className: "sp-chip" }, "📄 " + x.name)); }); }
 V.coach = function () {
   if (!C.cur) { testsOver(); const work = S.tasks.filter(t => !t.done && (t.type === "Homework" || t.type === "Test")).sort((a, b) => a.d.localeCompare(b.d));
-    return show("Coach", [coachCard(), el("h2", null, "Your homework & tests"), work.length ? el("div", { className: "list" }, work.map(t => el("div", { className: "card sp-item" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, t.t), el("div", { className: "sp-mu" }, `${t.type} · ${t.s} · ${daysTo(t.d) < 0 ? "past" : daysTo(t.d) === 0 ? "today" : "in " + daysTo(t.d) + "d"}${t.att ? " · 📎" : ""}`)), t.type === "Test" ? el("button", { className: "sp-btn sm", on: { click: () => prep(t.id) } }, "Prep plan") : el("button", { className: "sp-btn sm", on: { click: () => coach(t) } }, "Coach me")))) : el("p", { className: "sp-mu" }, "Nothing yet. Add your next homework and I'll coach you through it.")]); }
+    const m = window.MTUTOR && MTUTOR.card();
+    return show("Coach", [coachCard(), m ? el("div", { className: "card sp-item sp-nx" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, m.checked ? "Next maths lesson: " + (m.next || "your next one") : "Maths: find your place on the path"), el("div", { className: "sp-mu" }, m.checked && m.of ? `Lesson ${m.n} of ${m.of}. About 10 minutes` : "A few questions, about 6 minutes")), el("button", { className: "sp-btn sm", on: { click: () => MTUTOR.open() } }, m.checked ? "Go on" : "Start")) : null, el("h2", null, "Your homework & tests"), work.length ? el("div", { className: "list" }, work.map(t => el("div", { className: "card sp-item" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, t.t), el("div", { className: "sp-mu" }, `${t.type} · ${t.s} · ${daysTo(t.d) < 0 ? "past" : daysTo(t.d) === 0 ? "today" : "in " + daysTo(t.d) + "d"}${t.att ? " · 📎" : ""}`)), t.type === "Test" ? el("button", { className: "sp-btn sm", on: { click: () => prep(t.id) } }, "Prep plan") : el("button", { className: "sp-btn sm", on: { click: () => coach(t) } }, "Coach me")))) : el("div", { className: "card sp-item" }, el("div", { style: "flex:1;min-width:0" }, el("b", null, "No homework here yet. Try one with me"), el("div", { className: "sp-mu" }, "3x + 5 = 20. You do the steps, I check each one.")), el("button", { className: "sp-btn sm", on: { click: () => coach({ prob: "3x + 5 = 20", s: "Maths" }) } }, "Try it"))]); }
   if (!C.log) start(); const t = C.cur;
   const chat = el("div", { className: "sp-chat" }, C.log.map(m => el("div", { className: "sp-msg " + m.w + (m.cls ? " " + m.cls : "") }, m.t, m.chips && m.chips.length ? el("div", { className: "sp-row" }, m.chips.map(id => el("button", { className: "sp-btn sm alt", on: { click: () => openTopic(id) } }, "🎬 " + title(id)))) : null)));
   const box = el("textarea", { rows: 1, placeholder: C.mode === "lin" ? "Type your next step, like 2x = 8" : "Type here (or tap 🎙 and say it)" }), send = () => { const v = box.value; box.value = ""; reply(v); };
@@ -1319,13 +1323,13 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=5"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script><script src="/learn-hub/maths/tutor.js?v=4"></script><script src="/learn-hub/teen/teen.js?v=3"></script><script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=6"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=21"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script><script src="/learn-hub/maths/tutor.js?v=5"></script><script src="/learn-hub/teen/teen.js?v=4"></script><script>
 if (window.MTUTOR) MTUTOR.init({ app: "jeevika", up: S.grade > 9 ? 2 : 0, path: S.grade > 9 ? "" : "geo", name: S.name });
 if (window.TEEN) TEEN.init({ app: "jeevika", root: "#main", learn: "practice", grade: S.grade, maths: S.grade > 9 ? "Maths" : "Geometry", eg: "photosynthesis", courses: ["bio", "hug"], view: () => view, go: v => go(v), skip: () => !S.name || !!G || !!document.querySelector("#main .hero.su"),
-  steps: (d, m) => [{ act: "talk", t: m && m.checked ? m.next || "One maths idea" : "Find my starting point", s: m && m.checked ? (S.grade > 9 ? "Maths" : "Geometry") + ", talk it through. About 10 minutes" : (S.grade > 9 ? "Maths" : "Geometry") + ". A few questions, about 6 minutes", done: TEEN.talked() }, { act: "go", t: "Five questions", s: "Biology and human geography. How sure are you?", done: !!d.q }, { act: "view", v: "coach", t: "Homework or a test", s: "Take a picture, get hints", done: !!d.o }],
+  steps: (d, m) => [{ act: "talk", t: m && m.checked ? m.next || "Next maths lesson" : "Find my place on the maths path", s: m && m.checked ? (S.grade > 9 ? "Maths" : "Geometry") + (m.of ? ` lesson ${m.n} of ${m.of}` : "") + ". About 10 minutes" : "A few questions, about 6 minutes", done: TEEN.talked() }, { act: "go", t: "Five questions", s: "Biology and human geography. How sure are you?", done: !!d.q }, { act: "view", v: "coach", t: "Homework or a test", s: "Take a picture, get hints", done: !!d.o }],
   rows: {
     today: [[/^Due soon/, "Due soon", "Homework and tests"], [/My progress/, "Progress and mentor", "What is done, and ask anything"], [/^(Notes and reminders)/, "Notes and reminders", "Write it down once"], [/^Focus/, "Focus timer", "25 minutes, phone face down"], [/^Feel good/, "Feel good today", "Food, a short workout, sleep"], [/^Check-in/, "Check-in", "How is today?"], [/Block Quest/, "Maths game", "Blocks and bridges"], [/^(Open to you|Opportunit|New for you|For you)/, "Opportunities", "Programs and contests"], [/Stay safe online/, "Stay safe online", "One minute"]],
-    practice: [[/^Study room/, "Study room", "Mentor, question bank, notes"], [/^Quick-fire runs|^All skills/, "Quick-fire runs", "Algebra, English and science basics"], [/^My subjects/, "My subjects", "Add your own"]],
+    practice: [[/^Study room/, "Study room", "Mentor, question bank, notes"], [/^Quick-fire runs|^All skills/, "Quick-fire runs", "English and science basics"], [/^My subjects/, "My subjects", "Add your own"]],
     path: [[/^My direction/, "My direction", "Change your goal any time"], [/^My classes/, "My classes to medicine", "What each year is for"], [/^From now to/, "From now to a first job", "Step by step"], [/^Careers that fit/, "Careers that fit me", "What it takes"], [/^Go deeper/, "Go deeper", "Lessons and tools"], [/^Explore careers/, "Explore careers", "Swipe through"]],
     me: [[/^My progress/, "My progress", "The whole picture"], [/^My direction/, "My direction", "Change your goal any time"], [/^Interests/, "Interests", "Shapes your problems"], [/^What feels hard/, "What feels hard", "More practice there"], [/^How I learn/, "How I learn best", "Pictures, steps, examples"], [/^Progress/, "Skills and backup", "Share or save"], [/^Accent/, "Accent color", "Make it yours"], [/^Profile/, "Profile", "Name and grade"], [/^Badges/, "Badges", "What you earned"]]
   },
