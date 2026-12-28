@@ -331,7 +331,7 @@ function bestMode() {
 
 
 /* ===== icons ===== */
-const IC = { today: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', play: '<rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M17.5 14.5h.01"/>', plan: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>', path: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', math: '<path d="M5 12h6M8 9v6M14 10h5M14 14h5M5 5l14 14" opacity=".0"/><path d="M4 7h7M7.5 3.5v7M13 7h7M5 15l5 5M10 15l-5 5M13 16h7M13 19h7"/>', geo: '<path d="M12 3l9 16H3z"/><path d="M12 9v10"/>', eng: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>', sci: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>', timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', check: '<path d="M5 12l5 5L20 7"/>', plus: '<path d="M12 5v14M5 12h14"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>', arrow: '<path d="M9 6l6 6-6 6"/>' };
+const IC = { learn: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>', today: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', play: '<rect x="3" y="7" width="18" height="12" rx="4"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M17.5 14.5h.01"/>', plan: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/>', path: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', math: '<path d="M5 12h6M8 9v6M14 10h5M14 14h5M5 5l14 14" opacity=".0"/><path d="M4 7h7M7.5 3.5v7M13 7h7M5 15l5 5M10 15l-5 5M13 16h7M13 19h7"/>', geo: '<path d="M12 3l9 16H3z"/><path d="M12 9v10"/>', eng: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h4"/>', sci: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>', timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', check: '<path d="M5 12l5 5L20 7"/>', plus: '<path d="M12 5v14M5 12h14"/>', bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>', share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>', arrow: '<path d="M9 6l6 6-6 6"/>' };
 const ico = (n, cls) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "i" + (cls ? " " + cls : "")); s.innerHTML = IC[n]; return s; };
 const WICO = { math: ["math", "m"], geo: ["geo", "g"], eng: ["eng", "e"], sci: ["sci", "s"] };
 const wIcon = w => el("span", { className: "ico " + WICO[w][1] }, ico(WICO[w][0]));
@@ -490,7 +490,7 @@ function timerCard() {
 }
 
 /* ===== screens ===== */
-const NAV = [["today", "today", "Today"], ["practice", "play", "Practice"], ["planner", "plan", "Planner"], ["path", "path", "Path"], ["me", "me", "Me"]];
+const NAV = [["today", "today", "Today"], ["practice", "learn", "School"], ["planner", "plan", "Planner"], ["path", "path", "Path"], ["me", "me", "Me"]];
 let view = "today";
 function show(title, kids) { document.querySelectorAll(".toast").forEach(x => x.remove()); $("#ttl").textContent = title; $("#main").replaceChildren(...kids.filter(Boolean)); scrollTo(0, 0); paintTop(); }
 function go(v, back) { if (G) G = null; if (!back && v !== view && v !== "today") try { history.pushState({ v }, ""); } catch (e) {} view = v; document.querySelectorAll("nav button").forEach(b => { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); (V[v] || V.today)(); }
@@ -510,7 +510,7 @@ const V = {
       el("h2", null, "Check-in"), moodCard()
     ]); if (window.MW) MW.mount();
   },
-  practice() { show("Practice", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).filter(w => !MATHW(w)).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.filter(s => !MATHW(s.w)).map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .7), on: { click: () => unlocked(s) ? startQuest(s.w, s.id) : toast('Opens after ' + s.pre.filter(p => !(st(p).m >= .7)).map(p => (SKILLS.find(x => x.id === p) || {}).n || p).join(' and ')) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
+  practice() { show("School", [el("p", { className: "mu" }, "Each run is 8 questions. Miss one and the mentor re-teaches it a different way — and remembers which way works for you."), el("div", { className: "grid grid4" }, Object.keys(WORLDS).filter(w => !MATHW(w)).map(worldCard)), el("h2", null, "All skills"), el("div", { className: "card" }, SKILLS.filter(s => !MATHW(s.w)).map(s => el("div", { className: "skill" }, el("button", { className: "chip", style: "text-align:left;justify-self:start;opacity:" + (unlocked(s) ? 1 : .7), on: { click: () => unlocked(s) ? startQuest(s.w, s.id) : toast('Opens after ' + s.pre.filter(p => !(st(p).m >= .7)).map(p => (SKILLS.find(x => x.id === p) || {}).n || p).join(' and ')) } }, (unlocked(s) ? "" : "Locked · ") + s.n), el("div", { className: "bar", style: "margin:0" }, el("i", { style: `width:${Math.round(st(s.id).m * 100)}%` })))))]); },
   planner() {
     testsOver(); const open = S.tasks.filter(t => !t.done).sort((a, b) => a.d.localeCompare(b.d)), done = S.tasks.filter(t => t.done).slice(-8).reverse();
     show("Planner", [el("div", { className: "row" }, el("button", { className: "btn", on: { click: addTask } }, ico("plus"), "Add homework or test"), el("button", { className: "btn s", on: { click: addGrade } }, ico("plus"), "Add a grade")),
@@ -883,7 +883,7 @@ function blocked() { toast(lastOutside ? "That page isn't part of your app." : "
 const rawOpen = window.open.bind(window);
 window.open = (u, t, f) => { const s = safeUrl(u); if (!s) { blocked(); return null; } return rawOpen(s, t || "_blank", f); };
 document.addEventListener("click", e => {
-  const a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.classList.contains("sc-a")) return; /* sc-a: state test, College Board and textbook links from the School tab */
   const raw = a.getAttribute("href") || ""; if (!raw || raw[0] === "#" || /^javascript:/i.test(raw)) return;
   if (/^https?:/i.test(raw) && !/github\.(io|com)/i.test(raw) && window.NOLINKS && !NOLINKS.official(a.href)) return; /* study links: nolinks.js opens the lesson in the app */
   const s = safeUrl(a.href); if (s === a.href) return;
@@ -961,7 +961,7 @@ mount();
 })();
 </script>
 
-<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261228a"></script><script src="/learn-hub/nolinks.js?v=4"></script><script src="/learn-hub/kidkit.js?v=12"></script>
+<script>window.CX_V2=true;window.CX_SKIN="studio"</script><script src="/learn-hub/classpath.js?v=20261223k"></script><script src="/learn-hub/flow.js"></script><script src="/learn-hub/concepts.js?v=20261228a"></script><script src="/learn-hub/nolinks.js?v=20261228"></script><script src="/learn-hub/kidkit.js?v=12"></script>
 <script>
 /* ===== Sparkle demo: Glow-Up Path (levels that climb), Homework & Test Coach (hints, never answers), test prep ===== */
 (function () {
@@ -1323,9 +1323,9 @@ Promise.all(["../vibha/jeevika-opps.json", "opps.json"].map(u => fetch(u + "?ts=
 go(view, true);
 })();
 </script>
-<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=6"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=22"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script><script src="/learn-hub/maths/tutor.js?v=5"></script><script src="/learn-hub/teen/teen.js?v=4"></script><script>
+<script src="/vamfit/cook.js?v=4"></script><script src="feel.js?v=6"></script><script src="/learn-hub/plaincheck.js?v=1"></script><script src="/learn-hub/backplan.js?v=1"></script><script src="/learn-hub/notes.js?v=2"></script><script src="/learn-hub/kidstudy.js?v=22"></script><script src="/learn-hub/send.js?v=4"></script><script src="/learn-hub/textsize.js?v=1"></script><script src="arcx.js"></script><script src="/learn-hub/maths/tutor.js?v=5"></script><script src="/learn-hub/teen/teen.js?v=5"></script><script>
 if (window.MTUTOR) MTUTOR.init({ app: "jeevika", up: S.grade > 9 ? 2 : 0, path: S.grade > 9 ? "" : "geo", name: S.name });
-if (window.TEEN) TEEN.init({ app: "jeevika", root: "#main", learn: "practice", grade: S.grade, maths: S.grade > 9 ? "Maths" : "Geometry", eg: "photosynthesis", courses: ["bio", "hug"], view: () => view, go: v => go(v), skip: () => !S.name || !!G || !!document.querySelector("#main .hero.su"),
+if (window.TEEN) TEEN.init({ app: "jeevika", root: "#main", learn: "practice", grade: S.grade, maths: S.grade > 9 ? "Maths" : "Geometry", eg: "photosynthesis", school: S.grade > 9 ? " " : "geo", courses: ["bio", "hug"], view: () => view, go: v => go(v), skip: () => !S.name || !!G || !!document.querySelector("#main .hero.su"),
   steps: (d, m) => [{ act: "talk", t: m && m.checked ? m.next || "Next maths lesson" : "Find my place on the maths path", s: m && m.checked ? (S.grade > 9 ? "Maths" : "Geometry") + (m.of ? ` lesson ${m.n} of ${m.of}` : "") + ". About 10 minutes" : "A few questions, about 6 minutes", done: TEEN.talked() }, { act: "go", t: "Five questions", s: "Biology and human geography. How sure are you?", done: !!d.q }, { act: "view", v: "coach", t: "Homework or a test", s: "Take a picture, get hints", done: !!d.o }],
   rows: {
     today: [[/^Due soon/, "Due soon", "Homework and tests"], [/My progress/, "Progress and mentor", "What is done, and ask anything"], [/^(Notes and reminders)/, "Notes and reminders", "Write it down once"], [/^Focus/, "Focus timer", "25 minutes, phone face down"], [/^Feel good/, "Feel good today", "Food, a short workout, sleep"], [/^Check-in/, "Check-in", "How is today?"], [/Block Quest/, "Maths game", "Blocks and bridges"], [/^(Open to you|Opportunit|New for you|For you)/, "Opportunities", "Programs and contests"], [/Stay safe online/, "Stay safe online", "One minute"]],
@@ -1335,6 +1335,6 @@ if (window.TEEN) TEEN.init({ app: "jeevika", root: "#main", learn: "practice", g
   },
   hide: { today: /topics ready when|topics done|^Your lesson path|^Today's 15-minute|Homework & Test Coach/i, practice: /^Learn it by playing/ } });
 </script>
-<script src="/learn-hub/sync.js?v=1"></script><script>if(window.SYNC)SYNC.start("J")</script>
+<script src="/learn-hub/sync.js?v=2"></script><script>if(window.SYNC)SYNC.start("J")</script>
 </body>
 </html>
