@@ -70,17 +70,17 @@ const plan = k => { const w = WORK[k]; if (!w || k === "calm") return w; const m
 const mins = k => Math.round((plan(k).m.length * (WORK[k].w + WORK[k].r)) / 60);
 
 const ring = `<div class="fl-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="54" class="r" id="flRing" pathLength="100"/></svg><div class="fl-time" id="flTime"></div></div>`;
-/* a human voice for the coach and the food ideas (recorded clips in voice/, the device voice only if a clip is missing) */
+/* a human voice for the coach and the food ideas (human recordings from mana-illu/gvoice, the tutor's voice; a line without one is read, not spoken) */
 const vkey = t => { let a = 0x811c9dc5, b = 0x1000193; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2246822519) >>> 0; } return ("0000000" + a.toString(16)).slice(-8) + ("0000000" + b.toString(16)).slice(-8); };
-const VBASE = new URL("voice/", (document.currentScript || {}).src || location.href).href, LNG = { ready: "Get ready.", rest: "Rest. Next up.", end: "Done. That counts. Nice work. Drink some water." };
-let VS = null, VA = null, vt = 0;
-try { fetch(VBASE + "index.json").then(r => r.json()).then(j => { VS = new Set(j.k); }).catch(() => {}); } catch (e) {}
+const VBASE = "/mana-illu/gvoice/voice/", LNG = { ready: "Get ready.", rest: "Rest. Next up.", end: "Done. That counts. Nice work. Drink some water." };
+let VH = "", VS = null, VA = null, vt = 0;
+try { fetch(VBASE + "index.json").then(r => r.json()).then(j => { VS = new Set(j.k); VH = "?h=" + (j.human || 0); }).catch(() => {}); } catch (e) {}
 function hush() { vt++; try { if (VA) VA.pause(); speechSynthesis.cancel(); } catch (e) {} }
 function sayAll(L, end) {
   hush(); const my = vt; let i = 0; VA = VA || new Audio();
-  (function step() { if (my !== vt) return; if (i >= L.length) return end && end(); const t = L[i++], k = vkey(t);
-    if (VS && VS.has(k)) { VA.onended = step; VA.onerror = step; VA.src = VBASE + k + ".mp3"; VA.play().catch(() => {}); }
-    else try { const v = speechSynthesis.getVoices().find(v => /^en/i.test(v.lang) && /natural|neural|premium|enhanced/i.test(v.name)); if (!v) return setTimeout(step, 600 + t.length * 45); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = .95; u.onend = step; speechSynthesis.speak(u); } catch (e) {} })();
+  (function step() { if (my !== vt) return; if (i >= L.length) return end && end(); const t = L[i++], k = vkey("N:" + t);
+    if (VS && VS.has(k)) { VA.onended = step; VA.onerror = step; VA.src = VBASE + k + ".mp3" + VH; VA.play().catch(() => {}); }
+    else setTimeout(step, 600 + t.length * 45); })(); /* no human recording yet: she reads it, no computer voice */
 }
 const cue = m => `${m[0]}. ${m[1]}`, swapLine = s => `${s[1]}. ${s[2]}`, eatLine = x => `${x[0]}. ${x[1]}`;
 const vlines = () => [...Object.values(LNG), ...Object.values(MOVES).map(cue), ...SWAPS.flatMap(s => [swapLine(s), s[3]]), ...Object.values(EAT).flat().map(eatLine)];
