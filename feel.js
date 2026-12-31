@@ -88,6 +88,7 @@ function sayAll(L, end) {
 const cue = m => `${m[0]}. ${m[1]}`, swapLine = s => `${s[1]}. ${s[2]}`, eatLine = x => `${x[0]}. ${x[1]}`;
 const vlines = () => [...Object.values(LNG), ...Object.values(MOVES).map(cue), ...SWAPS.flatMap(s => [swapLine(s), s[3]]), ...Object.values(EAT).flat().map(eatLine)];
 let LB = null;
+addEventListener("appleave", () => quiet());
 function quiet() { hush(); if (LB) { delete LB.dataset.on; LB.textContent = "▶ Listen"; LB = null; } }
 function listen(b, n) {
   if (b.dataset.on) return quiet(); quiet(); LB = b; b.dataset.on = 1; b.textContent = "■ Stop";
@@ -209,7 +210,6 @@ function sent(id) {
 }
 V.feel = view;
 { const t0 = V.today; V.today = function () { t0(); const m = document.getElementById("main"); if (!m || !state.name) return; const w = document.createElement("div"); w.className = "fl-home"; w.innerHTML = card(); const h = [...m.children].find(x => x.classList.contains("sp-coach")); if (h) h.after(w); else m.append(w); }; }
-{ const t1 = V.today; V.today = function () { t1(); const w = document.querySelector("#main .fl-home"); if (!w) return; const n = document.createElement("section"); n.className = "fl-home"; n.innerHTML = '<div class="card" id="nt-box" style="padding:16px"></div>'; w.before(n); const put = () => window.NOTES && NOTES.kid("nt-box", "jeevika"); if (window.NOTES) put(); else addEventListener("load", put, { once: true }); }; }
 if (state.name && FEEL_V() === "today") V.today();
 window.FEEL = { tick, start, card, view, apply,
   redo, applyKeys, swap: n => { quiet(); ui.s = ui.s === n ? -1 : n; redo("s" + n); }, work: k => { ui.w = k; redo("w" + k); }, at: k => { quiet(); ui.at = ui.at === k ? "" : k; redo("e" + k); }, det: (k, o) => { ui.d[k] = o; },
