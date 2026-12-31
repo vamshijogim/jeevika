@@ -88,6 +88,7 @@ function sayAll(L, end) {
 const cue = m => `${m[0]}. ${m[1]}`, swapLine = s => `${s[1]}. ${s[2]}`, eatLine = x => `${x[0]}. ${x[1]}`;
 const vlines = () => [...Object.values(LNG), ...Object.values(MOVES).map(cue), ...SWAPS.flatMap(s => [swapLine(s), s[3]]), ...Object.values(EAT).flat().map(eatLine)];
 let LB = null;
+addEventListener("appleave", () => quiet());
 function quiet() { hush(); if (LB) { delete LB.dataset.on; LB.textContent = "▶ Listen"; LB = null; } }
 function listen(b, n) {
   if (b.dataset.on) return quiet(); quiet(); LB = b; b.dataset.on = 1; b.textContent = "■ Stop";
